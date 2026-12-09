@@ -100,8 +100,8 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 #her.lean{animation:lean .6s ease-out}
 @keyframes lean{40%{transform:translateX(-50%) translateY(-6px) scale(1.04)}}
 
-.plate{position:absolute;left:10px;top:8px;z-index:6}
-.plate .nm{font-family:var(--hd);font-size:17px;letter-spacing:.14em;background:var(--bk);border:2px solid var(--wt);padding:2px 10px 4px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk)}
+.plate{position:absolute;left:50%;top:3px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;max-width:62%}
+.plate .nm{font-family:var(--hd);font-size:14px;line-height:1.15;letter-spacing:.12em;text-align:center;white-space:nowrap;background:var(--bk);border:2px solid var(--wt);padding:2px 14px 3px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk)}
 .abil .abHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .abil .abFace{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:3px solid var(--wt);background:radial-gradient(circle at 50% 40%,#5a1030,#150a0f 75%);overflow:hidden;box-shadow:3px 3px 0 var(--pk)}
 .abil .abFace img{width:100%;height:150%;object-fit:cover;object-position:50% 0}
@@ -121,7 +121,8 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 #plateNm .abTag{position:absolute;right:-12px;bottom:-12px;font-family:var(--jp);font-size:9px;letter-spacing:.05em;background:var(--pk);color:#fff;border:2px solid var(--bk);border-radius:999px;padding:1px 6px;transform:rotate(6deg);animation:abPulse 1.6s ease-in-out infinite}
 @keyframes abPulse{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
 #her{cursor:pointer}
-.plate .nm small{display:block;font-family:var(--jp);font-size:10px;letter-spacing:.2em;color:var(--pk2)}
+.plate .nm small{display:block;font-family:var(--jp);font-size:8.5px;letter-spacing:.12em;color:var(--pk2)}
+.plate .candles{justify-content:center;height:20px;margin-top:3px}.plate .candle{width:9px;height:20px}
 .candles{display:flex;gap:3px;align-items:flex-end;margin-top:6px;height:36px}
 .candle{width:16px;height:36px;position:relative}
 .candle svg{width:100%;height:100%;overflow:visible}
@@ -464,10 +465,11 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #stage{min-height:260px}
 #stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 62%,rgba(255,190,220,.28),rgba(255,120,170,.08) 45%,transparent 70%),linear-gradient(180deg,transparent 70%,rgba(12,10,15,.55))}
 #her{height:calc(100% + 12px);bottom:-20px;max-width:100%;filter:drop-shadow(0 0 18px rgba(255,120,170,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.55))}
-.cmts{bottom:auto;height:22%}
+.cmts{bottom:auto;height:max(22%,80px)}
+#cmts{z-index:7}
 .cm{opacity:.82;font-size:15px}
 .roundName{font-size:12px;padding:3px 11px;bottom:8px}
-.plate .nm{font-size:15px}
+.plate .nm{font-size:13px}
 #table{height:120px}
 #table .tray{top:10px}
 #bigCup{top:40px;width:86px;height:76px;margin-left:-43px}
@@ -1372,9 +1374,13 @@ let cmRow=0,cmLast=0;
 function cmt(text,cls='',layer,html){
   layer=layer||$('#cmts');if(!layer||!layer.offsetParent)return;if(!cls.includes('tip')&&layer.children.length>=4)return;
   const el=document.createElement('div');el.className='cm '+cls;if(html)el.innerHTML=html;else el.textContent=oc(text);
-  const rows=Math.max(2,Math.floor(layer.clientHeight/28));cmRow=(cmRow+1+Math.floor(Math.random()*2))%rows;
-  el.style.top=(4+cmRow*28)+'px';el.style.setProperty('--w',layer.clientWidth+'px');el.style.setProperty('--d',(cls.includes('tip')?6.5:4+Math.random()*2.5)+'s');
-  layer.appendChild(el);el.addEventListener('animationend',()=>el.remove());
+  const rows=Math.max(2,Math.floor(layer.clientHeight/28)),isTip=cls.includes('tip');
+  const H=layer.clientHeight,h=isTip?46:24,LR=layer.getBoundingClientRect(),busy=[...layer.querySelectorAll('.cm')].filter(t=>t.classList.contains('tip')||t.getBoundingClientRect().right>LR.left+layer.clientWidth*.55).map(t=>[t.offsetTop,t.offsetTop+t.offsetHeight]);
+  const free=y=>y+h<=H&&!busy.some(([a,b])=>y<b&&y+h>a);
+  let top=null;for(let n=0;n<rows;n++){cmRow=(cmRow+1+Math.floor(Math.random()*2))%rows;if(free(4+cmRow*28)){top=4+cmRow*28;break;}}
+  if(top===null){const cand=busy.map(([,b])=>b+2).concat([4]).find(free);if(cand!=null)top=cand;else if(isTip)top=4;else return;}
+  el.style.top=top+'px';el.style.setProperty('--w',layer.clientWidth+'px');el.style.setProperty('--d',(cls.includes('tip')?6.5:4+Math.random()*2.5)+'s');
+  layer.appendChild(el);{const H=layer.clientHeight,h=el.offsetHeight;let t=parseFloat(el.style.top);if(t+h>H-2)t=Math.max(2,H-h-2);el.style.top=t+'px';}el.addEventListener('animationend',()=>el.remove());
   if(Date.now()-cmLast>260){cmLast=Date.now();SE.cm();}
 }
 function cmts(pool,n=3,cls=''){const layer=$('#ending').classList.contains('on')?$('#ecmts'):null;
