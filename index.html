@@ -448,6 +448,59 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #her.gl #herImg{opacity:0}
 #her.gl #herOld{display:none}
 #herCv.pop{animation:exIn .38s cubic-bezier(.3,1.6,.5,1)}
+
+/* 魔王 */
+.opp.boss{grid-column:1/-1;flex-direction:row;border-color:#d49bff;box-shadow:0 5px 0 #8b4dff;animation:bossGlow 2.4s ease-in-out infinite}
+@keyframes bossGlow{50%{box-shadow:0 5px 0 #8b4dff,0 0 22px rgba(212,155,255,.7)}}
+.opp.boss .ph{width:44%;flex:none;aspect-ratio:1}
+.opp.boss .tx{align-self:center}
+.opp.boss b{font-size:22px;background:linear-gradient(90deg,#d49bff,#ff8fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.opp.boss.lock{animation:none;background:repeating-linear-gradient(-45deg,#150a1c 0 12px,#1d1026 12px 24px)}
+#game.rewind{animation:rewind 1.4s steps(18)}
+@keyframes rewind{0%,100%{filter:none;transform:none}10%{filter:hue-rotate(90deg) contrast(1.6);transform:translateY(-6px) skewX(-4deg)}30%{filter:grayscale(1) contrast(2);transform:translateY(8px)}50%{filter:invert(.85);transform:translateX(-10px) skewX(6deg)}70%{filter:hue-rotate(-60deg) saturate(3);transform:translateY(-4px)}}
+#hijack{position:absolute;inset:0;z-index:70;display:none;overflow:hidden;background:transparent}
+#hijack.on{display:block}
+.hjTear{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(255,79,139,.18) 0 40px,rgba(139,77,255,.18) 40px 80px);mix-blend-mode:screen}
+#hijack.tear .hjTear{opacity:1;animation:tear .18s steps(3) infinite}
+@keyframes tear{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px) skewX(8deg)}66%{transform:translate(10px,-6px) skewX(-6deg)}}
+#hijack.tear{background:rgba(10,4,14,.35)}
+#hijack.black{background:#000}
+#hijack.black::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#fff;box-shadow:0 0 24px 6px rgba(255,255,255,.8);animation:crtOff .55s ease-in forwards}
+@keyframes crtOff{0%{transform:scaleX(1)}80%{transform:scaleX(.02)}100%{transform:scaleX(0);opacity:0}}
+.hjBars{position:absolute;inset:0;display:none;background:linear-gradient(90deg,#f4f0f3 0 14.28%,#f5c451 0 28.56%,#9fd8ff 0 42.84%,#9be39b 0 57.12%,#ff8fb0 0 71.4%,#e8234f 0 85.68%,#8b4dff 0);}
+.hjBars::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(90deg,#3a1a5a 0 25%,#f4f0f3 0 37%,#150a1c 0 62%,#ff4f8b 0 75%,#150a1c 0)}
+#hijack.bars .hjBars{display:block;animation:barsJit .12s steps(2) infinite}
+@keyframes barsJit{50%{transform:translateX(3px)}}
+#hijack.crack .hjBars{display:block;animation:crack .5s steps(5) forwards}
+@keyframes crack{0%{filter:none}40%{filter:invert(1);transform:scale(1.04) skewY(2deg)}100%{filter:brightness(0);opacity:0}}
+.hjCard{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:#150a1c;color:#fff;border:4px solid #fff;border-radius:16px;padding:10px 26px 14px;text-align:center;font-family:var(--hd);font-size:34px;letter-spacing:.1em;box-shadow:0 6px 0 #8b4dff;white-space:nowrap}
+.hjCard small{display:block;font-size:13px;color:#d49bff;letter-spacing:.2em}
+#hijack.stage{background:radial-gradient(ellipse at 50% 60%,#5a1a6a 0%,#1d0a26 55%,#07030a 100%)}
+#hijack.stage::before{content:"";position:absolute;left:50%;top:55%;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:repeating-conic-gradient(from 0deg,rgba(212,155,255,.22) 0 8deg,transparent 8deg 20deg);animation:spin 20s linear infinite;-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%)}
+.hjFig{position:absolute;left:50%;bottom:22%;width:min(92%,420px);transform:translateX(-50%) translateY(40%);opacity:0;transition:transform 1.6s cubic-bezier(.2,.8,.3,1),opacity 1s}
+.hjFig img{width:100%;display:block;filter:brightness(0) drop-shadow(0 0 16px rgba(212,155,255,.9))}
+#hijack.rise .hjFig{transform:translateX(-50%) translateY(0);opacity:1}
+#hijack.reveal .hjFig img{filter:drop-shadow(0 0 20px rgba(255,143,176,.8));animation:hjPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hjPop{0%{transform:scale(.86,1.12)}55%{transform:scale(1.08,.94)}100%{transform:none}}
+#hijack.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flashOut .5s forwards;pointer-events:none}
+@keyframes flashOut{to{opacity:0}}
+.hjTxt{position:absolute;left:16px;right:16px;bottom:calc(16% + env(safe-area-inset-bottom));min-height:70px;padding:12px 14px;background:rgba(21,10,28,.92);border:3px solid #d49bff;border-radius:18px;font-size:15px;line-height:1.6;color:#fff;box-shadow:0 5px 0 #8b4dff;display:none}
+#hijack.talk .hjTxt{display:block}
+.hjName{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:var(--hd);font-size:40px;letter-spacing:.06em;color:#fff;text-shadow:4px 4px 0 #8b4dff,7px 7px 0 #150a1c;opacity:0;transform:scale(2.4) rotate(-6deg)}
+.hjName small{display:block;font-size:15px;color:#ff8fb0;text-shadow:2px 2px 0 #150a1c;letter-spacing:.2em}
+#hijack.named .hjName{animation:nameIn .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes nameIn{to{opacity:1;transform:scale(1) rotate(-4deg)}}
+.hjView{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));font-family:var(--hd);font-size:13px;color:#fff;background:#e8234f;border:3px solid #fff;border-radius:999px;padding:3px 12px;display:none}
+.hjView b{font-weight:400;color:#f5c451}
+#hijack.stage .hjView{display:block}
+.hjCm{top:8%;height:40%;z-index:2}
+.hjBtns{position:absolute;left:16px;right:16px;bottom:calc(5% + env(safe-area-inset-bottom));display:none;gap:12px}
+.hjBtns .btn{flex:1}
+#hijack.done .hjBtns{display:flex}
+.hjSkip{position:absolute;left:0;right:0;top:calc(4px + env(safe-area-inset-top));text-align:center;font-size:10px;color:rgba(255,255,255,.45)}
+#hijack.done .hjSkip{display:none}
+#hijack::before,#hijack::after,.hjTear,.hjBars,.hjFig,.hjName,.hjTxt,.hjView,.hjSkip{pointer-events:none}
+.hjBtns{z-index:5}
 </style>
 </head>
 <body>
@@ -545,6 +598,18 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
   <div class="stamp" id="stamp"></div>
   <div id="banner"><div class="l1" id="bn1"></div><div class="l2" id="bn2"></div><div class="bar"></div></div>
   <canvas id="fx"></canvas>
+  <!-- 放送ジャック(魔王の登場) -->
+  <div id="hijack">
+    <div class="hjTear"></div>
+    <div class="hjBars"><div class="hjCard"><small>魔界チャンネル</small>緊急放送</div></div>
+    <div class="hjFig"><img id="hjImg" alt=""></div>
+    <div class="hjCm cmts" id="hjCm"></div>
+    <div class="hjView" id="hjView">視聴者 <b id="hjV">0</b>人</div>
+    <div class="hjTxt" id="hjTxt"></div>
+    <div class="hjName" id="hjName"><small>魔界チャンネル総帥</small>魔王ヴェルミナ</div>
+    <div class="hjBtns" id="hjBtns"><button class="btn" id="hjGo">受けて立つ</button><button class="btn sub" id="hjLater">あとで</button></div>
+    <div class="hjSkip">画面をタップで早送り</div>
+  </div>
   <div id="fade"></div>
 
   <!-- 作法 -->
@@ -738,14 +803,14 @@ async function playTrack(name,fadeIn){
 function elTrack(name){
   try{const T=TR[name],el=new Audio('audio/'+T.files.main+'.mp3');el.loop=true;el.preservesPitch=false;el.webkitPreservesPitch=false;
     const c=A.ctx,out=c.createGain();out.connect(BG.mix);const g=c.createGain();g.connect(out);c.createMediaElementSource(el).connect(g);el.play().catch(()=>{});
-    const inst={name,T,el,out,stems:{main:{g}},stop:()=>el.pause()};BG.cur=inst;return inst;}catch(e){return null;}
+    const inst={name,T,el,out,rate:1,stems:{main:{g}},stop:()=>el.pause()};BG.cur=inst;return inst;}catch(e){return null;}
 }
 function setMusic(m,force){if(seq.want===m&&!force)return;seq.want=m;if(!BG.ready)return;
   const name=trackOf(m);BG.state=m;
   if(BG.hold&&name.startsWith('battle')){const o=BG.cur;BG.cur=null;BG.want=null;if(o){o.out.gain.setTargetAtTime(0,A.ctx.currentTime,.4);setTimeout(()=>{try{o.stop()}catch(e){}},2500);}return;}playTrack(name).then(inst=>{if(inst&&BG.cur===inst&&seq.want===m)bgState(m);});}
 function songPos(){const I=BG.cur;if(!I)return 0;if(I.el)return I.el.currentTime;const t=A.ctx.currentTime;let p=I.aPos+Math.max(0,t-I.aT)*I.rate;if(p>=I.T.e)p=I.T.s+(p-I.T.s)%(I.T.e-I.T.s);return p;}
-function setRate(r){const I=BG.cur;if(!I)return;if(I.el){I.rate=r;I.el.playbackRate=r;return;}const t=A.ctx.currentTime;I.aPos=songPos();I.aT=t;I.rate=r;for(const k in I.stems)I.stems[k].src.playbackRate.setValueAtTime(r,t);}
-function rateGlide(to,ms,steps=10){return new Promise(res=>{const I=BG.cur;if(!I){res();return;}const from=I.rate;let i=0;const iv=setInterval(()=>{i++;setRate(from+(to-from)*i/steps);if(i>=steps){clearInterval(iv);res();}},ms/steps);});}
+function setRate(r){const I=BG.cur;if(!I||!isFinite(r)||r<=0)return;if(I.el){I.rate=r;I.el.playbackRate=r;return;}const t=A.ctx.currentTime;I.aPos=songPos();I.aT=t;I.rate=r;for(const k in I.stems)I.stems[k].src.playbackRate.setValueAtTime(r,t);}
+function rateGlide(to,ms,steps=10){return new Promise(res=>{const I=BG.cur;if(!I){res();return;}const from=isFinite(I.rate)?I.rate:1;let i=0;const iv=setInterval(()=>{i++;setRate(from+(to-from)*i/steps);if(i>=steps){clearInterval(iv);res();}},ms/steps);});}
 function bgState(m,now){
   const I=BG.cur;if(!I)return;const S=BGS[m]||BGS.normal;BG.state=m;const t=A.ctx.currentTime,tc=now?.01:.45;
   const W={};for(const k in S.w){const kk=I.stems[k]?k:'main';W[kk]=(W[kk]||0)+S.w[k];}
@@ -933,6 +998,7 @@ const L={
 const BUTLER='撮影係ヴァルター';
 
 /* ---------- 状態 ---------- */
+function RS(){return OP.rounds||ROUNDS;}
 const ROUNDS=[
   {no:'第一夜',name:'宵の茶会',hp:2,cups:[2,4],items:0,cls:''},
   {no:'第二夜',name:'真夜中の茶会',hp:4,cups:[3,6],items:2,cls:'midnight'},
@@ -1016,6 +1082,49 @@ function flash(cls,ms=900){const v=$('#vig');v.className=cls||'';v.style.opacity
 function shake(cls='shake'){app.classList.remove(cls);void app.offsetWidth;app.classList.add(cls);setTimeout(()=>app.classList.remove(cls),1500);}
 async function stamp(text,cls){const s=$('#stamp');s.textContent=text;s.className='stamp '+cls;void s.offsetWidth;s.classList.add('on');}
 async function banner(a,b){$('#bn1').textContent=a;$('#bn2').textContent=b;const n=$('#banner');n.classList.remove('on');void n.offsetWidth;n.classList.add('on');await wait(2600);}
+/* 放送ジャック: 4人目に勝った結末画面が乗っ取られて、魔王が現れる */
+let hjFast=false;
+const hw=ms=>new Promise(r=>{const t0=Date.now();const iv=setInterval(()=>{if(hjFast||Date.now()-t0>=ms){clearInterval(iv);r();}},30);});
+async function hjSay(text){const T=$('#hjTxt');T.textContent='';const H=$('#hijack');H.classList.add('talk');
+  for(const ch of text){T.textContent+=ch;if(!/[、。…！？ ]/.test(ch))osc({f:700+Math.random()*200,dur:.04,vol:.04,type:'square',lp:2600,rev:0});await hw(hjFast?4:38);}
+  await hw(1400);}
+async function hijack(){
+  const H=$('#hijack'),V=OPP.velmina;hjFast=false;H.className='on';
+  const im=$('#hjImg');const has=!!OIMG.velmina;if(has)im.src=IMGOK['img/velmina_hijack.png']?'img/velmina_hijack.png':'img/velmina_smug.png';im.onerror=()=>{im.src=OIMG.velmina||'';};
+  $('.hjFig').style.display=has?'':'none';
+  // 1 コメントが止まり、文字化けする
+  document.querySelectorAll('#ecmts .cm').forEach(c=>{c.style.animationPlayState='paused';c.textContent='■■■■■■';c.style.color='#d49bff';});
+  SE.glitch();await hw(700);
+  // 2 画面が裂ける
+  H.classList.add('tear');if(BG.cur)BG.cur.out.gain.setTargetAtTime(0,A.ctx.currentTime,.15);
+  for(let i=0;i<5;i++){SE.static();SE.glitch();await hw(260);}
+  // 3 ブラウン管が切れる
+  H.className='on black';osc({f:9000,dur:.5,vol:.03,rev:0});await hw(900);
+  // 4 カラーバーと発信音
+  H.className='on bars';osc({f:1000,dur:1.8,vol:.09,att:.01,rev:0});await hw(1900);
+  // 5 割れて、影が浮かび上がる
+  H.className='on crack';osc({f:50,dur:1.4,vol:.5,glide:28,type:'sawtooth',lp:300,rev:.3});noise({dur:.8,vol:.2,type:'lowpass',freq:600,freq2:100});shake();await hw(500);
+  H.className='on stage rise';let v=1204;const VV=$('#hjV');const vi=setInterval(()=>{v=Math.min(66666,Math.floor(v*1.35+97));VV.textContent=v.toLocaleString();},90);
+  if(A.ctx){heart(A.ctx.currentTime,.5);heart(A.ctx.currentTime+.9,.5);}
+  await hw(1600);
+  await hjSay('……よくも、わらわの番組を、好き放題に荒らしてくれたな');
+  // 6 姿を見せる
+  H.classList.add('reveal','flash');osc({f:45,dur:1.6,vol:.6,glide:30,type:'sawtooth',lp:400,rev:.4});noise({dur:.6,vol:.25,freq:5000,q:.5});SE.jingle();
+  burst(.5,.45,'heart',18);burst(.5,.45,'gold',30);shake();
+  for(let i=0;i<8;i++)setTimeout(()=>cmt(pick(['総帥きた！！','ラスボス','放送ジャック！？','逃げて','ちっちゃい','かわいい','魔王様！','画面乗っ取られた']),Math.random()<.4?'big':'pk',$('#hjCm')),i*220);
+  await hw(500);H.classList.add('named');SE.caught();await hw(1300);
+  clearInterval(vi);VV.textContent='66,666';
+  await hjSay('ふははは！ わらわこそ魔界チャンネルの総帥、魔王ヴェルミナじゃ！');
+  await hjSay('4人の仇は、わらわが取る。人間よ、わらわの番組で、最終回を迎えるがよい！');
+  H.classList.add('done');
+  await new Promise(res=>{$('#hjGo').onclick=()=>{SE.click();res('go');};$('#hjLater').onclick=()=>{SE.click();res('later');};}).then(a=>{
+    H.className='';hjFast=false;
+    if(a==='go'){if(oppReady(V)){OP=V;BG.hold=true;loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});}else{renderSelect();show('select');}}
+    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);}
+  });
+}
+$('#hijack').addEventListener('click',e=>{if(!e.target.closest('.hjBtns'))hjFast=true;});
+async function rewindFx(){const g=$('#game');SE.static();scratch();g.classList.remove('rewind');void g.offsetWidth;g.classList.add('rewind');stamp('編集','X');await wait(1400);g.classList.remove('rewind');}
 function poisonTint(){const h=$('#her');h.classList.remove('poisoned');void h.offsetWidth;h.classList.add('poisoned');setTimeout(()=>h.classList.remove('poisoned'),2200);}
 function herAnim(c){const h=$('#her');h.classList.remove('hit','lean');void h.offsetWidth;h.classList.add(c);}
 
@@ -1061,7 +1170,7 @@ function renderButtons(){
 function renderAll(){renderCandles();renderTray();renderBig();renderItems();renderCheat();renderButtons();}
 function updateMusic(){
   if(!G)return;
-  if(G.round===2)setMusic(G.hp.p===1?'climaxTense':'climax');
+  if(G.round>=RS().length-1)setMusic(G.hp.p===1?'climaxTense':'climax');
   else if(G.hp.p===1)setMusic('tense');
   else if(G.hp.e===1)setMusic('climax');
   else setMusic('normal');
@@ -1201,8 +1310,8 @@ $('#poll').onclick=()=>{if(!G||!G.poll)return;SE.open();const P=G.poll;
 let tellT=null;
 function startTells(){
   clearTimeout(tellT);if(!G||G.idx>=G.cups.length)return;const id=G.idx;
-  if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[G.round])G.known.e[id]=G.cups[id];
-    G.bluff=G.round===2&&Math.random()<.35;}
+  if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[Math.min(G.round,OP.sniff.length-1)])G.known.e[id]=G.cups[id];
+    G.bluff=G.round>=2&&Math.random()<.35;}
   const loop=()=>{if(!G||G.busy||G.turn!=='p'||G.idx!==id||!$('#game').classList.contains('on'))return;playTell();tellT=setTimeout(loop,3600+Math.random()*1600);};
   tellT=setTimeout(loop,1000);
 }
@@ -1328,6 +1437,26 @@ const OPP={
       lose:{kind:'結末　ペット',title:'リリムお姉さんのお気に入り',bg:'radial-gradient(120% 80% at 50% 20%,#7a1046,#0c0a0f 70%)',music:'bad',
         story:['妖しい瞳に見下ろされた瞬間、体から力が抜けた。','<span class="quote">「いい子ね。今日からあなたは、わたくしのペットよ」</span>','首には、ハートの飾りがついたリボンが結ばれていた。','今夜も配信のすみで、あなたはリリムの紅茶を運んでいる。']}},
     endOrder:['win','lose']},
+  velmina:{id:'velmina',name:'ヴェルミナ',title:'魔界チャンネル総帥 魔王',call:'ヴェルミナ',ch:'魔界チャンネル 公式',boss:true,
+    feat:'配信を乗っ取る総帥。コメントはサクラだらけ、道具をBANし、一夜に一度だけ映像を編集して巻き戻す。全四夜。',
+    sniff:[.35,.45,.55,.6],roles:['troll','troll','troll','mid','mid','good'],
+    rounds:[{no:'第一夜',name:'番組開始',hp:3,cups:[3,5],items:1,cls:'midnight'},{no:'第二夜',name:'視聴率の夜',hp:4,cups:[3,6],items:2,cls:'midnight'},
+            {no:'第三夜',name:'放送事故',hp:5,cups:[4,7],items:3,cls:'midnight'},{no:'最終夜',name:'終わらない放送',hp:6,cups:[5,8],items:3,cls:'dawn'}],
+    win1:['ぐぬぬ……まだじゃ！ 第二夜で叩きのめしてやる！','こ、こんなはずでは……次こそ本気じゃ！','……よかろう。最終回で、わらわの全てを見せてやる'],
+    lose:'ふはははは！ 今日からお主は、わらわの番組のAD（雑用係）じゃ！',
+    L:{hello:['ふははは！ わらわこそ魔界チャンネルの総帥、魔王ヴェルミナじゃ！ わらわの番組を荒らした人間め、ここで打ち切りにしてくれる！'],
+      r2:['まだ立っておるのか。しぶといやつめ……視聴者ども、もっと騒げ！'],r3:['ぐぬぬ……三夜目じゃと？ こんな展開、台本にないぞ！'],r4:['最終回じゃ！ 終わらない放送で、決着をつけてやる！'],
+      pSafe:['ちっ、紅茶か。運のいいやつめ','な、なぜ当たらんのじゃ！'],pPoison:['ふはは！ 見たか、視聴者ども！','苦しめ苦しめ！ 視聴率が上がるわ！','わらわに逆らうからじゃ'],
+      eSafe:['ふん、ただの紅茶じゃな','わらわの舌に合うではないか'],eHurt:['ぴゃっ……！ に、苦い……！','い、今のはなしじゃ！ なし！'],eLow:['う、うそじゃ……わらわが追いつめられるなど……','カメラを止めよ！ ……止まらんのか！？'],
+      eSelfSafe:['これはわらわが飲む。総帥の特権じゃ'],eSelfPoison:['……っ！ なんでじゃああ！'],eOffer:['飲め。総帥命令じゃ','ほれ、わらわからの施しじゃ'],eDrinkSelf:['これはわらわのものじゃ'],
+      caught:['見ておったぞ！ 監視カメラは百台あるのじゃ','ズルはBANじゃ、BAN！'],cheatOk:['……む？ いま画面が乱れたような……気のせいか'],sniff:['ふふん、台本に書いてあるのじゃ'],
+      skip:['けほっ！ に、にんにく……総帥に向かって無礼な！'],reload:['次のカップを並べよ！ 早う！'],
+      eItem:{spoon:'銀のさじで確かめるのじゃ',sugar:'あまいもので回復じゃ！',milk:'このカップは没じゃ',garlic:'このクッキーを食らえ！',bella:'特別演出じゃ、一滴入れてやろう',leaf:'茶葉よ、台本を見せよ'}},
+    ends:{win:{kind:'結末　最終回',title:'番組、乗っ取り返し',bg:'repeating-conic-gradient(from 0deg at 50% 100%,rgba(192,123,255,.35) 0 8deg,transparent 8deg 20deg),#170d1f',music:'good',
+        story:['最後の蝋燭が消え、ヴェルミナはぺたんと座りこんだ。','<span class="quote">「……わらわの、負けじゃ」</span>','そのとき、画面のすみから4人の配信者が顔を出した。ロゼリア、ルゥ、リリム、ミルフィ。','<span class="quote">「総帥さま、たまには負けるのも、いい番組になりますわよ」</span>','その夜、魔界チャンネル史上いちばんの視聴者数が記録された。']},
+      lose:{kind:'結末　打ち切り',title:'総帥のAD',bg:'radial-gradient(120% 80% at 50% 20%,#4a1a6a,#0c0a0f 70%)',music:'bad',
+        story:['気がつくと、首から「AD」の札を下げていた。','<span class="quote">「カンペを出すのじゃ！ 遅い！」</span>','あなたは今夜も、小さな総帥の番組を走り回っている。','コメント欄には「AD頑張れ」が流れていた。']}},
+    endOrder:['win','lose']},
   milfy:{id:'milfy',name:'ミルフィ',title:'魔女 占い配信者',call:'ミルフィ',ch:'ミルフィの星読みティータイムch',
     feat:'毎ターン未来を占って中身を知る。おかわりのポットで毒を足してくる。',sniff:[.15,.2,.25],roles:['good','good','mid','mid','troll','troll'],
     win1:['……ふむ。この流れは、占いに出ていませんでした','次の星回りは、わたしに味方するはずです'],lose:'占いどおりです。あなたは、わたしの棚に並ぶ運命でした',
@@ -1346,7 +1475,8 @@ const OPP={
     endOrder:['win','lose']}
 };
 let OP=OPP.rozeria;
-function oppReady(o){return !!OIMG[o.id];}
+function oppReady(o){return !!OIMG[o.id]&&(!o.boss||bossUnlocked());}
+function bossUnlocked(){return save.endings.some(k=>['dawn','pure','acc'].includes(k))&&['ruu','lilith','milfy'].every(o=>save.endings.includes(o+'_win'));}
 const OIMG={};
 Object.values(OPP).forEach(o=>{const im=new Image();im.onload=()=>{OIMG[o.id]=im.src;renderSelect();};im.src='img/'+o.id+'_normal.png';});
 function oppImgPrefix(){return 'img/'+OP.id+'_';}
@@ -1364,8 +1494,10 @@ function loadOppImages(){
 function oc(t){return typeof t==='string'?t.replace(/お嬢様/g,OP.call):t;}
 function renderSelect(){
   const box=$('#oppList');if(!box)return;
-  box.innerHTML=Object.values(OPP).map(o=>{const ok=oppReady(o);
-    return `<button class="opp ${ok?'':'lock'}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ok?`<img src="${OIMG[o.id]}" alt="">`:'<span class="soon">絵の準備中</span>'}</span><span class="tx"><small>${o.title}</small><b>${o.name}</b><em>${o.feat}</em></span></button>`;}).join('');
+  const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss));
+  box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=o.boss&&!bossUnlocked();
+    const ph=ok?`<img src="${OIMG[o.id]}" alt="">`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
+    return `<button class="opp ${ok?'':'lock'} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?'4人の配信者全員に勝つと、何かが起きる……':o.feat}</em></span></button>`;}).join('');
   box.querySelectorAll('.opp:not(.lock)').forEach(b=>b.onclick=()=>{SE.click();BG.hold=true;OP=OPPS(b.dataset.id);const tr=TR['battle_'+OP.id];if(tr)Object.values(tr.files).forEach(prefetch);loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});});
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
@@ -1377,18 +1509,19 @@ async function startGame(){
   await startRound(0);
 }
 async function startRound(r){
-  G.round=r;const R=ROUNDS[r];newRoles();renderPoll();G.max=R.hp;G.hp={p:R.hp,e:R.hp};G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
+  G.round=r;const R=RS()[r];G.editUsed=false;newRoles();renderPoll();G.max=R.hp;G.hp={p:R.hp,e:R.hp};G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
   $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`;
   G.busy=true;renderAll();updateMusic();
-  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner('本日の企画　'+R.no,R.name);
+  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no,R.name);
   if(r===0){await say('her',OP.L.hello[0],'wave',700);await say('butler','撮影係の執事、ヴァルターでございます。テーブルの右は視聴者さまの予想、よく当てる方も嘘つきもおります。そして……お嬢様は香りで中身に気づくことがございます。お顔とお手元を、よくご覧ください',null,900);await say('butler','お客様、作法をご説明いたします。手前のカップを、ご自分で飲むか、お嬢様に勧めるか。紅茶をご自分で飲めば、続けてあなたの番です',null,900);startBattleMusic();}
   else if(r===1)await say('her',pick(OP.L.r2),'smug',600);
+  else if(r===3&&OP.L.r4)await say('her',pick(OP.L.r4),'angry',700);
   else await say('her',pick(OP.L.r3),'sad',700);
   await reload(true);
   G.turn='p';await nextTurn();
 }
 async function reload(first){
-  const R=ROUNDS[G.round];
+  const R=RS()[G.round];
   if(!first)await say('her',OP.L.reload[0],'normal',200);
   const n=rnd(R.cups[0],R.cups[1]);let p=Math.max(1,Math.min(n-1,Math.round(n*(.35+Math.random()*.3))));
   const arr=[];for(let i=0;i<n;i++)arr.push(i<p?'P':'T');
@@ -1460,6 +1593,8 @@ async function drink(actor,drinker){
   G.bella=false;G.idx++;renderItems();
   await wait(700);
   if(dmg){G.hp[drinker]=Math.max(0,G.hp[drinker]-dmg);await blowCandle(drinker,dmg);}
+  if(OP.id==='velmina'&&drinker==='e'&&dmg&&!G.editUsed){G.editUsed=true;await rewindFx();G.hp.e=Math.min(G.max,G.hp.e+dmg);renderCandles();setEx('smug',true);
+    cmts('caught',3);await say('her','今のはカットじゃ！ 編集で巻き戻しておいたぞ。……一夜に一度だけじゃがな','smug',300);}
   if(both1)duck(false);
   if(c==='P'&&G.round>=1&&G.items.p.length<6&&G.hp.p>0&&G.hp.e>0&&Math.random()<.22){await wait(300);await giveTip(pick(ITEM_KEYS));}
   $('#bigCup').className='hide';renderTray();
@@ -1506,7 +1641,7 @@ async function doLeak(){
 }
 async function doSwap(){
   G.busy=true;renderButtons();
-  const chance=Math.max(.08,.34-.07*(G.hype-3)+.1*G.cheatsUsed+(G.round===2?.05:0));G.cheatsUsed++;
+  const chance=Math.max(.08,.34-.07*(G.hype-3)+.1*G.cheatsUsed+(G.round>=2?.05:0));G.cheatsUsed++;
   G.hype-=3;renderCheat();clearTimeout(tellT);if(G.poll&&G.poll.idx===G.idx)G.poll.swapped=true;
   SE.swap();const b=$('#bigCup');b.animate([{transform:'translateX(0)'},{transform:'translateX(-70px) rotate(-8deg)',opacity:.2},{transform:'translateX(70px) rotate(8deg)',opacity:.2},{transform:'translateX(0)'}],{duration:700});
   await wait(750);
@@ -1532,10 +1667,12 @@ async function enemyTurn(){
   setEx('normal');narr('お嬢様の番です。');await wait(500);
   if(OP.id==='ruu'&&Math.random()<.18){setEx('sad',true);await say('her','すぅ……すぅ……',null,500);cmts('idle',2);cmt('寝てて草','big');await say('butler','ルゥさまは、寝てしまわれました。あなたの番です',null,300);G.turn='p';await nextTurn();return;}
   if(OP.id==='lilith'&&G.hype>0&&Math.random()<.55){G.hype--;renderCheat();SE.lick();setEx('love',true);cmt(pick(['リリム様ー！','見下されたい','お姉さま…']),'big');await say('her',pick(['あなたの盛り上がり、わたくしがいただくわ','ほら、みんなわたくしに夢中よ？']),null,200);}
+  if(OP.id==='velmina'&&G.items.p.length&&Math.random()<.3){const i=Math.floor(Math.random()*G.items.p.length),k=G.items.p.splice(i,1)[0];renderItems();
+    SE.caught();stamp('BAN','X');cmt(pick(['BANされた','総帥こわい','道具が消えた']),'big');await say('her',`その${ITEMS[k].name}は、BANじゃ！`,'smug',300);}
   if(OP.id==='milfy'){const cand=[];for(let i=G.idx;i<G.cups.length;i++)if(!G.known.e[i])cand.push(i);if(cand.length){const i=pick(cand);G.known.e[i]=G.cups[i];if(Math.random()<.4){SE.leaf();await say('her','……水晶に、少し先の運命が映りました','smug',200);}}
     if(!G.potUsed&&G.cups.length-G.idx>=2&&G.hp.e<=G.hp.p&&Math.random()<.5){G.potUsed=true;G.cups.push('P');SE.pour();renderTray();cmts('cm',2);await say('her','おかわりのポットで、毒を1杯足しておきますね','smug',300);await say('butler','カップが1杯、増えました。中身は毒でございます',null,200);}}
   // 吸血鬼の鼻 (第三夜)
-  if(G.round===2&&!G.known.e[G.idx]&&Math.random()<.22){G.known.e[G.idx]=G.cups[G.idx];await say('her',OP.L.sniff[0],'smug',300);}
+  if(G.round>=2&&!G.known.e[G.idx]&&Math.random()<.22){G.known.e[G.idx]=G.cups[G.idx];await say('her',OP.L.sniff[0],'smug',300);}
   // 道具
   for(let guard=0;guard<6;guard++){
     const it=G.items.e,has=k=>it.indexOf(k);const kn=G.known.e[G.idx];
@@ -1567,8 +1704,8 @@ async function winRound(){
   G.busy=true;renderButtons();SE.win();setEx('sad');
   cmts('win',8,'big');addV(rnd(300,600));
   await banner('お茶会','あなたの勝ち');
-  if(G.round<2){
-    await say('her',OP.win1[G.round===0?0:1],'sad',700);
+  if(G.round<RS().length-1){
+    await say('her',OP.win1[Math.min(G.round,OP.win1.length-1)],'sad',700);
     await fadeIO(async()=>{});
     await startRound(G.round+1);
   }else{
@@ -1580,7 +1717,7 @@ async function loseGame(){
   G.busy=true;renderButtons();SE.lose();setEx('love');duck(true);cmts('lose',6);
   await say('her',OP.lose,'love',900);
   duck(false);
-  await ending(OP.id!=='rozeria'?'lose':G.round===2?'last':'servant');
+  await ending(OP.id!=='rozeria'?'lose':G.round>=2?'last':'servant');
 }
 async function fadeIO(fn){const f=$('#fade');f.classList.add('on');const guard=setTimeout(()=>f.classList.remove('on'),4000);await wait(850);try{await fn();}catch(e){}clearTimeout(guard);f.classList.remove('on');await wait(500);}
 
@@ -1604,13 +1741,14 @@ async function ending(id){
   await fadeIO(async()=>{
     show('ending');setMusic(E.music);
     {const im=OP.id==='rozeria'?'img/end_'+(id==='pure'?'dawn':id)+'.jpg':'img/end_'+OP.id+'_'+id+'.jpg';if(OP.id!=='rozeria')tryImg(im);$('#endBg').style.background=IMGOK[im]?`linear-gradient(180deg,rgba(11,4,8,.1),rgba(11,4,8,.6) 60%),url(${im}) center/cover`:E.bg;}$('#endKind').textContent=E.kind;$('#endTitle').textContent=E.title;
-    $('#endStory').innerHTML=E.story.concat(END_EXTRA[id]).map(s=>`<p>${s}</p>`).join('');
+    $('#endStory').innerHTML=E.story.concat(OP.id==='rozeria'&&END_EXTRA[id]?[END_EXTRA[id]]:[]).map(s=>`<p>${s}</p>`).join('');
     $('#album').innerHTML=ORD.map(k=>`<div class="${save.endings.includes(key(k))?'got':''} ${k===id?'now':''}">${save.endings.includes(key(k))?EN[k].title:'？？？'}</div>`).join('');
     $('#stats').innerHTML=`最高同時視聴者 ${G.peak.toLocaleString()}人　投げ銭 ${G.tips}回　すり替え ${G.cheatsUsed}回<br>${OP.name}の結末 ${ORD.filter(k=>save.endings.includes(key(k))).length} / ${ORD.length}`;
   });
   SE.bell();cmts(id==='servant'||id==='last'?'lose':'win',8);
   const ps=[...$('#endStory').children];for(const p of ps){await wait(1100);p.classList.add('on');}
   if(id==='dawn'||id==='pure'){for(let i=0;i<3;i++){burst(Math.random(),.2,'petal',20);await wait(300);}}
+  if(!OP.boss&&bossUnlocked()&&!save.hijack){save.hijack=1;store();await wait(2200);await hijack();}
 }
 
 /* ---------- 画面 ---------- */
@@ -1646,7 +1784,7 @@ function tryImg(src,fn){const im=new Image();im.onload=()=>{IMGOK[src]=1;fn&&fn(
 tryImg('img/bg_salon.jpg',src=>{const st=$('#stage');st.style.background=`url(${src}) center/cover`;st.querySelectorAll('.win,.curtain').forEach(e=>e.style.display='none');});
 tryImg('img/title_key.jpg',src=>{const t=$('#title');t.style.background=`linear-gradient(180deg,transparent 45%,rgba(11,4,8,.92) 78%),url(${src}) center/cover`;t.querySelectorAll('.moon,.castle,.figure').forEach(e=>e.style.display='none');});
 ['servant','last','dawn','acc'].forEach(k=>tryImg('img/end_'+k+'.jpg'));
-tryImg('img/butler.png');
+tryImg('img/butler.png');tryImg('img/velmina_hijack.png');
 ITEM_KEYS.forEach(k=>tryImg('img/item_'+k+'.png',src=>{ICONIMG[k]=src;if(G)renderItems();}));
 VIEWERS.forEach(v=>tryImg('img/viewer_'+v.k+'.png',src=>{VIMG[v.k]=src;}));
 loadOppImages();renderSelect();
