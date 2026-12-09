@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>POISON TEA PARTY</title>
-<meta name="description" content="吸血鬼のお嬢様たちと、紅茶と毒を飲ませ合う心理戦。魔界の生配信で、毒を飲むのはあなたか、相手か。">
+<meta name="description" content="魔界の配信者たちと、紅茶と毒を飲ませ合う心理戦。毒を飲むのはあなたか、配信者か。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="POISON TEA PARTY｜吸血姫の毒入りお茶会">
-<meta property="og:description" content="紅茶か、毒か。魔界の生配信で、お嬢様と命がけのお茶会。">
+<meta property="og:title" content="POISON TEA PARTY｜魔界配信者たちの毒入りお茶会">
+<meta property="og:description" content="紅茶か、毒か。魔界の配信者たちと、命がけのお茶会生配信。">
 <meta property="og:url" content="https://rkun-wolf.github.io/poison-tea-party/">
 <meta property="og:image" content="https://rkun-wolf.github.io/poison-tea-party/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -466,8 +466,8 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div class="ttl">
       <div class="chname">魔界チャンネル</div>
       <div class="logo"><span class="a">POISON</span><span class="b">TEA PARTY</span></div>
-      <div class="jp">吸血姫の毒入りお茶会　生配信</div>
-      <div class="catch">毒を飲むのは、あなたか、お嬢様か。<br>夜が明けるまで、席を立つことは許されない。</div>
+      <div class="jp">魔界配信者たちの毒入りお茶会</div>
+      <div class="catch">毒を飲むのは、あなたか、配信者か。<br>夜が明けるまで、この配信は終わらない。</div>
     </div>
     <div class="menu">
       <button class="btn" id="btnStart">生配信に出演する</button>
@@ -1218,7 +1218,7 @@ function idleTaunt(){clearTimeout(idleT);const id=G&&G.idx;idleT=setTimeout(()=>
 /* 髪と胸の二次的なゆれ: 体の動きに遅れてついてくるばね */
 const BODY={sway:0,lift:0,on:false};
 const GL={ok:false};
-const CHEST={lilith:{c:[.5,.76],r:.085,g:.0028}};
+const CHEST={lilith:{c:[.5,.76],r:.085,g:.0028},milfy:{c:[.5,.765],r:.07,g:.0024}};
 function glInit(){
   if(GL.tried)return GL.ok;GL.tried=true;
   try{const cv=$('#herCv');const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return false;
