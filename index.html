@@ -102,6 +102,25 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 
 .plate{position:absolute;left:10px;top:8px;z-index:6}
 .plate .nm{font-family:var(--hd);font-size:17px;letter-spacing:.14em;background:var(--bk);border:2px solid var(--wt);padding:2px 10px 4px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk)}
+.abil .abHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.abil .abFace{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:3px solid var(--wt);background:radial-gradient(circle at 50% 40%,#5a1030,#150a0f 75%);overflow:hidden;box-shadow:3px 3px 0 var(--pk)}
+.abil .abFace img{width:100%;height:150%;object-fit:cover;object-position:50% 0}
+.abil small{font-size:11px;color:var(--pk2);letter-spacing:.15em}
+.abil h2{margin:0}
+.abil .abFeat{font-size:12px;opacity:.85;margin:4px 0 10px}
+.abRow{position:relative;margin:0 0 8px;padding:8px 10px 8px 12px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.18);border-radius:14px}
+.abRow b{display:block;font-size:14px;color:var(--wt)}
+.abRow b em{font-style:normal;font-size:10px;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--pk);color:#fff;vertical-align:2px}
+.abRow b em.weak{background:#6dbb5a}
+.abRow b em.off{background:#555}
+.abRow p{margin:3px 0 0;font-size:12px;line-height:1.55}
+.abRow .meter{height:6px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.abRow .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pk2),var(--pk))}
+.abNote{font-size:11px;opacity:.7;margin:2px 0 6px}
+#plateNm{cursor:pointer;position:relative}
+#plateNm .abTag{position:absolute;right:-12px;bottom:-12px;font-family:var(--jp);font-size:9px;letter-spacing:.05em;background:var(--pk);color:#fff;border:2px solid var(--bk);border-radius:999px;padding:1px 6px;transform:rotate(6deg);animation:abPulse 1.6s ease-in-out infinite}
+@keyframes abPulse{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
+#her{cursor:pointer}
 .plate .nm small{display:block;font-family:var(--jp);font-size:10px;letter-spacing:.2em;color:var(--pk2)}
 .candles{display:flex;gap:3px;align-items:flex-end;margin-top:6px;height:36px}
 .candle{width:16px;height:36px;position:relative}
@@ -615,7 +634,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
       <div class="win"></div>
       <div class="curtain l"></div><div class="curtain r"></div>
       <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div><img id="pHand" alt="">
-      <div class="plate"><div class="nm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div></div>
+      <div class="plate"><div class="nm" id="plateNm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div></div>
       <div class="herItems" id="herItems"></div>
       <div class="skipTag" id="herSkip">むせて休み中</div>
       <div class="cmts" id="cmts"></div>
@@ -702,6 +721,12 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
   </div></div>
 
   <!-- 予想のくわしい内容 -->
+  <div class="overlay" id="abilOv"><div class="panel abil">
+    <div class="abHead"><span class="abFace" id="abFace"></span><div><small id="abTitle"></small><h2 id="abName"></h2></div></div>
+    <p class="abFeat" id="abFeat"></p>
+    <div id="abList"></div>
+    <button class="btn" data-close>閉じる</button>
+  </div></div>
   <div class="overlay" id="pollOv"><div class="panel">
     <h2>視聴者の予想</h2>
     <p style="font-size:12px">今のカップへの投票と、この夜の的中数です。よく当てる人も、わざと外す荒らしもいます。荒らしは夜ごとに入れかわります。</p>
@@ -1574,7 +1599,7 @@ function loadOppImages(){
   im.onload=()=>{if(OP.id===id)st.style.background=`url(${bgSrc}) center/cover`;};
   im.onerror=()=>{if(OP.id===id)st.style.background=IMGOK['img/bg_salon.jpg']?'url(img/bg_salon.jpg) center/cover':'';};im.src=bgSrc;
   if(OP.endOrder&&id!=='rozeria')OP.endOrder.forEach(k=>tryImg('img/end_'+id+'_'+k+'.jpg'));
-  $('.plate .nm').innerHTML=`<small>${OP.title}</small>${OP.name}`;
+  $('.plate .nm').innerHTML=`<small>${OP.title}</small>${OP.name}`+(save.seenAbil?'':'<i class="abTag">タップで能力</i>');
   $('#btnHer').innerHTML=`勧める<small>${OP.call}に飲ませる</small>`;
 }
 function oc(t){return typeof t==='string'?t.replace(/お嬢様/g,OP.call):t;}
@@ -1588,6 +1613,47 @@ function renderSelect(){
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
 
+
+
+/* ---------- 相手の能力 ---------- */
+function sniffNow(){if(!G||G.round===0)return null;const a=OP.sniff;return Math.min(.95,a[Math.min(G.round,a.length-1)]+(save.hardOn?.1:0));}
+function nightName(i){return ['第一夜','第二夜','第三夜','第四夜'][i]||'';}
+function abilRows(){
+  const pc=v=>Math.round(v*100)+'%',sn=sniffNow(),rows=[];
+  const nose=(label,extra)=>{const per=Array.from({length:RS().length-1},(_,j)=>{const i=j+1,v=OP.sniff[Math.min(i,OP.sniff.length-1)];return `${nightName(i)} ${pc(Math.min(.95,v+(save.hardOn?.1:0)))}`;}).join('　');
+    rows.push({n:label,tag:sn==null?['今夜は気づかない','off']:['今夜 '+pc(sn)],meter:sn,d:`カップの香りで中身に気づくことがある。気づくとクセが出る(ニヤリ＝毒、ふたをコツコツ＝紅茶)。<br>${per}${extra||''}`});};
+  const id=OP.id;
+  if(id==='rozeria'){nose('香りで見抜く');}
+  if(id==='ruu'){nose('鼻がとてもいい','<br>5人の中でいちばん鼻がきく。');
+    rows.push({n:'うっかり寝落ち',tag:['約18%'],d:'自分の番のはじめに、ときどき寝てしまう。寝ると番がとばされ、あなたの番になる。'});}
+  if(id==='lilith'){nose('香りで見抜く');
+    rows.push({n:'盛り上がり泥棒',tag:['約55%'],d:'自分の番に、あなたの盛り上がりが1つ以上あると、1つ奪っていく。ためこむより早めに使うのが吉。'});
+    rows.push({n:'信者の荒らし',tag:['荒らし3人'],d:'視聴者の予想に、わざと外す荒らしが6人中3人まぎれる。予想をうのみにしないこと。'});
+    rows.push({n:'弱点：にんにく',tag:['弱点','weak'],d:'にんにくクッキーを勧めると、むせて番を休むうえに、リリムの蝋燭が1本消える。'});}
+  if(id==='milfy'){
+    rows.push({n:'水晶占い',tag:['毎ターン'],d:'自分の番ごとに、まだ知らないカップを1つ占い、中身を知る。占ったカップにはクセが出やすい。'});
+    rows.push({n:'おかわりのポット',tag:G&&G.potUsed?['今夜は使用済み','off']:['一夜に一度'],d:'残りが2杯以上で、自分が互角か不利なとき、約50%で毒のカップを1杯足してくる。'});
+    nose('香り(にぶい)','<br>鼻はにぶいが、そのぶん占いで補う。');}
+  if(id==='velmina'){
+    rows.push({n:'全四夜',tag:['ボス'],d:'ほかの相手より一夜多い、四夜勝負。'});
+    rows.push({n:'サクラのコメント',tag:['荒らし3人'],d:'視聴者の予想は6人中3人が荒らし。信用できるのは1人だけ。'});
+    rows.push({n:'BAN',tag:['約30%'],d:'自分の番に、あなたの道具を1つ消すことがある。持ちすぎず、使えるうちに使うこと。'+(G&&G.banned?`<br>この配信でBANされた道具：${G.banned}個`:'')});
+    rows.push({n:'映像の編集',tag:G&&G.editUsed?['今夜は使用済み','off']:['一夜に一度'],d:'毒を飲んでも、一夜に一度だけ巻き戻して蝋燭を戻す。編集を使わせてから、もう一度毒を。'});
+    nose('香りで見抜く');}
+  rows.push({n:'はったり(全員)',tag:G&&G.round>=2?['今夜あり']:['第三夜から','off'],d:'第三夜からは、わざと逆のクセを見せてくることがある(約35%)。クセだけを信じすぎないこと。'});
+  return rows;
+}
+function openAbil(){
+  if(!OP)return;SE.open();
+  if(!save.seenAbil){save.seenAbil=1;store();const t=document.querySelector('#plateNm .abTag');if(t)t.remove();}
+  $('#abFace').innerHTML=EXIMG.normal?`<img src="${EXIMG.normal}" alt="">`:'';
+  $('#abTitle').textContent=OP.title;$('#abName').textContent=OP.name;$('#abFeat').textContent=OP.feat;
+  $('#abList').innerHTML=(save.hardOn?'<p class="abNote">ハードモード：香りで見抜く確率が10%上がっています</p>':'')+abilRows().map(r=>`<div class="abRow"><b>${r.n}${r.tag?`<em class="${r.tag[1]||''}">${r.tag[0]}</em>`:''}</b><p>${r.d}</p>${r.meter!=null?`<div class="meter"><i style="width:${Math.round(r.meter*100)}%"></i></div>`:''}</div>`).join('');
+  $('#abilOv').classList.add('on');
+}
+$('#her').addEventListener('click',e=>{if(!$('#game').classList.contains('on'))return;e.stopPropagation();openAbil();});
+$('#plateNm').addEventListener('click',e=>{e.stopPropagation();openAbil();});
+$('#abilOv').addEventListener('click',e=>{if(e.target.id==='abilOv'){SE.click();e.currentTarget.classList.remove('on');}});
 
 /* ---------- 隠し結末 ---------- */
 Object.assign(OPP.ruu.ends,{secret:{kind:'隠し結末',title:'朝まで夜ふかし',bg:'radial-gradient(120% 80% at 50% 100%,#c9a6ff,#3a2a5a 55%,#0c0a0f)',music:'good',
