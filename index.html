@@ -424,8 +424,8 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #stage{min-height:260px}
 #stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 62%,rgba(255,190,220,.28),rgba(255,120,170,.08) 45%,transparent 70%),linear-gradient(180deg,transparent 70%,rgba(12,10,15,.55))}
 #her{height:calc(100% + 12px);bottom:-20px;max-width:100%;filter:drop-shadow(0 0 18px rgba(255,120,170,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.55))}
-.cmts{bottom:auto;height:46%}
-.cm{opacity:.82}
+.cmts{bottom:auto;height:22%}
+.cm{opacity:.82;font-size:15px}
 .roundName{font-size:12px;padding:3px 11px;bottom:8px}
 .plate .nm{font-size:15px}
 #table{height:120px}
@@ -501,6 +501,41 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #hijack.done .hjSkip{display:none}
 #hijack::before,#hijack::after,.hjTear,.hjBars,.hjFig,.hjName,.hjTxt,.hjView,.hjSkip{pointer-events:none}
 .hjBtns{z-index:5}
+
+/* 図鑑・実績・シェア・ハード */
+.lst{padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;align-items:stretch}
+.lst .backBtn{margin-top:16px}
+.dx{display:flex;gap:12px;background:var(--bk2);border:3px solid var(--wt);border-radius:18px;padding:10px;margin-bottom:12px;box-shadow:0 5px 0 var(--pk)}
+.dx.boss{border-color:#d49bff;box-shadow:0 5px 0 #8b4dff}
+.dx .ph{width:96px;height:106px;flex:none;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5a1030,#150a0f 75%)}
+.dx .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 0}
+.dx .ph .soon{display:grid;place-items:center;height:100%;font-family:var(--hd);color:var(--gray)}
+.dx .tx{flex:1;min-width:0}
+.dx small{display:block;font-size:10px;color:var(--pk2)}
+.dx b{display:block;font-family:var(--hd);font-weight:400;font-size:18px}
+.dx .st{font-size:11px;font-weight:500;line-height:1.6;margin-top:2px;color:#e8dce6}
+.dx .st span{color:var(--yl)}
+.dx .q{font-size:11px;font-weight:500;color:var(--pk2);margin-top:4px;line-height:1.5}
+.dx .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dx .chips i{font-style:normal;font-size:10px;padding:2px 7px;border-radius:999px;border:1.5px dashed rgba(244,240,243,.35);color:var(--gray)}
+.dx .chips i.got{border:1.5px solid var(--wt);background:var(--dpk);color:#fff}
+.ac{display:flex;gap:10px;align-items:center;background:var(--bk2);border:2.5px solid rgba(244,240,243,.3);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.ac.got{border-color:var(--yl);box-shadow:0 4px 0 var(--pk)}
+.ac .md{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--hd);font-size:18px;background:#2a2230;color:var(--gray);border:2.5px solid rgba(244,240,243,.3)}
+.ac.got .md{background:radial-gradient(circle at 40% 35%,#fff2c0,#f5c451 55%,#a8782a);color:var(--bk);border-color:var(--wt)}
+.ac b{display:block;font-family:var(--hd);font-weight:400;font-size:15px}
+.ac small{display:block;font-size:11px;font-weight:500;color:#e8dce6}
+.ac em{font-style:normal;font-size:10px;color:var(--yl)}
+#toast{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:80;transform:translate(-50%,-160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);background:var(--yl);color:var(--bk);border:3px solid var(--bk);border-radius:999px;padding:6px 16px;font-family:var(--hd);font-size:13px;white-space:nowrap;box-shadow:0 4px 0 var(--pk)}
+#toast.on{transform:translate(-50%,0)}
+#toast small{font-family:var(--jp);font-size:10px;margin-right:6px}
+.selinfo{display:flex;justify-content:center;gap:10px;margin-top:8px;flex-wrap:wrap;font-size:12px}
+.selinfo span{background:var(--bk2);border:2px solid var(--wt);border-radius:999px;padding:2px 10px}
+.selinfo span b{color:var(--yl);font-family:var(--hd);font-weight:400}
+.hardBtn{font-family:var(--hd);font-size:12px;color:var(--wt);background:var(--bk2);border:2.5px solid #d49bff;border-radius:999px;padding:3px 12px}
+.hardBtn.on{background:#8b4dff;box-shadow:0 0 14px rgba(212,155,255,.8)}
+.hardTag{display:inline-block;font-family:var(--hd);font-size:11px;background:#8b4dff;color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px}
+#btnShare{font-size:15px}
 </style>
 </head>
 <body>
@@ -525,14 +560,27 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div class="menu">
       <button class="btn" id="btnStart">生配信に出演する</button>
       <div class="row"><button class="btn sub" id="btnHow">作法を聞く</button><button class="btn sub" id="btnSet1">設定</button></div>
+      <div class="row"><button class="btn sub" id="btnDex">配信者図鑑</button><button class="btn sub" id="btnAch">実績</button></div>
     </div>
     <div class="credit">Created by あーるくん。</div>
     <div class="crt"></div>
   </section>
 
+  <!-- 配信者図鑑 -->
+  <section id="dex" class="screen lst">
+    <div class="selhd"><div class="chname">魔界チャンネル</div><h2>配信者図鑑</h2><p id="dexSum"></p></div>
+    <div id="dexList"></div>
+    <button class="btn sub backBtn">もどる</button>
+  </section>
+  <!-- 実績 -->
+  <section id="achv" class="screen lst">
+    <div class="selhd"><div class="chname">魔界チャンネル</div><h2>実績</h2><p id="achSum"></p></div>
+    <div id="achList"></div>
+    <button class="btn sub backBtn">もどる</button>
+  </section>
   <!-- 相手を選ぶ -->
   <section id="select" class="screen">
-    <div class="selhd"><div class="chname">魔界チャンネル</div><h2>今夜のコラボ相手</h2><p>お茶会の相手を選んでください</p></div>
+    <div class="selhd"><div class="chname">魔界チャンネル</div><h2>今夜のコラボ相手</h2><p>お茶会の相手を選んでください</p><div class="selinfo" id="selInfo"></div></div>
     <div id="oppList"></div>
     <button class="btn sub" id="selBack">もどる</button>
   </section>
@@ -573,7 +621,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     </div>
     <div id="hsheet"><h3><span>盛り上がりを使う</span><span id="hsNow">0</span></h3>
       <button class="hop" data-op="cm" data-c="1"><span class="cost">1</span><span><b>CM休憩</b><small>残りのカップを並べ直す。お嬢様が知っている中身も、あなたが知っている中身も白紙にもどる</small></span></button>
-      <button class="hop" data-op="leak" data-c="2"><span class="cost">2</span><span><b>ネタバレ要求</b><small>視聴者に、今のカップの中身をばらしてもらう。必ず本当のことを言う</small></span></button>
+      <button class="hop" data-op="leak" data-c="2"><span class="cost">2</span><span><b>ネタバレ要求</b><small>視聴者に、今のカップの中身をばらしてもらう。必ず本当のことを言う。一夜のうちに使うたび値上がりする</small></span></button>
       <button class="hop" data-op="swap" data-c="3"><span class="cost">3</span><span><b>すり替え</b><small>今のカップの中身を、紅茶と毒で入れかえる。盛り上がっているほど見つかりにくい</small></span></button>
       <button class="btn sub" id="hsNo">もどす</button></div>
     <div id="sheet"><div class="hd"><div class="ic" id="shIc"></div><div><h3 id="shName"></h3><p id="shDesc"></p></div></div>
@@ -590,7 +638,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
       <div class="story" id="endStory"></div>
       <div class="album" id="album"></div>
       <div class="stats" id="stats"></div>
-      <div class="btns"><button class="btn" id="btnAgain">もう一度配信に出る</button><button class="btn sub" id="btnToTitle">題名へもどる</button></div>
+      <div class="btns"><button class="btn gold" id="btnShare">結果をXでシェア</button><button class="btn" id="btnAgain">もう一度配信に出る</button><button class="btn sub" id="btnToTitle">題名へもどる</button></div>
     </div>
   </section>
 
@@ -598,6 +646,9 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
   <div class="stamp" id="stamp"></div>
   <div id="banner"><div class="l1" id="bn1"></div><div class="l2" id="bn2"></div><div class="bar"></div></div>
   <canvas id="fx"></canvas>
+  <div id="toast"></div>
+  <div class="overlay" id="shareOv"><div class="panel"><h2>結果画像</h2><img id="shareImg" alt="" style="width:100%;border-radius:12px;border:2px solid #fff"><p style="font-size:12px;margin-top:8px">画像を長押しで保存できます。保存した画像をXの投稿に添えてください。</p>
+    <button class="btn gold" id="shareX">Xの投稿画面をひらく</button><button class="btn sub" data-close>閉じる</button></div></div>
   <!-- 放送ジャック(魔王の登場) -->
   <div id="hijack">
     <div class="hjTear"></div>
@@ -762,23 +813,26 @@ let seq={mode:'title',step:0,next:0,timer:null,want:'title'};
 function startSeq(){if(seq.timer)return;seq.next=A.ctx.currentTime+.1;seq.timer=setInterval(tick,40);}
 /* 曲: 対戦は届いた曲(3つの版を同じ拍で重ねて切りかえ)、題名と結末は雰囲気に合わせて作った曲 */
 const TR={
-  battle:{files:{main:'battle_main',tense:'battle_tense',climax:'battle_climax'},s:17.783,e:46.228,beat:60/135,ph:.005},
-  battle_ruu:{files:{main:'ruu_main',tense:'ruu_tense',climax:'ruu_climax'},s:15.8518,e:51.4088,beat:0.55558,ph:.2956},
-  battle_lilith:{files:{main:'lilith_main',tense:'lilith_tense',climax:'lilith_climax'},s:0,e:59.5296,beat:0.78328,ph:0},
-  battle_milfy:{files:{main:'milfy_main',tense:'milfy_tense',climax:'milfy_climax'},s:7.8086,e:142.5778,beat:60/130,ph:.424},
+  battle:{files:{main:'bt_battle',hb:'hb_battle.wav',dr:'dr_battle.wav'},s:17.7828,e:39.1161,beat:0.44444,ph:0.005,ov:{hb:3.55556,dr:1.77778}},
+  battle_ruu:{files:{main:'bt_ruu',hb:'hb_ruu.wav',dr:'dr_ruu.wav'},s:15.8518,e:46.9643,beat:0.55558,ph:0.2956,ov:{hb:4.44463,dr:2.22231}},
+  battle_lilith:{files:{main:'bt_lilith',hb:'hb_lilith.wav',dr:'dr_lilith.wav'},s:0.0,e:25.065,beat:0.78328,ph:-12.5325,ov:{hb:6.26626,dr:3.13311}},
+  battle_velmina:{files:{main:'bt_velmina',hb:'hb_velmina.wav',dr:'dr_velmina.wav'},s:7.807,e:85.369,beat:0.473,ph:0.2389,ov:{hb:3.784,dr:1.892}},
+  battle_milfy:{files:{main:'bt_milfy',hb:'hb_milfy.wav',dr:'dr_milfy.wav'},s:7.8086,e:81.6548,beat:0.46154,ph:0.424,ov:{hb:3.69229,dr:1.84617}},
   title:{files:{main:'title'},s:3.5556,e:28.4444,beat:60/135,ph:0},
   good:{files:{main:'end_good'},s:0,e:40,beat:60/96,ph:0},
   bad:{files:{main:'end_bad'},s:0,e:27.4286,beat:60/70,ph:0}
 };
 const PRE={},BUF={};
-['title','battle_main','battle_tense','battle_climax','end_good','end_bad'].forEach(f=>{PRE[f]=fetch('audio/'+f+'.mp3').then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer();});PRE[f].catch(()=>{});});
-function prefetch(f){if(!PRE[f]){PRE[f]=fetch('audio/'+f+'.mp3').then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer();});PRE[f].catch(()=>{});}return PRE[f];}
-async function getBuf(f){if(BUF[f])return BUF[f];const ab=await prefetch(f);
+function prefetch(f){if(!PRE[f]){PRE[f]=fetch('audio/'+(f.includes('.')?f:f+'.mp3')).then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer();});PRE[f].catch(()=>{});}return PRE[f];}
+['title','bt_battle','hb_battle.wav','dr_battle.wav'].forEach(prefetch);
+/* 使い終わった曲は捨てて、スマホの負担を減らす */
+function dropBufs(keep){for(const f in BUF)if(!keep.includes(f)&&f!=='title')delete BUF[f];}
+async function getBuf(f){if(BUF[f])return BUF[f];const ab=await prefetch(f);delete PRE[f];
   BUF[f]=await new Promise((res,rej)=>{const q=A.ctx.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej);});return BUF[f];}
 const BG={ready:false,cur:null,want:null,state:'title'};
 const BGS={
-  normal:{w:{main:1},lp:20000,rate:1},tense:{w:{tense:1},lp:20000,rate:1},climax:{w:{climax:1},lp:20000,rate:1},
-  climaxTense:{w:{climax:.75,tense:.6},lp:9000,rate:1},silent:{w:{tense:.6},lp:420,rate:1},
+  normal:{w:{main:1},lp:20000,rate:1},tense:{w:{main:.8,hb:1},lp:1100,rate:1},climax:{w:{main:1,dr:.85},lp:20000,rate:1},
+  climaxTense:{w:{main:.9,dr:.6,hb:.6},lp:5000,rate:1},silent:{w:{main:.5,hb:.7},lp:420,rate:1},
   title:{w:{main:1},lp:20000,rate:1},good:{w:{main:1},lp:20000,rate:1},bad:{w:{main:1},lp:20000,rate:1}
 };
 function loadBgm(){if(BG.ready||!A.ctx)return;const c=A.ctx;BG.mix=c.createGain();BG.lp=c.createBiquadFilter();BG.lp.type='lowpass';BG.lp.frequency.value=20000;BG.lp.Q.value=.8;
@@ -789,14 +843,16 @@ async function playTrack(name,fadeIn){
   const c=A.ctx;BG.want=name;if(BG.cur&&BG.cur.name===name)return BG.cur;
   const old=BG.cur;BG.cur=null;
   if(old){old.out.gain.setTargetAtTime(0,c.currentTime,.25);setTimeout(()=>{try{old.stop()}catch(e){}},1600);}
-  const T=TR[name],inst={name,T,stems:{},rate:1};
+  const T=TR[name],inst={name,T,stems:{},rate:1};dropBufs(Object.values(T.files));
   try{for(const k in T.files)inst.stems[k]={buf:await getBuf(T.files[k])};}
   catch(e){return elTrack(name);}
   if(BG.want!==name)return null;
   inst.out=c.createGain();inst.out.gain.value=0;inst.out.connect(BG.mix);
   const when=c.currentTime+.06;
   for(const k in inst.stems){const st=inst.stems[k];st.g=c.createGain();st.g.gain.value=0;st.g.connect(inst.out);
-    const n=c.createBufferSource();n.buffer=st.buf;n.loop=true;n.loopStart=T.s;n.loopEnd=T.e;n.connect(st.g);n.start(when,0);st.src=n;}
+    const n=c.createBufferSource();n.buffer=st.buf;n.loop=true;
+    if(k==='main'){n.loopStart=T.s;n.loopEnd=T.e;n.start(when,0);}else{const L=st.buf.duration;n.start(when,(((-T.ph)%L)+L)%L);}
+    n.connect(st.g);st.src=n;}
   inst.aT=when;inst.aPos=0;inst.stop=()=>{for(const k in inst.stems)inst.stems[k].src.stop();};
   inst.out.gain.setTargetAtTime(1,when,fadeIn||.2);BG.cur=inst;return inst;
 }
@@ -813,7 +869,7 @@ function setRate(r){const I=BG.cur;if(!I||!isFinite(r)||r<=0)return;if(I.el){I.r
 function rateGlide(to,ms,steps=10){return new Promise(res=>{const I=BG.cur;if(!I){res();return;}const from=isFinite(I.rate)?I.rate:1;let i=0;const iv=setInterval(()=>{i++;setRate(from+(to-from)*i/steps);if(i>=steps){clearInterval(iv);res();}},ms/steps);});}
 function bgState(m,now){
   const I=BG.cur;if(!I)return;const S=BGS[m]||BGS.normal;BG.state=m;const t=A.ctx.currentTime,tc=now?.01:.45;
-  const W={};for(const k in S.w){const kk=I.stems[k]?k:'main';W[kk]=(W[kk]||0)+S.w[k];}
+  const W={};for(const k in S.w){if(I.stems[k])W[k]=(W[k]||0)+S.w[k];else if(k!=='hb'&&k!=='dr')W.main=(W.main||0)+S.w[k];}
   for(const k in I.stems)I.stems[k].g.gain.setTargetAtTime(Math.min(1,W[k]||0),t,tc);
   BG.lp.frequency.setTargetAtTime(S.lp,t,tc);
 }
@@ -1007,7 +1063,7 @@ const ROUNDS=[
 let G=null;
 function newGame(){
   G={round:0,hp:{p:2,e:2},max:2,cups:[],idx:0,turn:'p',items:{p:[],e:[]},known:{p:{},e:{}},bella:false,skip:{p:false,e:false},
-     hype:0,viewers:rnd(600,900),peak:0,tips:0,cheatsUsed:0,caughtN:0,busy:true,drinks:0,poisonGiven:0,first:true};
+     hype:0,viewers:rnd(600,900),peak:0,tips:0,cheatsUsed:0,caughtN:0,sugarHeals:0,banned:0,lostCandle:0,hypeUsed:0,itemsUsed:0,leaks:0,busy:true,drinks:0,poisonGiven:0,first:true};
 }
 
 /* ---------- 会話 ---------- */
@@ -1164,7 +1220,7 @@ function hypeUp(n){G.hype=Math.min(5,G.hype+n);renderCheat();}
 function renderButtons(){
   const my=!G.busy&&G.turn==='p'&&G.idx<G.cups.length;
   $('#btnSelf').disabled=!my;$('#btnHer').disabled=!my;
-  $('#btnCheat').disabled=!(my&&G.hype>=1);$('#btnCheat').classList.toggle('ready',my&&G.hype>=3);
+  $('#btnCheat').style.display=G.round===0?'none':'';$('#btnCheat').disabled=!(my&&G.hype>=1);$('#btnCheat').classList.toggle('ready',my&&G.hype>=3);
   $('#shelf').style.opacity=my?1:.55;$('#shelf').style.pointerEvents=my?'auto':'none';
 }
 function renderAll(){renderCandles();renderTray();renderBig();renderItems();renderCheat();renderButtons();}
@@ -1187,7 +1243,7 @@ $('#shNo').onclick=()=>{SE.click();closeSheet();};
 $('#shYes').onclick=async()=>{
   const i=sheetI,k=G.items.p[i];closeSheet();if(!k||G.busy)return;
   const why=cantUse('p',k);if(why){SE.deny();await say('butler',why,null,500);renderButtons();return;}
-  G.busy=true;renderButtons();G.items.p.splice(i,1);renderItems();
+  G.busy=true;renderButtons();G.items.p.splice(i,1);renderItems();G.itemsUsed++;
   if(await useItem('p',k)==='drank')return;
   if(await checkAfter())return;
   G.busy=false;renderAll();
@@ -1263,10 +1319,10 @@ const VIMG={},ICONIMG={};
 function iconHTML(k){return ICONIMG[k]?`<img src="${ICONIMG[k]}" alt="">`:ICON[k];}
 let cmRow=0,cmLast=0;
 function cmt(text,cls='',layer,html){
-  layer=layer||$('#cmts');if(!layer||!layer.offsetParent)return;if(!cls.includes('tip')&&layer.children.length>=6)return;
+  layer=layer||$('#cmts');if(!layer||!layer.offsetParent)return;if(!cls.includes('tip')&&layer.children.length>=4)return;
   const el=document.createElement('div');el.className='cm '+cls;if(html)el.innerHTML=html;else el.textContent=oc(text);
-  const rows=Math.max(3,Math.floor(layer.clientHeight/32));cmRow=(cmRow+1+Math.floor(Math.random()*2))%rows;
-  el.style.top=(4+cmRow*32)+'px';el.style.setProperty('--w',layer.clientWidth+'px');el.style.setProperty('--d',(cls.includes('tip')?6.5:4+Math.random()*2.5)+'s');
+  const rows=Math.max(2,Math.floor(layer.clientHeight/28));cmRow=(cmRow+1+Math.floor(Math.random()*2))%rows;
+  el.style.top=(4+cmRow*28)+'px';el.style.setProperty('--w',layer.clientWidth+'px');el.style.setProperty('--d',(cls.includes('tip')?6.5:4+Math.random()*2.5)+'s');
   layer.appendChild(el);el.addEventListener('animationend',()=>el.remove());
   if(Date.now()-cmLast>260){cmLast=Date.now();SE.cm();}
 }
@@ -1294,7 +1350,7 @@ function newRoles(){const r=OP.roles.slice();for(let i=r.length-1;i>0;i--){const
 function makePoll(){
   if(!G||G.idx>=G.cups.length)return;const truth=G.cups[G.idx],acc={good:.85,mid:.5,troll:.15};
   const votes=VIEWERS.map((v,i)=>Math.random()<acc[G.vroles[i]]?truth:(truth==='P'?'T':'P'));
-  let r=Math.max(.28,.8-.1*G.hype)+(Math.random()-.5)*.22;r=Math.min(.95,Math.max(.05,r));
+  let r=Math.max(.28,(save.hardOn?.66:.72)-.1*G.hype)+(Math.random()-.5)*.22;r=Math.min(.95,Math.max(.05,r));
   G.poll={idx:G.idx,votes,pp:Math.round((truth==='P'?r:1-r)*100)};renderPoll();
 }
 function avHTML(v){return VIMG[v.k]?`<img src="${VIMG[v.k]}" alt="">`:v.n[0];}
@@ -1310,14 +1366,15 @@ $('#poll').onclick=()=>{if(!G||!G.poll)return;SE.open();const P=G.poll;
 /* お嬢様のクセ */
 let tellT=null;
 function startTells(){
-  clearTimeout(tellT);if(!G||G.idx>=G.cups.length)return;const id=G.idx;
-  if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[Math.min(G.round,OP.sniff.length-1)])G.known.e[id]=G.cups[id];
+  clearTimeout(tellT);if(!G||G.idx>=G.cups.length||G.round===0)return;const id=G.idx;
+  if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[Math.min(G.round,OP.sniff.length-1)]+(save.hardOn?.1:0))G.known.e[id]=G.cups[id];
     G.bluff=G.round>=2&&Math.random()<.35;}
   const loop=()=>{if(!G||G.busy||G.turn!=='p'||G.idx!==id||!$('#game').classList.contains('on'))return;playTell();tellT=setTimeout(loop,3600+Math.random()*1600);};
   tellT=setTimeout(loop,1000);
 }
 function playTell(){
-  let k=G.known.e[G.idx];if(!k)return;if(G.bluff)k=k==='P'?'T':'P';
+  let k=G.known.e[G.idx];if(!k)return;
+  if(!save.seenTell){save.seenTell=1;store();setTimeout(()=>say('butler','……今のお顔。お相手は、香りで中身に気づいておいでのようです。ニヤリと笑えば毒、ふたをたたけば紅茶のしるしでございます',null,1200),900);}if(G.bluff)k=k==='P'?'T':'P';
   if(k==='P'){setEx('smug',true);SE.lick();if(Math.random()<.3)cmt(pick(['お嬢様ニヤついてる','今わらった？','悪い顔してる']));}
   else{const b=$('#bigCup');b.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:420});SE.tap();setEx('normal',true);herAnim('lean');
     if(Math.random()<.3)cmt(pick(['ふたつついてる','余裕そう','コツコツ音してる']));}
@@ -1404,7 +1461,7 @@ requestAnimationFrame(beatLoop);
 /* ---------- 対戦相手(魔界の配信者) ---------- */
 const OPP={
   rozeria:{id:'rozeria',name:'ロゼリア',title:'吸血姫',call:'お嬢様',ch:'ロゼリアの真夜中お茶会ch',
-    feat:'香りで中身に気づく。第三夜は、はったりも使う。',sniff:[.3,.4,.5],roles:['good','good','mid','mid','troll','troll'],L:L,
+    feat:'香りで中身に気づく。第三夜は、はったりも使う。',sniff:[.25,.3,.4],roles:['good','good','mid','mid','troll','troll'],L:L,
     win1:['……まだ、宵の口ですわ。次の茶会で、決着をつけましょう','もう、夜明けが近いのね……でも、まだ終わらせませんわ'],lose:'ふふ……やっと、わたくしのものになりましたわね'},
   ruu:{id:'ruu',name:'ルゥ',title:'狼少女 ASMR配信者',call:'ルゥ',ch:'ルゥのおやすみASMRch',
     feat:'鼻がとてもいい。ただし眠くなると、番をうっかり寝過ごす。',sniff:[.5,.6,.7],roles:['good','good','mid','mid','troll','troll'],
@@ -1503,6 +1560,98 @@ function renderSelect(){
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
 
+
+/* ---------- 隠し結末 ---------- */
+Object.assign(OPP.ruu.ends,{secret:{kind:'隠し結末',title:'朝まで夜ふかし',bg:'radial-gradient(120% 80% at 50% 100%,#c9a6ff,#3a2a5a 55%,#0c0a0f)',music:'good',
+  story:['一度も毒を飲まないまま、あなたは勝った。','<span class="quote">「いっかいも、毒のまなかったね……すごいねぇ」</span>','ルゥは目をこすりながら、あなたの袖を引いた。','<span class="quote">「ねえ、いっしょに配信しよ？ ふたりでASMR、きっと人気でるよぉ」</span>','その夜から、ルゥのチャンネルに「おやすみコンビ」の名前が増えた。']}});
+Object.assign(OPP.lilith.ends,{secret:{kind:'隠し結末',title:'魅了されない人',bg:'radial-gradient(120% 80% at 50% 30%,#ff5a9a,#5a0a3a 55%,#0c0a0f)',music:'good',
+  story:['最後まで、あなたは一度も盛り上がりに頼らなかった。','<span class="quote">「……わたくしの魅了が、まったく効かないなんて」</span>','リリムは扇で顔を隠して、小さく笑った。','<span class="quote">「いいわ。今度は、わたくしがあなたを追いかけてあげる」</span>','その夜、リリムの配信に、はじめて「片思い」のタグがついた。']}});
+Object.assign(OPP.milfy.ends,{secret:{kind:'隠し結末',title:'運命の外側',bg:'repeating-linear-gradient(-45deg,rgba(159,216,255,.16) 0 14px,transparent 14px 28px),#0f0c1f',music:'good',
+  story:['道具に一度も頼らずに、あなたは勝った。','<span class="quote">「……水晶に、あなたが映りません」</span>','ミルフィは眼鏡をはずして、まっすぐあなたを見た。','<span class="quote">「占えない人に会ったのは、はじめてです。……少しこわくて、うれしい」</span>','その夜、ミルフィは水晶ではなく、あなたの話を聞いて朝を迎えた。']}});
+Object.assign(OPP.velmina.ends,{secret:{kind:'隠し結末',title:'真・最終回',bg:'repeating-conic-gradient(from 0deg at 50% 100%,rgba(245,196,81,.3) 0 8deg,transparent 8deg 20deg),#170d1f',music:'good',
+  story:['ハードモードで、あなたは総帥を打ち破った。','<span class="quote">「……ふ、ふん。わらわの負けじゃ。完全に、負けじゃ」</span>','ヴェルミナは王笏のリモコンを、あなたの手に押しつけた。','<span class="quote">「今日からお主が、魔界チャンネルの総帥代理じゃ！ ……わらわは、ちょっと休むのじゃ」</span>','魔界チャンネルの番組表に、あなたの名前が載った。']}});
+['ruu','lilith','milfy','velmina'].forEach(k=>OPP[k].endOrder.push('secret'));
+function secretWin(){return OP.id==='ruu'?!G.lostCandle:OP.id==='lilith'?!G.hypeUsed:OP.id==='milfy'?!G.itemsUsed:OP.id==='velmina'?!!save.hardOn:false;}
+
+/* ---------- 記録・実績 ---------- */
+function today(){const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();}
+const ACH=[
+ ['first','初配信','はじめて誰かに勝つ'],['fair','正々堂々','すり替えを一度も使わずに勝つ'],['cheater','イカサマ師','1回の配信で、すり替えを4回以上使って勝つ'],
+ ['sweet','甘党','角砂糖で、合わせて3回回復する'],['perfect','完璧なお茶会','蝋燭を1本も失わずに勝つ'],['last1','首の皮一枚','蝋燭が残り1本で勝つ'],
+ ['popular','人気配信者','最高同時視聴者3,000人をこえる'],['tipking','投げ銭王','1回の配信で投げ銭を8回もらう'],['collab','コラボ制覇','4人の配信者全員に勝つ'],
+ ['noban','BAN回避','ヴェルミナに一度もBANされずに勝つ'],['boss','総帥撃破','魔王ヴェルミナに勝つ'],['streak3','3連勝','3回続けて勝つ'],
+ ['hard','ハード制覇','ハードモードで勝つ'],['collector','結末コレクター','すべての結末を見る']];
+const toastQ=[];let toastOn=false;
+function toast(t){toastQ.push(t);if(!toastOn)nextToast();}
+function nextToast(){const t=toastQ.shift();if(!t){toastOn=false;return;}toastOn=true;const el=$('#toast');el.innerHTML='<small>実績解除</small>'+t;el.classList.add('on');SE.tip();setTimeout(()=>{el.classList.remove('on');setTimeout(nextToast,500);},2600);}
+function unlock(k){save.ach=save.ach||{};if(save.ach[k])return;save.ach[k]=today();const a=ACH.find(x=>x[0]===k);if(a)toast(a[1]);}
+function allEndKeys(){const r=END_ORDER.slice();['ruu','lilith','milfy','velmina'].forEach(o=>OPP[o].endOrder.forEach(k=>r.push(o+'_'+k)));return r;}
+function recordResult(win){
+  const d=save.dex=save.dex||{};const x=d[OP.id]=d[OP.id]||{plays:0,wins:0,first:null,best:0};
+  x.plays++;x.best=Math.max(x.best,G.peak);
+  if(win){x.wins++;if(!x.first)x.first=today();save.streak=(save.streak||0)+1;save.bestStreak=Math.max(save.bestStreak||0,save.streak);}else save.streak=0;
+  if(win){unlock('first');if(!G.cheatsUsed)unlock('fair');if(G.cheatsUsed>=4)unlock('cheater');if(!G.lostCandle)unlock('perfect');if(G.hp.p===1)unlock('last1');
+    if(OP.id==='velmina'){unlock('boss');if(!G.banned)unlock('noban');}if(save.hardOn)unlock('hard');if(save.streak>=3)unlock('streak3');
+    if(['rozeria','ruu','lilith','milfy'].every(o=>d[o]&&d[o].wins))unlock('collab');}
+  if((save.sugarHeals||0)>=3)unlock('sweet');if(G.peak>=3000)unlock('popular');if(G.tips>=8)unlock('tipking');
+  if(allEndKeys().every(k=>save.endings.includes(k)))unlock('collector');
+  store();
+}
+
+/* ---------- 図鑑と実績の画面 ---------- */
+function renderDex(){
+  const d=save.dex||{};const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss));
+  let got=0,tot=0;
+  $('#dexList').innerHTML=list.map(o=>{const hid=o.boss&&!bossUnlocked(),x=d[o.id]||{plays:0,wins:0,first:null,best:0};
+    const EN=o.id==='rozeria'?ENDS:o.ends,ORD=o.id==='rozeria'?END_ORDER:o.endOrder,key=k=>o.id==='rozeria'?k:o.id+'_'+k;
+    const g=ORD.filter(k=>save.endings.includes(key(k))).length;got+=g;tot+=ORD.length;
+    const ph=OIMG[o.id]&&!hid?`<img src="${OIMG[o.id]}" alt="">`:'<span class="soon">？</span>';
+    const q=x.plays?`「${o.L.hello[0].split(/(?<=[。！？])/)[0]}」`:'まだ配信していません';
+    return `<div class="dx ${o.boss?'boss':''}"><div class="ph">${ph}</div><div class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b>
+      <div class="st">挑戦 <span>${x.plays}</span>回　勝利 <span>${x.wins}</span>回<br>はじめて勝った日 <span>${x.first||'──'}</span><br>最高同時視聴者 <span>${(x.best||0).toLocaleString()}</span>人</div>
+      ${hid?'':`<div class="q">${q}</div>`}
+      <div class="chips">${ORD.map(k=>`<i class="${save.endings.includes(key(k))?'got':''}">${save.endings.includes(key(k))?EN[k].title:'？？？'}</i>`).join('')}</div></div></div>`;}).join('');
+  $('#dexSum').textContent=`見つけた結末 ${got} / ${tot}　最高連勝 ${save.bestStreak||0}`;
+}
+function renderAch(){const a=save.ach||{};
+  $('#achList').innerHTML=ACH.map(([k,t,dsc])=>`<div class="ac ${a[k]?'got':''}"><div class="md">${a[k]?'★':'？'}</div><div><b>${t}</b><small>${dsc}</small>${a[k]?`<em>${a[k]} 達成</em>`:''}</div></div>`).join('');
+  $('#achSum').textContent=`達成 ${ACH.filter(x=>a[x[0]]).length} / ${ACH.length}`;}
+$('#btnDex').onclick=()=>{initAudio();SE.click();renderDex();show('dex');};
+$('#btnAch').onclick=()=>{initAudio();SE.click();renderAch();show('achv');};
+document.querySelectorAll('.backBtn').forEach(b=>b.onclick=()=>{SE.click();show('title');});
+
+/* ---------- 選ぶ画面: 連勝とハード ---------- */
+function renderSelInfo(){const d=save.dex||{};const canHard=!!(d.velmina&&d.velmina.wins);if(!canHard)save.hardOn=false;
+  $('#selInfo').innerHTML=`<span>連勝 <b>${save.streak||0}</b>（最高 ${save.bestStreak||0}）</span>`+(canHard?`<button class="hardBtn ${save.hardOn?'on':''}" id="hardBtn">ハードモード ${save.hardOn?'ON':'OFF'}</button>`:'');
+  const hb=$('#hardBtn');if(hb)hb.onclick=()=>{save.hardOn=!save.hardOn;store();SE.click();renderSelInfo();};}
+
+/* ---------- 結果をシェア ---------- */
+async function makeShare(){
+  const W=1200,H=630,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const win=G.lastWin;const grd=c.createLinearGradient(0,0,W,H);grd.addColorStop(0,win?'#5a0a2e':'#1d0a26');grd.addColorStop(1,'#0c0a0f');c.fillStyle=grd;c.fillRect(0,0,W,H);
+  c.save();c.translate(860,330);for(let i=0;i<24;i++){c.rotate(Math.PI/12);c.fillStyle=i%2?'rgba(232,35,79,.16)':'rgba(255,143,176,.08)';c.beginPath();c.moveTo(0,0);c.lineTo(900,-120);c.lineTo(900,120);c.fill();}c.restore();
+  try{await document.fonts.ready;}catch(e){}
+  const src=EXIMG[win?'hurt':'love']||EXIMG.normal;
+  if(src){const im=new Image();im.src=src;await new Promise(r=>{im.onload=r;im.onerror=r;});const h=600,w=im.naturalWidth*h/im.naturalHeight||545;c.drawImage(im,W-w-10,H-h+20,w,h);}
+  const T=(t,x,y,sz,col,font)=>{c.font=`${sz}px ${font||"'Mochiy Pop One',sans-serif"}`;c.lineJoin='round';c.lineWidth=sz/6;c.strokeStyle='#0c0a0f';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);};
+  T('POISON TEA PARTY',56,92,46,'#fff3ea',"'Luckiest Guy','Mochiy Pop One',sans-serif");
+  T(win?`${OP.name}に勝利！`:`${OP.name}に敗北…`,56,200,74,win?'#f5c451':'#d49bff');
+  T(`結末「${G.lastTitle}」`,60,280,34,'#ff8fb0');
+  const lines=[`最高同時視聴者 ${G.peak.toLocaleString()}人`,`投げ銭 ${G.tips}回　すり替え ${G.cheatsUsed}回`,`連勝 ${save.streak||0}`+(save.hardOn?'　ハードモード':'')];
+  lines.forEach((l,i)=>T(l,62,360+i*56,32,'#fff3ea'));
+  T('魔界配信者たちの毒入りお茶会',62,H-40,24,'#f5c451');
+  return await new Promise(r=>cv.toBlob(r,'image/png'));
+}
+const SHARE_URL='https://rkun-wolf.github.io/poison-tea-party/';
+function shareText(){return `【POISON TEA PARTY】\n${OP.name}に${G.lastWin?'勝ちました':'負けました'}！\n結末「${G.lastTitle}」\n最高同時視聴者 ${G.peak.toLocaleString()}人\n#POISONTEAPARTY\n`;}
+function openX(){const u='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+$('#btnShare').onclick=async()=>{SE.click();
+  let blob=null;try{blob=await makeShare();}catch(e){}
+  if(blob&&navigator.canShare){const f=new File([blob],'poison-tea-party.png',{type:'image/png'});
+    if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()+SHARE_URL});return;}catch(e){if(e&&e.name==='AbortError')return;}}}
+  if(blob){$('#shareImg').src=URL.createObjectURL(blob);openOv('#shareOv');}else openX();};
+$('#shareX').onclick=()=>{SE.click();openX();};
+
 /* ---------- 流れ ---------- */
 async function startGame(){
   newGame();save.plays++;store();
@@ -1510,11 +1659,17 @@ async function startGame(){
   await startRound(0);
 }
 async function startRound(r){
-  G.round=r;const R=RS()[r];G.editUsed=false;newRoles();renderPoll();G.max=R.hp;G.hp={p:R.hp,e:R.hp};G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
+  G.round=r;const R=RS()[r];G.editUsed=false;newRoles();renderPoll();G.max=R.hp;G.hp={p:Math.max(1,R.hp-(save.hardOn?1:0)),e:R.hp};G.leaks=0;G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
   $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`;
   G.busy=true;renderAll();updateMusic();
   SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no,R.name);
-  if(r===0){await say('her',OP.L.hello[0],'wave',700);await say('butler','撮影係の執事、ヴァルターでございます。テーブルの右は視聴者さまの予想、よく当てる方も嘘つきもおります。そして……お嬢様は香りで中身に気づくことがございます。お顔とお手元を、よくご覧ください',null,900);await say('butler','お客様、作法をご説明いたします。手前のカップを、ご自分で飲むか、お嬢様に勧めるか。紅茶をご自分で飲めば、続けてあなたの番です',null,900);startBattleMusic();}
+  if(r===0){
+    if(!save.tut){await say('her',OP.L.hello[0],'wave',700);
+      await say('butler','撮影係の執事、ヴァルターでございます。お客様、作法をご説明いたします。手前のカップを、ご自分で飲むか、お嬢様に勧めるか。紅茶をご自分で飲めば、続けてあなたの番です',null,900);
+      await say('butler','テーブルの右は、視聴者さまの予想でございます。よく当てる方も、嘘つきもおります。ほかのことは、そのときどきにお教えいたします',null,800);
+      save.tut=1;store();}
+    else{await say('her',OP.L.hello[0].split(/(?<=[。！？])/)[0],'wave',300);}
+    startBattleMusic();}
   else if(r===1)await say('her',pick(OP.L.r2),'smug',600);
   else if(r===3&&OP.L.r4)await say('her',pick(OP.L.r4),'angry',700);
   else await say('her',pick(OP.L.r3),'sad',700);
@@ -1547,7 +1702,7 @@ async function reload(first){
     const gp=[];for(let i=0;i<R.items;i++)gp.push(pick(ITEM_KEYS));give('e');
     for(const k of gp){await giveTip(k,true);await wait(380);}
     renderItems();cmts('tip',3);
-    await say('butler',`視聴者の皆さまから、投げ銭が届きました。お嬢様にも届いております`,null,500);
+    await say('butler',save.seenItem?`視聴者の皆さまから、投げ銭が届きました。お嬢様にも届いております`:`視聴者の皆さまから、道具の投げ銭が届きました。手元の道具を押すと、使い方が出ます。お嬢様にも届いております`,null,500);save.seenItem=1;store();
   }
   renderTray();renderBig();SE.clink();
 }
@@ -1557,7 +1712,8 @@ async function nextTurn(){
   if(!G.poll||G.poll.idx!==G.idx)makePoll();
   updateMusic();renderAll();renderPoll();
   if(G.turn==='e'){await enemyTurn();}
-  else{startBattleMusic();setEx(G.hp.e===1?'fluster':'normal',true);G.busy=false;renderAll();idleTaunt();startTells();if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
+  else{startBattleMusic();setEx(G.hp.e===1?'fluster':'normal',true);G.busy=false;renderAll();idleTaunt();startTells();
+    if(G.round>=1&&G.hype>=1&&!save.seenHype){save.seenHype=1;store();await say('butler','盛り上がりがたまっております。右下の「盛り上がり」から、CM休憩・ネタバレ・すり替えにお使いいただけます',null,900);G.busy=false;renderAll();}if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
 }
 async function checkEnd(){
   if(G.hp.p<=0){await loseGame();return true;}
@@ -1584,7 +1740,7 @@ async function drink(actor,drinker){
   if(drinker==='p'){G.drinks++;hypeUp(1);}if(c==='P')hypeUp(1);
   scorePoll(c);clearTimeout(tellT);const sug=G.sugarCup;G.sugarCup=false;
   if(c==='T'){
-    if(sug){G.hp[drinker]=Math.min(G.max,G.hp[drinker]+1);setTimeout(()=>{SE.heal();burst(drinker==='p'?.2:.15,drinker==='p'?.78:.12,'gold',18);renderCandles();cmt('角砂糖で回復！','big');},700);}
+    if(sug){if(drinker==='p'){G.sugarHeals++;save.sugarHeals=(save.sugarHeals||0)+1;store();}G.hp[drinker]=Math.min(G.max,G.hp[drinker]+1);setTimeout(()=>{SE.heal();burst(drinker==='p'?.2:.15,drinker==='p'?.78:.12,'gold',18);renderCandles();cmt('角砂糖で回復！','big');},700);}
     SE.safe();stamp('紅茶','T');cmts(drinker==='p'?'pSafe':'eSafe',3);addV(rnd(5,40));burst(drinker==='p'?.5:.5,drinker==='p'?.7:.35,'gold',16);
   }else{
     SE.poison();tapeStop();stamp(dmg>1?'猛毒':'毒','P');
@@ -1594,7 +1750,7 @@ async function drink(actor,drinker){
   }
   G.bella=false;G.idx++;renderItems();
   await wait(700);
-  if(dmg){G.hp[drinker]=Math.max(0,G.hp[drinker]-dmg);await blowCandle(drinker,dmg);}
+  if(dmg){G.hp[drinker]=Math.max(0,G.hp[drinker]-dmg);if(drinker==='p')G.lostCandle=1;await blowCandle(drinker,dmg);}
   if(OP.id==='velmina'&&drinker==='e'&&dmg&&!G.editUsed){G.editUsed=true;await rewindFx();G.hp.e=Math.min(G.max,G.hp.e+dmg);renderCandles();setEx('smug',true);
     cmts('caught',3);await say('her','今のはカットじゃ！ 編集で巻き戻しておいたぞ。……一夜に一度だけじゃがな','smug',300);}
   if(both1)duck(false);
@@ -1619,12 +1775,14 @@ async function drink(actor,drinker){
 $('#btnSelf').onclick=()=>{if(G.busy)return;SE.click();G.busy=true;renderButtons();narr('');drink('p','p');};
 $('#btnHer').onclick=()=>{if(G.busy)return;SE.click();G.busy=true;renderButtons();narr('');(async()=>{await say('',pick(['どうぞ、お嬢様。','お先にどうぞ。','こちらを、お嬢様に。']),null,150);cmts('offer',2);drink('p','e');})();};
 $('#btnCheat').onclick=()=>{if(G.busy||G.turn!=='p'||G.hype<1)return;SE.open();closeSheet();$('#hsNow').textContent='いま '+G.hype;
+  const lb=$('.hop[data-op="leak"]');lb.dataset.c=leakCost();lb.querySelector('.cost').textContent=leakCost();
   document.querySelectorAll('.hop').forEach(b=>b.disabled=G.hype<+b.dataset.c);$('#hsheet').classList.add('on');};
+function leakCost(){return Math.min(5,2+(G.leaks||0)+(save.hardOn?1:0));}
 $('#hsNo').onclick=()=>{SE.click();$('#hsheet').classList.remove('on');};
 document.querySelectorAll('.hop').forEach(b=>b.onclick=()=>{if(G.busy||G.hype<+b.dataset.c)return;$('#hsheet').classList.remove('on');SE.click();
   ({cm:doCM,leak:doLeak,swap:doSwap})[b.dataset.op]();});
 async function doCM(){
-  G.busy=true;renderButtons();G.hype-=1;renderCheat();clearTimeout(tellT);
+  G.busy=true;renderButtons();G.hypeUsed=1;G.hype-=1;renderCheat();clearTimeout(tellT);
   SE.jingle();cmts('cm',4);await banner('CM','しばらくお待ちください');
   const rest=G.cups.slice(G.idx);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
   G.cups.splice(G.idx,rest.length,...rest);for(let i=G.idx;i<G.cups.length;i++){delete G.known.p[i];delete G.known.e[i];}
@@ -1634,7 +1792,7 @@ async function doCM(){
   makePoll();G.busy=false;renderAll();startTells();
 }
 async function doLeak(){
-  G.busy=true;renderButtons();G.hype-=2;renderCheat();
+  G.busy=true;renderButtons();G.hype-=leakCost();G.leaks=(G.leaks||0)+1;G.hypeUsed=1;renderCheat();
   const c=G.cups[G.idx];G.known.p[G.idx]=c;SE.tip();
   for(let i=0;i<4;i++)setTimeout(()=>cmt(c==='P'?pick(['それ毒','毒だよ','飲むな毒','紫っぽい']):pick(['紅茶だよ','それセーフ','いい香りする','ただの紅茶']),'big'),i*250);
   renderBig();await say('butler',`視聴者さまのネタバレによれば、このカップは${c==='P'?'毒':'紅茶'}でございます`,null,400);
@@ -1642,7 +1800,7 @@ async function doLeak(){
   G.busy=false;renderAll();startTells();
 }
 async function doSwap(){
-  G.busy=true;renderButtons();
+  G.busy=true;renderButtons();G.hypeUsed=1;
   const chance=Math.max(.08,.34-.07*(G.hype-3)+.1*G.cheatsUsed+(G.round>=2?.05:0));G.cheatsUsed++;
   G.hype-=3;renderCheat();clearTimeout(tellT);if(G.poll&&G.poll.idx===G.idx)G.poll.swapped=true;
   SE.swap();const b=$('#bigCup');b.animate([{transform:'translateX(0)'},{transform:'translateX(-70px) rotate(-8deg)',opacity:.2},{transform:'translateX(70px) rotate(8deg)',opacity:.2},{transform:'translateX(0)'}],{duration:700});
@@ -1670,7 +1828,7 @@ async function enemyTurn(){
   if(OP.id==='ruu'&&Math.random()<.18){setEx('sad',true);await say('her','すぅ……すぅ……',null,500);cmts('idle',2);cmt('寝てて草','big');await say('butler','ルゥさまは、寝てしまわれました。あなたの番です',null,300);G.turn='p';await nextTurn();return;}
   if(OP.id==='lilith'&&G.hype>0&&Math.random()<.55){G.hype--;renderCheat();SE.lick();setEx('love',true);cmt(pick(['リリム様ー！','見下されたい','お姉さま…']),'big');await say('her',pick(['あなたの盛り上がり、わたくしがいただくわ','ほら、みんなわたくしに夢中よ？']),null,200);}
   if(OP.id==='velmina'&&G.items.p.length&&Math.random()<.3){const i=Math.floor(Math.random()*G.items.p.length),k=G.items.p.splice(i,1)[0];renderItems();
-    SE.caught();stamp('BAN','X');cmt(pick(['BANされた','総帥こわい','道具が消えた']),'big');await say('her',`その${ITEMS[k].name}は、BANじゃ！`,'smug',300);}
+    SE.caught();stamp('BAN','X');G.banned++;cmt(pick(['BANされた','総帥こわい','道具が消えた']),'big');await say('her',`その${ITEMS[k].name}は、BANじゃ！`,'smug',300);}
   if(OP.id==='milfy'){const cand=[];for(let i=G.idx;i<G.cups.length;i++)if(!G.known.e[i])cand.push(i);if(cand.length){const i=pick(cand);G.known.e[i]=G.cups[i];if(Math.random()<.4){SE.leaf();await say('her','……水晶に、少し先の運命が映りました','smug',200);}}
     if(!G.potUsed&&G.cups.length-G.idx>=2&&G.hp.e<=G.hp.p&&Math.random()<.5){G.potUsed=true;G.cups.push('P');SE.pour();renderTray();cmts('cm',2);await say('her','おかわりのポットで、毒を1杯足しておきますね','smug',300);await say('butler','カップが1杯、増えました。中身は毒でございます',null,200);}}
   // 吸血鬼の鼻 (第三夜)
@@ -1711,7 +1869,7 @@ async function winRound(){
     await fadeIO(async()=>{});
     await startRound(G.round+1);
   }else{
-    const id=OP.id!=='rozeria'?'win':G.cheatsUsed===0?'pure':G.cheatsUsed>=4?'acc':'dawn';
+    const id=OP.id!=='rozeria'?(secretWin()?'secret':'win'):G.cheatsUsed===0?'pure':G.cheatsUsed>=4?'acc':'dawn';
     await ending(id);
   }
 }
@@ -1740,12 +1898,13 @@ const END_ORDER=['servant','last','dawn','pure','acc'];
 async function ending(id){
   const EN=OP.id==='rozeria'?ENDS:OP.ends,ORD=OP.id==='rozeria'?END_ORDER:OP.endOrder,key=k=>OP.id==='rozeria'?k:OP.id+'_'+k;
   const E=EN[id];const first=!save.endings.includes(key(id));if(first){save.endings.push(key(id));store();}
+  G.lastWin=!['servant','last','lose'].includes(id);G.lastTitle=E.title;recordResult(G.lastWin);
   await fadeIO(async()=>{
     show('ending');setMusic(E.music);
-    {const im=OP.id==='rozeria'?'img/end_'+(id==='pure'?'dawn':id)+'.jpg':'img/end_'+OP.id+'_'+id+'.jpg';if(OP.id!=='rozeria')tryImg(im);$('#endBg').style.background=IMGOK[im]?`linear-gradient(180deg,rgba(11,4,8,.1),rgba(11,4,8,.6) 60%),url(${im}) center/cover`:E.bg;}$('#endKind').textContent=E.kind;$('#endTitle').textContent=E.title;
+    {const im=OP.id==='rozeria'?'img/end_'+(id==='pure'?'dawn':id)+'.jpg':'img/end_'+OP.id+'_'+(id==='secret'&&!IMGOK['img/end_'+OP.id+'_secret.jpg']?'win':id)+'.jpg';if(OP.id!=='rozeria')tryImg(im);$('#endBg').style.background=IMGOK[im]?`linear-gradient(180deg,rgba(11,4,8,.1),rgba(11,4,8,.6) 60%),url(${im}) center/cover`:E.bg;}$('#endKind').textContent=E.kind;$('#endTitle').textContent=E.title;
     $('#endStory').innerHTML=E.story.concat(OP.id==='rozeria'&&END_EXTRA[id]?[END_EXTRA[id]]:[]).map(s=>`<p>${s}</p>`).join('');
     $('#album').innerHTML=ORD.map(k=>`<div class="${save.endings.includes(key(k))?'got':''} ${k===id?'now':''}">${save.endings.includes(key(k))?EN[k].title:'？？？'}</div>`).join('');
-    $('#stats').innerHTML=`最高同時視聴者 ${G.peak.toLocaleString()}人　投げ銭 ${G.tips}回　すり替え ${G.cheatsUsed}回<br>${OP.name}の結末 ${ORD.filter(k=>save.endings.includes(key(k))).length} / ${ORD.length}`;
+    $('#stats').innerHTML=`最高同時視聴者 ${G.peak.toLocaleString()}人　投げ銭 ${G.tips}回　すり替え ${G.cheatsUsed}回<br>連勝 ${save.streak||0}${save.hardOn?'<span class="hardTag">ハード</span>':''}　${OP.name}の結末 ${ORD.filter(k=>save.endings.includes(key(k))).length} / ${ORD.length}`;
   });
   SE.bell();cmts(id==='servant'||id==='last'?'lose':'win',8);
   const ps=[...$('#endStory').children];for(const p of ps){await wait(1100);p.classList.add('on');}
@@ -1756,7 +1915,7 @@ async function ending(id){
 /* ---------- 画面 ---------- */
 function show(id){app.scrollTop=0;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
-$('#btnStart').onclick=()=>{initAudio();SE.click();SE.static();renderSelect();show('select');};
+$('#btnStart').onclick=()=>{initAudio();SE.click();SE.static();renderSelect();renderSelInfo();show('select');};
 $('#selBack').onclick=()=>{SE.click();show('title');};
 $('#btnAgain').onclick=()=>{SE.click();BG.hold=true;setMusic('normal',true);fadeIO(async()=>{startGame();});};
 $('#btnToTitle').onclick=()=>{SE.click();setMusic('title');fadeIO(async()=>show('title'));};
