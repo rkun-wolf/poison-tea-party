@@ -100,7 +100,7 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 #her.lean{animation:lean .6s ease-out}
 @keyframes lean{40%{transform:translateX(-50%) translateY(-6px) scale(1.04)}}
 
-.plate{position:absolute;left:50%;top:3px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;max-width:62%}
+.plate{position:absolute;left:10px;top:8px;z-index:6;display:flex;flex-direction:column;align-items:center;max-width:62%}
 .plate .nm{font-family:var(--hd);font-size:14px;line-height:1.15;letter-spacing:.12em;text-align:center;white-space:nowrap;background:var(--bk);border:2px solid var(--wt);padding:2px 14px 3px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk)}
 .abil .abHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .abil .abFace{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:3px solid var(--wt);background:radial-gradient(circle at 50% 40%,#5a1030,#150a0f 75%);overflow:hidden;box-shadow:3px 3px 0 var(--pk)}
@@ -349,7 +349,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #stage.mad-stare::after{background:radial-gradient(ellipse at 50% 38%,transparent 25%,rgba(0,0,0,.75) 85%)}
 #stage.mad-yami::after{background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(20,10,30,.7) 100%);animation-duration:3.2s}
 @keyframes madVig{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
-#pHand{position:absolute;right:-6%;bottom:-4%;width:56%;max-width:380px;z-index:6;pointer-events:none;transform:translateY(110%) rotate(8deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+#pHand{position:absolute;right:-5%;bottom:-14%;width:min(46%,52vh);max-width:320px;z-index:6;pointer-events:none;transform:translateY(110%) rotate(8deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
 #pHand.on{transform:translateY(0) rotate(0)}
 #pHand.sip{transform:translateY(-6%) rotate(-14deg);transition-duration:.35s}
 .exm.ex-normal{animation:exNormal .45s ease-out}
