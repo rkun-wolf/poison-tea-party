@@ -966,7 +966,7 @@ const ICON={
 };
 const ITEMS={
   spoon:{name:'銀のスプーン',desc:'今のカップをかき混ぜる。銀が黒くなれば毒、光ったままなら紅茶。'},
-  sugar:{name:'角砂糖',desc:'甘さで気をたもつ。消えた蝋燭が1本ともる。'},
+  sugar:{name:'角砂糖',desc:'今のカップに角砂糖を入れて、自分で飲む。紅茶なら蝋燭が1本ともる。毒なら、そのまま毒が効く。'},
   milk:{name:'ミルク',desc:'今のカップにミルクをこぼして下げてもらう。中身は見えるが、誰も飲まない。'},
   garlic:{name:'にんにくクッキー',desc:'お嬢様に勧める。むせて、次の番を1回休む。'},
   bella:{name:'ベラドンナの雫',desc:'今のカップにたらす。もし毒なら、飲んだ者の蝋燭が2本消える。'},
@@ -1188,13 +1188,12 @@ $('#shYes').onclick=async()=>{
   const i=sheetI,k=G.items.p[i];closeSheet();if(!k||G.busy)return;
   const why=cantUse('p',k);if(why){SE.deny();await say('butler',why,null,500);renderButtons();return;}
   G.busy=true;renderButtons();G.items.p.splice(i,1);renderItems();
-  await useItem('p',k);
+  if(await useItem('p',k)==='drank')return;
   if(await checkAfter())return;
   G.busy=false;renderAll();
 };
 function cantUse(who,k){
   const other=who==='p'?'e':'p';
-  if(k==='sugar'&&G.hp[who]>=G.max)return '蝋燭はすべて灯っております。今は必要ございません';
   if(k==='garlic'&&G.skip[other])return 'お嬢様はすでにむせておいでです';
   if(k==='bella'&&G.bella)return 'すでに雫は入っております';
   if(k==='spoon'&&G.known[who][G.idx])return 'そのカップの中身は、もうご存じのはずです';
@@ -1212,8 +1211,10 @@ async function useItem(who,k){
       else{SE.safe();burst(.5,.62,'gold',14);await say('butler','スプーンは銀色に光ったまま。紅茶でございます',null,600);}renderBig();}
     else{await say('butler','お嬢様はスプーンをご覧になり、小さくうなずかれました',null,400);}
   }else if(k==='sugar'){
-    G.hp[who]=Math.min(G.max,G.hp[who]+1);SE.heal();burst(me?.2:.15,me?.78:.12,'gold',18);renderCandles();
-    if(me)await say('butler','甘さが体にしみわたり、蝋燭がひとつ灯りました',null,400);else await say('her','ふう……甘くて、落ち着きますわ','normal',300);
+    SE.clink();burst(.5,.62,'gold',12);G.sugarCup=true;
+    if(me)await say('butler','カップに角砂糖をひとつ。紅茶なら甘さで蝋燭が灯り、毒なら……そのままでございます',null,300);
+    else{await say('her',pick(['角砂糖を入れて、わたくしがいただきますわ','甘くして、飲んでしまいましょう']),'smug',200);}
+    await drink(who,who);return 'drank';
   }else if(k==='milk'){
     SE.milk();const c=G.cups[G.idx];scorePoll(c);b.innerHTML=cupSVG({c});b.classList.add('open');await wait(500);
     await stamp(c==='P'?'毒':'紅茶',c);await say('butler',`ミルクで濁ったカップを下げます。中身は、${c==='P'?'毒':'紅茶'}でございました`,null,500);
@@ -1581,8 +1582,9 @@ async function drink(actor,drinker){
   if(drinker==='p')setEx(pick(['smug','love']));else if(actor==='p')setEx('normal',true);
   await serve(drinker);SE.sip();await wait(650);
   if(drinker==='p'){G.drinks++;hypeUp(1);}if(c==='P')hypeUp(1);
-  scorePoll(c);clearTimeout(tellT);
+  scorePoll(c);clearTimeout(tellT);const sug=G.sugarCup;G.sugarCup=false;
   if(c==='T'){
+    if(sug){G.hp[drinker]=Math.min(G.max,G.hp[drinker]+1);setTimeout(()=>{SE.heal();burst(drinker==='p'?.2:.15,drinker==='p'?.78:.12,'gold',18);renderCandles();cmt('角砂糖で回復！','big');},700);}
     SE.safe();stamp('紅茶','T');cmts(drinker==='p'?'pSafe':'eSafe',3);addV(rnd(5,40));burst(drinker==='p'?.5:.5,drinker==='p'?.7:.35,'gold',16);
   }else{
     SE.poison();tapeStop();stamp(dmg>1?'猛毒':'毒','P');
@@ -1678,14 +1680,14 @@ async function enemyTurn(){
     const it=G.items.e,has=k=>it.indexOf(k);const kn=G.known.e[G.idx];
     const left=G.cups.slice(G.idx),pr=left.filter(c=>c==='P').length/left.length;
     let use=null;
-    if(has('sugar')>=0&&G.hp.e<G.max)use='sugar';
+    if(has('sugar')>=0&&G.hp.e<G.max&&(kn==='T'||(!kn&&pr<.34)))use='sugar';
     else if(has('garlic')>=0&&!G.skip.p)use='garlic';
     else if(!kn&&has('spoon')>=0)use='spoon';
     else if(!kn&&has('milk')>=0&&pr>=.5)use='milk';
     else if(kn==='P'&&has('bella')>=0&&!G.bella)use='bella';
     else if(!kn&&has('leaf')>=0&&left.length>2&&Math.random()<.5)use='leaf';
     if(!use)break;
-    it.splice(has(use),1);renderItems();await useItem('e',use);
+    it.splice(has(use),1);renderItems();if(await useItem('e',use)==='drank')return;
     if(G.hp.p<=0||G.hp.e<=0){await nextTurn();return;}
     if(use==='milk'){if(G.idx>=G.cups.length){G.turn='p';await nextTurn();return;}}
   }
