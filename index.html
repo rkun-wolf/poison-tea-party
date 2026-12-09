@@ -1218,7 +1218,7 @@ function idleTaunt(){clearTimeout(idleT);const id=G&&G.idx;idleT=setTimeout(()=>
 /* 髪と胸の二次的なゆれ: 体の動きに遅れてついてくるばね */
 const BODY={sway:0,lift:0,on:false};
 const GL={ok:false};
-const CHEST={lilith:{c:[.5,.76],r:.085,g:.0028},milfy:{c:[.5,.765],r:.07,g:.0024}};
+const CHEST={lilith:{c:[.5,.76],r:.085,g:.0028},milfy:{c:[.5,.765],r:.07,g:.0015}};
 function glInit(){
   if(GL.tried)return GL.ok;GL.tried=true;
   try{const cv=$('#herCv');const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return false;
