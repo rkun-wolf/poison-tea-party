@@ -316,6 +316,22 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 @keyframes exIn{0%{transform:scale(.9,1.08)}55%{transform:scale(1.05,.95)}100%{transform:none}}
 #herOld.fade{animation:exOut .2s forwards}
 @keyframes exOut{to{opacity:0}}
+.exm.ex-crazy{animation:exCrazy .9s steps(12);filter:drop-shadow(0 0 18px rgba(255,40,120,.95))}
+@keyframes exCrazy{0%{transform:scale(1)}15%{transform:scale(1.12) rotate(-2deg)}30%{transform:scale(1.08) translate(3px,-2px)}45%{transform:scale(1.1) translate(-3px,2px) rotate(1deg)}100%{transform:scale(1.04)}}
+.exm.ex-broken{animation:exBroken .16s steps(2) 8;filter:drop-shadow(0 0 14px rgba(255,79,154,.9))}
+@keyframes exBroken{0%{transform:translate(-3px,1px) rotate(-1deg)}100%{transform:translate(3px,-1px) rotate(1deg)}}
+.exm.ex-stare{animation:exStare 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes exStare{0%{transform:scale(1)}100%{transform:scale(1.1) translateY(4%)}}
+.exm.ex-yami{animation:exYami 1.6s ease-out forwards}
+@keyframes exYami{0%{filter:none}100%{filter:saturate(.35) brightness(.8)}}
+#stage.mad-crazy::after,#stage.mad-broken::after,#stage.mad-stare::after,#stage.mad-yami::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;animation:madVig 1.8s ease-out forwards}
+#stage.mad-crazy::after,#stage.mad-broken::after{background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(255,30,110,.35) 100%),repeating-linear-gradient(0deg,rgba(255,79,154,.08) 0 2px,transparent 2px 5px)}
+#stage.mad-stare::after{background:radial-gradient(ellipse at 50% 38%,transparent 25%,rgba(0,0,0,.75) 85%)}
+#stage.mad-yami::after{background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(20,10,30,.7) 100%);animation-duration:3.2s}
+@keyframes madVig{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#pHand{position:absolute;right:-6%;bottom:-4%;width:56%;max-width:380px;z-index:6;pointer-events:none;transform:translateY(110%) rotate(8deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+#pHand.on{transform:translateY(0) rotate(0)}
+#pHand.sip{transform:translateY(-6%) rotate(-14deg);transition-duration:.35s}
 .exm.ex-normal{animation:exNormal .45s ease-out}
 @keyframes exNormal{40%{transform:translateY(-6px)}}
 .exm.ex-smug{animation:exSmug .6s ease-out forwards}
@@ -598,7 +614,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div id="stage">
       <div class="win"></div>
       <div class="curtain l"></div><div class="curtain r"></div>
-      <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div>
+      <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div><img id="pHand" alt="">
       <div class="plate"><div class="nm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div></div>
       <div class="herItems" id="herItems"></div>
       <div class="skipTag" id="herSkip">むせて休み中</div>
@@ -981,12 +997,17 @@ function herSVG(ex,pre='h'){
   <g transform="translate(196 62) rotate(18)" stroke="${K}" stroke-width="3"><path d="M0 0L-26-18L-30 8Z M0 0L26-20L30 6Z" fill="${PK}"/><circle r="6" fill="#f4f0f3"/></g>
   <g transform="translate(108 64) rotate(-24)"><path d="M0 0c-6-8-2-16 6-14 6-6 14 0 10 8 6 4 2 12-6 10-4 6-12 4-10-4z" fill="${PK}" stroke="${K}" stroke-width="3"/></g>`.replace(/(id="|url\(#)(eyeG|dots)/g,'$1'+pre+'$2');
 }
-const EXLIST=['normal','smug','hurt','angry','fluster','sad','love','wave'],EXIMG={};
+const EXLIST=['normal','smug','hurt','angry','fluster','sad','love','wave','crazy','yami','stare','broken'],EXIMG={};
+const EXFB={wave:'smug',crazy:'smug',yami:'sad',stare:'smug',broken:'love'};
+async function handSip(){if(!IMGOK['img/hand_cup.png'])return;const h=$('#pHand');h.src='img/hand_cup.png';h.className='on';await wait(450);h.classList.add('sip');await wait(500);h.classList.remove('sip');await wait(250);h.className='';}
+function hasEx(k){return !!EXIMG[k];}
+function exOr(k,alt){return hasEx(k)?k:alt;}
 function exMotion(ex){const m=$('#exm');if(!m)return;m.className='exm';void m.offsetWidth;m.classList.add('ex-'+ex);
-  if(ex==='love')burst(.5,.28,'heart',12);else if(ex==='fluster')burst(.5,.22,'sweat',8);else if(ex==='angry')burst(.5,.25,'anger',6);}
+  if(ex==='love')burst(.5,.28,'heart',12);else if(ex==='fluster')burst(.5,.22,'sweat',8);else if(ex==='angry')burst(.5,.25,'anger',6);
+  if(['crazy','broken','stare','yami'].includes(ex)&&hasEx(ex)){const st=$('#stage');st.classList.remove('mad-crazy','mad-broken','mad-stare','mad-yami');void st.offsetWidth;st.classList.add('mad-'+ex);clearTimeout(exMotion.t);exMotion.t=setTimeout(()=>st.classList.remove('mad-'+ex),ex==='yami'?3200:1800);if(ex==='crazy'||ex==='broken')SE.glitch();}}
 function setEx(ex,force){
   if(curEx===ex&&!force)return;curEx=ex;exMotion(ex);
-  if(useImg){const src=EXIMG[ex]||(ex==='wave'?EXIMG.smug:null)||EXIMG.normal;const n=$('#herImg'),o=$('#herOld');
+  if(useImg){const src=EXIMG[ex]||EXIMG[EXFB[ex]]||EXIMG.normal;const n=$('#herImg'),o=$('#herOld');
     if(n.src&&n.src!==src){o.src=n.src;o.classList.remove('fade');void o.offsetWidth;o.classList.add('fade');}
     n.src=src;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');glSetImage(src);return;}
   $('#herSvg').innerHTML=herSVG(ex);
@@ -1719,7 +1740,7 @@ async function nextTurn(){
   if(!G.poll||G.poll.idx!==G.idx)makePoll();
   updateMusic();renderAll();renderPoll();
   if(G.turn==='e'){await enemyTurn();}
-  else{startBattleMusic();setEx(G.hp.e===1?'fluster':'normal',true);G.busy=false;renderAll();idleTaunt();startTells();
+  else{startBattleMusic();setEx(G.hp.e===1?pick(['fluster',exOr('yami','fluster')]):G.hp.p===1?exOr('stare','normal'):'normal',true);G.busy=false;renderAll();idleTaunt();startTells();
     if(G.round>=1&&G.hype>=1&&!save.seenHype){save.seenHype=1;store();await say('butler','盛り上がりがたまっております。右下の「盛り上がり」から、CM休憩・ネタバレ・すり替えにお使いいただけます',null,900);G.busy=false;renderAll();}if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
 }
 async function checkEnd(){
@@ -1742,8 +1763,8 @@ async function drink(actor,drinker){
   const dmg=c==='P'?(G.bella?2:1):0;
   // 山場: 両者あと1本なら静かに
   if(both1){duck(true);if(A.ctx){heart(A.ctx.currentTime,.55);heart(A.ctx.currentTime+.9,.55);}await wait(1600);}
-  if(drinker==='p')setEx(pick(['smug','love']));else if(actor==='p')setEx('normal',true);
-  await serve(drinker);SE.sip();await wait(650);
+  if(drinker==='p')setEx((both1||G.hp.p===1)?exOr('stare','smug'):pick(['smug','love']));else if(actor==='p')setEx('normal',true);
+  await serve(drinker);if(drinker==='p')handSip();SE.sip();await wait(650);
   if(drinker==='p'){G.drinks++;hypeUp(1);}if(c==='P')hypeUp(1);
   scorePoll(c);clearTimeout(tellT);const sug=G.sugarCup;G.sugarCup=false;
   if(c==='T'){
@@ -1765,8 +1786,8 @@ async function drink(actor,drinker){
   $('#bigCup').className='hide';renderTray();
   // せりふ
   if(actor==='p'){
-    if(drinker==='p'){if(c==='T')await say('her',pick(OP.L.pSafe),'smug');else if(G.hp.p>0)await say('her',pick(OP.L.pPoison),'love');}
-    else{if(c==='T')await say('her',pick(OP.L.eSafe),'normal');else if(G.hp.e>0)await say('her',G.hp.e===1?pick(OP.L.eLow):pick(OP.L.eHurt),G.hp.e===1?'fluster':'hurt');}
+    if(drinker==='p'){if(c==='T')await say('her',pick(OP.L.pSafe),'smug');else if(G.hp.p>0)await say('her',pick(OP.L.pPoison),G.hp.p===1?exOr('crazy','love'):pick(['love',exOr('crazy','love')]));}
+    else{if(c==='T')await say('her',pick(OP.L.eSafe),'normal');else if(G.hp.e>0)await say('her',G.hp.e===1?pick(OP.L.eLow):pick(OP.L.eHurt),G.hp.e===1?pick(['fluster',exOr('yami','fluster')]):'hurt');}
   }else{
     if(drinker==='e'){if(c==='T')await say('her',pick(OP.L.eSelfSafe),'smug',300);else if(G.hp.e>0)await say('her',pick(OP.L.eSelfPoison),'hurt');}
     else{if(c==='T')await say('her',pick(OP.L.pSafe),'angry',400);else if(G.hp.p>0)await say('her',pick(OP.L.pPoison),'love');}
@@ -1881,7 +1902,7 @@ async function winRound(){
   }
 }
 async function loseGame(){
-  G.busy=true;renderButtons();SE.lose();setEx('love');duck(true);cmts('lose',6);
+  G.busy=true;renderButtons();SE.lose();setEx(exOr('broken','love'));duck(true);cmts('lose',6);
   await say('her',OP.lose,'love',900);
   duck(false);
   await ending(OP.id!=='rozeria'?'lose':G.round>=2?'last':'servant');
@@ -1947,7 +1968,7 @@ document.querySelectorAll('#spd button').forEach(x=>x.onclick=()=>{save.speed=+x
 $('#herSvg').innerHTML=herSVG('normal');
 
 // 背景や一枚絵も、置かれていれば使う
-const IMGOK={};
+const IMGOK={};setTimeout(()=>tryImg('img/hand_cup.png'),0);
 function tryImg(src,fn){const im=new Image();im.onload=()=>{IMGOK[src]=1;fn&&fn(src);};im.src=src;}
 tryImg('img/bg_salon.jpg',src=>{const st=$('#stage');st.style.background=`url(${src}) center/cover`;st.querySelectorAll('.win,.curtain').forEach(e=>e.style.display='none');});
 tryImg('img/title_key.jpg',src=>{const t=$('#title');t.style.background=`linear-gradient(180deg,transparent 45%,rgba(11,4,8,.92) 78%),url(${src}) center/cover`;t.querySelectorAll('.moon,.castle,.figure').forEach(e=>e.style.display='none');});
