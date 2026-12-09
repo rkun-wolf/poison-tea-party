@@ -411,6 +411,11 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 .opp{display:flex;flex-direction:column;text-align:left;font-family:var(--jp);color:var(--wt);background:var(--bk2);border:3px solid var(--wt);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 5px 0 var(--pk)}
 .opp:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pk)}
 .opp .ph{display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#5a1030,#150a0f 75%);overflow:hidden}
+.opp .ph{position:relative}
+.opp.beaten .ph{background:radial-gradient(circle at 50% 40%,#8a1a4e,#1d0a14 75%)}
+.opp.beaten .ph img{animation:fellShy 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes fellShy{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-2deg) translateY(1px)}24%{transform:rotate(2deg)}28%{transform:rotate(-1deg)}32%{transform:rotate(0)}}
+.opp .fell{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#ff4f9a;border:2px solid #1a0710;border-radius:8px;padding:1px 5px;transform:rotate(-6deg);box-shadow:0 2px 0 #1a0710;pointer-events:none}
 .opp .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 0}
 .opp .tx{display:block;padding:8px 10px 10px}
 .opp small{display:block;font-size:10px;color:var(--pk2)}
@@ -1533,8 +1538,10 @@ const OPP={
     endOrder:['win','lose']}
 };
 let OP=OPP.rozeria;
+function beaten(id){const d=save.dex&&save.dex[id];if(d&&d.wins>0)return true;return id==='rozeria'?save.endings.some(k=>['dawn','pure','acc'].includes(k)):save.endings.some(k=>k===id+'_win'||k===id+'_secret');}
+function faceOf(o){return beaten(o.id)?'img/'+o.id+'_fluster.png':OIMG[o.id];}
 function oppReady(o){return !!OIMG[o.id]&&(!o.boss||bossUnlocked());}
-function bossUnlocked(){return save.endings.some(k=>['dawn','pure','acc'].includes(k))&&['ruu','lilith','milfy'].every(o=>save.endings.includes(o+'_win'));}
+function bossUnlocked(){return ['rozeria','ruu','lilith','milfy'].every(beaten);}
 const OIMG={};
 Object.values(OPP).forEach(o=>{const im=new Image();im.onload=()=>{OIMG[o.id]=im.src;renderSelect();};im.src='img/'+o.id+'_normal.png';});
 function oppImgPrefix(){return 'img/'+OP.id+'_';}
@@ -1554,8 +1561,8 @@ function renderSelect(){
   const box=$('#oppList');if(!box)return;
   const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss));
   box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=o.boss&&!bossUnlocked();
-    const ph=ok?`<img src="${OIMG[o.id]}" alt="">`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
-    return `<button class="opp ${ok?'':'lock'} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?'4人の配信者全員に勝つと、何かが起きる……':o.feat}</em></span></button>`;}).join('');
+    const bt=ok&&beaten(o.id),ph=ok?`<img src="${faceOf(o)}" alt="">${bt?'<i class="fell">陥落済み</i>':''}`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
+    return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?'4人の配信者全員に勝つと、何かが起きる……':o.feat}</em></span></button>`;}).join('');
   box.querySelectorAll('.opp:not(.lock)').forEach(b=>b.onclick=()=>{SE.click();BG.hold=true;OP=OPPS(b.dataset.id);const tr=TR['battle_'+OP.id];if(tr)Object.values(tr.files).forEach(prefetch);loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});});
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
@@ -1605,7 +1612,7 @@ function renderDex(){
   $('#dexList').innerHTML=list.map(o=>{const hid=o.boss&&!bossUnlocked(),x=d[o.id]||{plays:0,wins:0,first:null,best:0};
     const EN=o.id==='rozeria'?ENDS:o.ends,ORD=o.id==='rozeria'?END_ORDER:o.endOrder,key=k=>o.id==='rozeria'?k:o.id+'_'+k;
     const g=ORD.filter(k=>save.endings.includes(key(k))).length;got+=g;tot+=ORD.length;
-    const ph=OIMG[o.id]&&!hid?`<img src="${OIMG[o.id]}" alt="">`:'<span class="soon">？</span>';
+    const ph=OIMG[o.id]&&!hid?`<img src="${faceOf(o)}" alt="">`:'<span class="soon">？</span>';
     const q=x.plays?`「${o.L.hello[0].split(/(?<=[。！？])/)[0]}」`:'まだ配信していません';
     return `<div class="dx ${o.boss?'boss':''}"><div class="ph">${ph}</div><div class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b>
       <div class="st">挑戦 <span>${x.plays}</span>回　勝利 <span>${x.wins}</span>回<br>はじめて勝った日 <span>${x.first||'──'}</span><br>最高同時視聴者 <span>${(x.best||0).toLocaleString()}</span>人</div>
