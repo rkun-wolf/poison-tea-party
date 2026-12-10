@@ -1252,7 +1252,7 @@ async function hijack(){
   await new Promise(res=>{$('#hjGo').onclick=()=>{SE.click();res('go');};$('#hjLater').onclick=()=>{SE.click();res('later');};}).then(a=>{
     H.className='';hjFast=false;
     if(a==='go'){if(oppReady(V)){OP=V;BG.hold=true;loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});}else{renderSelect();show('select');}}
-    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);}
+    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);renderSelect();}
   });
 }
 
@@ -1283,7 +1283,7 @@ async function betrayal(){
   await new Promise(res=>{$('#hjGo').onclick=()=>{SE.click();res('go');};$('#hjLater').onclick=()=>{SE.click();res('later');};}).then(a=>{
     H.className='';hjFast=false;$('#hjName').innerHTML='<small>魔界チャンネル総帥</small>魔王ヴェルミナ';
     if(a==='go'){if(oppReady(V)){OP=V;BG.hold=true;loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});}else{renderSelect();show('select');}}
-    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);}
+    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);renderSelect();}
   });
 }
 $('#hijack').addEventListener('click',e=>{if(!e.target.closest('.hjBtns'))hjFast=true;});
@@ -1670,7 +1670,7 @@ const OPP={
 let OP=OPP.rozeria;
 function beaten(id){const d=save.dex&&save.dex[id];if(d&&d.wins>0)return true;return id==='rozeria'?save.endings.some(k=>['dawn','pure','acc'].includes(k)):save.endings.some(k=>k===id+'_win'||k===id+'_secret');}
 function faceOf(o){return beaten(o.id)?'img/'+o.id+'_fluster.png':OIMG[o.id];}
-function unlockedOf(o){return o.boss2?beaten('velmina'):o.boss?bossUnlocked():true;}
+function unlockedOf(o){return o.boss2?(beaten('velmina')&&!!save.betray):o.boss?bossUnlocked():true;}
 function oppReady(o){return !!OIMG[o.id]&&unlockedOf(o);}
 function bossUnlocked(){return ['rozeria','ruu','lilith','milfy'].every(beaten);}
 const OIMG={};
@@ -2141,7 +2141,8 @@ async function ending(id){
 /* ---------- 画面 ---------- */
 function show(id){app.scrollTop=0;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
-$('#btnStart').onclick=()=>{initAudio();SE.click();SE.static();renderSelect();renderSelInfo();show('select');};
+$('#btnStart').onclick=()=>{initAudio();SE.click();SE.static();renderSelect();renderSelInfo();show('select');
+  if(beaten('velmina')&&!save.betray){save.betray=1;store();setTimeout(()=>betrayal(),900);}};
 $('#selBack').onclick=()=>{SE.click();show('title');};
 $('#btnAgain').onclick=()=>{SE.click();BG.hold=true;setMusic('normal',true);fadeIO(async()=>{startGame();});};
 $('#btnToTitle').onclick=()=>{SE.click();setMusic('title');fadeIO(async()=>show('title'));};
