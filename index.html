@@ -1690,7 +1690,7 @@ function loadOppImages(){
 function oc(t){return typeof t==='string'?t.replace(/お嬢様/g,OP.call):t;}
 function renderSelect(){
   const box=$('#oppList');if(!box)return;
-  const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2));
+  const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2&&unlockedOf(o)));
   box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=!unlockedOf(o);
     const bt=ok&&beaten(o.id),ph=ok?`<img src="${faceOf(o)}" alt="">${bt?'<i class="fell">陥落済み</i>':''}`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
     return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?(o.boss2?'魔王に勝つと、誰かが動き出す……':'4人の配信者全員に勝つと、何かが起きる……'):o.feat}</em></span></button>`;}).join('');
@@ -1818,7 +1818,7 @@ function recordResult(win){
 
 /* ---------- 図鑑と実績の画面 ---------- */
 function renderDex(){
-  const d=save.dex||{};const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2));
+  const d=save.dex||{};const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2&&unlockedOf(o)));
   let got=0,tot=0;
   $('#dexList').innerHTML=list.map(o=>{const hid=!unlockedOf(o),x=d[o.id]||{plays:0,wins:0,first:null,best:0};
     const EN=o.id==='rozeria'?ENDS:o.ends,ORD=o.id==='rozeria'?END_ORDER:o.endOrder,key=k=>o.id==='rozeria'?k:o.id+'_'+k;
