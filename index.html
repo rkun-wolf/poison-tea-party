@@ -336,6 +336,28 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 @keyframes exIn{0%{transform:scale(.9,1.08)}55%{transform:scale(1.05,.95)}100%{transform:none}}
 #herOld.fade{animation:exOut .2s forwards}
 @keyframes exOut{to{opacity:0}}
+
+/* 最後の一杯 */
+#sdOv{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s;--ey:34%}
+#sdOv::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,2,5,.94) 0,rgba(6,2,5,.94) calc(var(--ey) - 7%),rgba(6,2,5,.25) calc(var(--ey) - 2%),rgba(6,2,5,.25) calc(var(--ey) + 2%),rgba(6,2,5,.94) calc(var(--ey) + 7%),rgba(6,2,5,.94) 100%)}
+#sdOv .sdEye{position:absolute;left:8%;right:8%;top:calc(var(--ey) - 3%);height:6%;background:radial-gradient(ellipse 22% 60% at 36% 50%,rgba(255,40,110,.85),transparent 70%),radial-gradient(ellipse 22% 60% at 64% 50%,rgba(255,40,110,.85),transparent 70%);mix-blend-mode:screen;filter:blur(3px);animation:sdEye 1.4s ease-in-out infinite}
+@keyframes sdEye{0%,100%{opacity:.55}50%{opacity:1}}
+#sdOv .sdTx{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-family:var(--hd);font-size:34px;letter-spacing:.2em;color:#fff;text-shadow:0 0 18px #ff2a6e,3px 3px 0 #ff2a6e;opacity:0;transform:scale(1.4)}
+#sdOv .sdTx small{display:block;font-family:var(--jp);font-size:11px;letter-spacing:.3em;color:var(--pk2);text-shadow:none}
+#sdOv.in{opacity:1}
+#sdOv.in .sdTx{animation:sdTx 2.4s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes sdTx{0%{opacity:0;transform:scale(1.5)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+#sdOv.stay{opacity:1}
+#sdOv.stay::before{background:radial-gradient(ellipse 90% 70% at 50% var(--ey),transparent 30%,rgba(40,0,15,.55) 100%)}
+#sdOv.stay .sdEye{opacity:.6}
+#stage.sdDim{filter:saturate(.75) brightness(.82)}
+/* 台本の秒読み */
+#cdBar{position:absolute;left:0;right:0;bottom:0;height:16px;z-index:7;display:none;pointer-events:none;background:rgba(10,3,8,.7);border-top:2px solid var(--bk)}
+#cdBar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#ff2a6e,#ff8fc0);transform-origin:0 50%}
+#cdBar span{position:absolute;right:8px;top:0;font-size:10px;line-height:14px;font-weight:900;color:#fff;letter-spacing:.08em;text-shadow:0 1px 0 #000}
+#cdBar.on{display:block}
+#cdBar.hurry i{background:linear-gradient(90deg,#ff1f3d,#ffb000);animation:cdBlink .4s steps(2) infinite}
+@keyframes cdBlink{50%{opacity:.55}}
 .exm.ex-crazy{animation:exCrazy .9s steps(12);filter:drop-shadow(0 0 18px rgba(255,40,120,.95))}
 @keyframes exCrazy{0%{transform:scale(1)}15%{transform:scale(1.12) rotate(-2deg)}30%{transform:scale(1.08) translate(3px,-2px)}45%{transform:scale(1.1) translate(-3px,2px) rotate(1deg)}100%{transform:scale(1.04)}}
 .exm.ex-broken{animation:exBroken .16s steps(2) 8;filter:drop-shadow(0 0 14px rgba(255,79,154,.9))}
@@ -635,7 +657,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div id="stage">
       <div class="win"></div>
       <div class="curtain l"></div><div class="curtain r"></div>
-      <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div><img id="pHand" alt="">
+      <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div><img id="pHand" alt=""><div id="sdOv"><div class="sdEye"></div><div class="sdTx"><small>おたがい残り1本</small>最後の一杯</div></div><div id="cdBar"><i></i><span></span></div>
       <div class="plate"><div class="nm" id="plateNm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div></div>
       <div class="herItems" id="herItems"></div>
       <div class="skipTag" id="herSkip">むせて休み中</div>
@@ -855,7 +877,7 @@ const SONG={
   majMel:[[78,81,86],[83,79,74],[76,81,85],[86,null,null]]
 };
 const MODES={climaxTense:{bpm:138},
-  title:{bpm:84},normal:{bpm:104},tense:{bpm:96},climax:{bpm:138},good:{bpm:80},bad:{bpm:64},silent:{bpm:60}
+  title:{bpm:84},normal:{bpm:104},tense:{bpm:96},climax:{bpm:138},good:{bpm:80},bad:{bpm:64},silent:{bpm:60},sudden:{bpm:60}
 };
 let seq={mode:'title',step:0,next:0,timer:null,want:'title'};
 function startSeq(){if(seq.timer)return;seq.next=A.ctx.currentTime+.1;seq.timer=setInterval(tick,40);}
@@ -880,7 +902,7 @@ async function getBuf(f){if(BUF[f])return BUF[f];const ab=await prefetch(f);dele
 const BG={ready:false,cur:null,want:null,state:'title'};
 const BGS={
   normal:{w:{main:1},lp:20000,rate:1},tense:{w:{main:.8,hb:1},lp:1100,rate:1},climax:{w:{main:1,dr:.85},lp:20000,rate:1},
-  climaxTense:{w:{main:.9,dr:.6,hb:.6},lp:5000,rate:1},silent:{w:{main:.5,hb:.7},lp:420,rate:1},
+  climaxTense:{w:{main:.9,dr:.6,hb:.6},lp:5000,rate:1},sudden:{w:{main:.42,hb:1},lp:780,rate:1},silent:{w:{main:.5,hb:.7},lp:420,rate:1},
   title:{w:{main:1},lp:20000,rate:1},good:{w:{main:1},lp:20000,rate:1},bad:{w:{main:1},lp:20000,rate:1}
 };
 function loadBgm(){if(BG.ready||!A.ctx)return;const c=A.ctx;BG.mix=c.createGain();BG.lp=c.createBiquadFilter();BG.lp.type='lowpass';BG.lp.frequency.value=20000;BG.lp.Q.value=.8;
@@ -1116,7 +1138,7 @@ const ROUNDS=[
 let G=null;
 function newGame(){
   G={round:0,hp:{p:2,e:2},max:2,cups:[],idx:0,turn:'p',items:{p:[],e:[]},known:{p:{},e:{}},bella:false,skip:{p:false,e:false},
-     hype:0,viewers:rnd(600,900),peak:0,tips:0,cheatsUsed:0,caughtN:0,sugarHeals:0,banned:0,lostCandle:0,hypeUsed:0,itemsUsed:0,leaks:0,busy:true,drinks:0,poisonGiven:0,first:true};
+     hype:0,viewers:rnd(600,900),peak:0,tips:0,cheatsUsed:0,caughtN:0,sugarHeals:0,banned:0,lostCandle:0,hypeUsed:0,itemsUsed:0,leaks:0,busy:true,drinks:0,poisonGiven:0,first:true,timeouts:0,sdRound:-1};
 }
 
 /* ---------- 会話 ---------- */
@@ -1136,7 +1158,8 @@ function paginate(text){
 }
 async function say(who,text,ex,hold=900){
   const W=$('#who'),T=$('#txt'),D=$('#dialog');
-  text=oc(text);W.textContent=who==='her'?OP.name:who==='butler'?BUTLER:'';W.className='who '+(who==='her'?'her':'');if(who==='butler'&&IMGOK['img/butler.png'])W.innerHTML='<img src="img/butler.png" alt="">'+BUTLER;
+  text=oc(text);const vn=who==='butler'&&OP.id==='valter';if(vn)text=text.replace(/でございます/g,'じゃ').replace(/ございます/g,'あるぞ').replace(/おります/g,'おる').replace(/いたします/g,'してやる').replace(/くださいませ|ください/g,'くれ').replace(/お客様/g,'人間').replace(/ヴァルター/g,'あの執事');
+  W.textContent=who==='her'?OP.name:vn?'実況 ヴェルミナ':who==='butler'?BUTLER:'';W.className='who '+(who==='her'?'her':'');if(vn&&OIMG.velmina)W.innerHTML='<img src="'+OIMG.velmina+'" alt="">実況 ヴェルミナ';else if(who==='butler'&&IMGOK['img/butler.png'])W.innerHTML='<img src="img/butler.png" alt="">'+BUTLER;
   if(ex)setEx(ex);
   const pages=paginate(text);
   for(let pi=0;pi<pages.length;pi++){
@@ -1232,6 +1255,37 @@ async function hijack(){
     else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);}
   });
 }
+
+/* 裏切り: 魔王に勝った結末で、執事が本性を出す */
+async function betrayal(){
+  const H=$('#hijack'),V=OPP.valter;hjFast=false;H.className='on';
+  const im=$('#hjImg');const src=IMGOK['img/valter_reveal.png']?'img/valter_reveal.png':OIMG.valter?'img/valter_smug.png':(IMGOK['img/butler.png']?'img/butler.png':'');
+  im.src=src;$('.hjFig').style.display=src?'':'none';
+  $('#hjName').innerHTML='<small>撮影係の執事</small>黒幕 ヴァルター';$('#hjBtns').querySelector('#hjGo').textContent='受けて立つ';
+  // 1 拍手が止まり、カメラの赤いランプだけが残る
+  document.querySelectorAll('#ecmts .cm').forEach(c=>{c.style.animationPlayState='paused';});
+  if(BG.cur)BG.cur.out.gain.setTargetAtTime(0,A.ctx.currentTime,.6);await hw(900);
+  H.className='on black';osc({f:9000,dur:.4,vol:.02,rev:0});await hw(1200);
+  await hjSay('……お見事でございました');
+  await hjSay('四人の配信者さまも、魔王さまも。皆さま、わたくしの台本どおりに、よく踊ってくださいました');
+  // 2 フィルムが焼ける
+  H.className='on tear';for(let i=0;i<4;i++){SE.static();SE.glitch();await hw(240);}
+  H.className='on crack';osc({f:38,dur:1.6,vol:.55,glide:24,type:'sawtooth',lp:260,rev:.4});noise({dur:.8,vol:.2,type:'lowpass',freq:500,freq2:90});shake();await hw(600);
+  H.className='on stage rise';let v=66666;const VV=$('#hjV');const vi=setInterval(()=>{v=Math.max(1,Math.floor(v*.82));VV.textContent=v.toLocaleString();},90);
+  if(A.ctx){heart(A.ctx.currentTime,.5);heart(A.ctx.currentTime+.9,.5);}
+  await hw(1500);clearInterval(vi);VV.textContent='1';
+  await hjSay('この番組を撮っていたのは、最初から、わたくしひとりでございます');
+  H.classList.add('reveal','flash');osc({f:55,dur:1.4,vol:.5,glide:36,type:'sawtooth',lp:500,rev:.4});noise({dur:.5,vol:.22,freq:5000,q:.5});SE.caught();shake();
+  for(let i=0;i<8;i++)setTimeout(()=>cmt(pick(['執事！？','黒幕おまえか','撮影係が…','ずっと見てたのか','ヴァルター！','鳥肌']),Math.random()<.4?'big':'pk',$('#hjCm')),i*220);
+  await hw(500);H.classList.add('named');await hw(1200);
+  await hjSay('最終回の、そのあとを撮りましょう。主演は、あなたでございます');
+  H.classList.add('done');
+  await new Promise(res=>{$('#hjGo').onclick=()=>{SE.click();res('go');};$('#hjLater').onclick=()=>{SE.click();res('later');};}).then(a=>{
+    H.className='';hjFast=false;$('#hjName').innerHTML='<small>魔界チャンネル総帥</small>魔王ヴェルミナ';
+    if(a==='go'){if(oppReady(V)){OP=V;BG.hold=true;loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});}else{renderSelect();show('select');}}
+    else{if(BG.cur)BG.cur.out.gain.setTargetAtTime(1,A.ctx.currentTime,.6);}
+  });
+}
 $('#hijack').addEventListener('click',e=>{if(!e.target.closest('.hjBtns'))hjFast=true;});
 async function rewindFx(){const g=$('#game');SE.static();scratch();g.classList.remove('rewind');void g.offsetWidth;g.classList.add('rewind');stamp('編集','X');await wait(1400);g.classList.remove('rewind');}
 function poisonTint(){const h=$('#her');h.classList.remove('poisoned');void h.offsetWidth;h.classList.add('poisoned');setTimeout(()=>h.classList.remove('poisoned'),2200);}
@@ -1279,6 +1333,7 @@ function renderButtons(){
 function renderAll(){renderCandles();renderTray();renderBig();renderItems();renderCheat();renderButtons();}
 function updateMusic(){
   if(!G)return;
+  if(G.hp.p===1&&G.hp.e===1){setMusic('sudden');return;}
   if(G.round>=RS().length-1)setMusic(G.hp.p===1?'climaxTense':'climax');
   else if(G.hp.p===1)setMusic('tense');
   else if(G.hp.e===1)setMusic('climax');
@@ -1425,7 +1480,7 @@ let tellT=null;
 function startTells(){
   clearTimeout(tellT);if(!G||G.idx>=G.cups.length||G.round===0)return;const id=G.idx;
   if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[Math.min(G.round,OP.sniff.length-1)]+(save.hardOn?.1:0))G.known.e[id]=G.cups[id];
-    G.bluff=G.round>=2&&Math.random()<.35;}
+    G.bluff=OP.id==='valter'?(G.round>=1&&Math.random()<.5):(G.round>=2&&Math.random()<.35);}
   const loop=()=>{if(!G||G.busy||G.turn!=='p'||G.idx!==id||!$('#game').classList.contains('on'))return;playTell();tellT=setTimeout(loop,3600+Math.random()*1600);};
   tellT=setTimeout(loop,1000);
 }
@@ -1489,7 +1544,7 @@ function glDraw(){
   g.uniform2f(u.hair,GL.hx,GL.hy);g.uniform1f(u.chest,GL.cy);g.uniform2f(u.cc,C?C.c[0]:.5,C?C.c[1]:.76);g.uniform1f(u.cr,C?C.r:.08);
   g.drawArrays(g.TRIANGLE_STRIP,0,4);
 }
-const SWAY={normal:{r:2.6,y:7,s:.025,t:0},climax:{r:3.6,y:11,s:.04,t:0},climaxTense:{r:3.2,y:9,s:.035,t:1},tense:{r:1.4,y:3,s:.012,t:1.4},silent:{r:.3,y:0,s:0,t:.8},title:{r:2,y:5,s:.02,t:0},good:{r:2,y:5,s:.02,t:0},bad:{r:1,y:2,s:.01,t:0}};
+const SWAY={normal:{r:2.6,y:7,s:.025,t:0},climax:{r:3.6,y:11,s:.04,t:0},climaxTense:{r:3.2,y:9,s:.035,t:1},tense:{r:1.4,y:3,s:.012,t:1.4},silent:{r:.3,y:0,s:0,t:.8},sudden:{r:.6,y:1,s:.006,t:1.6},title:{r:2,y:5,s:.02,t:0},good:{r:2,y:5,s:.02,t:0},bad:{r:1,y:2,s:.01,t:0}};
 const AMP={title:.03,normal:.028,tense:.014,climax:.045,climaxTense:.04,good:.02,bad:.012,silent:0};
 let fbT0=performance.now();
 function beatLoop(){
@@ -1572,6 +1627,29 @@ const OPP={
       lose:{kind:'結末　打ち切り',title:'総帥のAD',bg:'radial-gradient(120% 80% at 50% 20%,#4a1a6a,#0c0a0f 70%)',music:'bad',
         story:['気がつくと、首から「AD」の札を下げていた。','<span class="quote">「カンペを出すのじゃ！ 遅い！」</span>','あなたは今夜も、小さな総帥の番組を走り回っている。','コメント欄には「AD頑張れ」が流れていた。']}},
     endOrder:['win','lose']},
+
+  valter:{id:'valter',name:'ヴァルター',title:'撮影係の執事　黒幕',call:'ヴァルター',ch:'魔界チャンネル 裏回線',boss:true,boss2:true,
+    feat:'ずっとカメラを回していた執事。クセはほとんど嘘で、一夜に一度カメラを切り替えてカップを混ぜ直す。あなたの番には台本の秒読みが入る。',
+    sniff:[.3,.45,.55],roles:['good','good','mid','mid','mid','troll'],
+    rounds:[{no:'第一夜',name:'舞台裏',hp:3,cups:[3,5],items:1,cls:'midnight'},{no:'第二夜',name:'撮り直し',hp:4,cups:[3,7],items:2,cls:'midnight'},
+            {no:'最終夜',name:'最後の撮影',hp:5,cups:[4,8],items:3,cls:'dawn'}],
+    win1:['……結構。撮れ高としては、申し分ございません','台本の修正が必要なようです。次の夜で、帳尻を合わせましょう'],
+    lose:'カット。……お疲れさまでございました。今夜から、カメラを回すのはあなたです',
+    L:{hello:['今宵の主演は、あなたでございます。四人の配信者も、魔王様も、すべてわたくしの台本どおりに踊っていただきました。最後の一杯まで、きちんと撮らせていただきます'],
+      r2:['撮り直しでございます。次は、もう少し苦しそうな顔をお願いいたします'],r3:['最後の撮影でございます。照明を落としましょう'],
+      pSafe:['……おや。台本にない幸運でございますね','結構。まだ撮れ高が足りませんので'],pPoison:['よい表情でございます。カメラに収めました','その苦しみ、視聴率に変えさせていただきます','台本どおりでございます'],
+      eSafe:['ただの紅茶でございます。淹れたのは、わたくしですので','香りも温度も、申し分ございません'],eHurt:['……っ。これは、台本にございませんね','失礼。少々、手袋が汚れました'],eLow:['……なるほど。主演に食われるとは','カメラを、止めないでください。ここからが山場でございます'],
+      eSelfSafe:['こちらは、わたくしがいただきます'],eSelfPoison:['……味見を、誤りましたか'],eOffer:['どうぞ。主演の一杯でございます','冷めないうちに、お召し上がりください'],eDrinkSelf:['こちらは、わたくしの分でございます'],
+      caught:['すり替えは、すべて録画しております','編集でごまかせるとお思いで？'],cheatOk:['……いま、手元が映っておりませんでしたね。失礼'],sniff:['淹れたのはわたくしです。香りで分かりますとも'],
+      skip:['けほっ……。お客様、執事ににんにくとは、なかなか'],reload:['次のカップを、ご用意いたします'],
+      eItem:{spoon:'銀器の手入れは、執事の基本でございます',sugar:'角砂糖をひとつ。わたくしの分でございます',milk:'このカップは、撮り直しといたしましょう',garlic:'お客様に、軽食をお持ちいたしました',bella:'一滴、演出を足しておきます',leaf:'茶葉の具合を、確かめておきましょう'}},
+    ends:{win:{kind:'結末　カット',title:'カメラを止めた夜',bg:'repeating-conic-gradient(from 0deg at 50% 100%,rgba(255,79,154,.3) 0 8deg,transparent 8deg 20deg),#140a10',music:'good',
+        story:['最後の蝋燭が消えた。ヴァルターは手袋を外し、静かにカメラの電源を落とした。','<span class="quote">「……主演に、台本を破られるとは。撮影係として、これ以上の失敗はございません」</span>','そのカメラを、ヴェルミナがひったくった。','<span class="quote">「ここからは、わらわの番組じゃ！ 執事よ、お主は今日から雑用係じゃ！」</span>','魔界チャンネルの配信は、その夜も続いた。台本のないまま。']},
+      lose:{kind:'結末　交代',title:'新しい撮影係',bg:'radial-gradient(120% 80% at 50% 20%,#3a1424,#0c0a0f 70%)',music:'bad',
+        story:['気がつくと、あなたは白い手袋をはめて、カメラの後ろに立っていた。','<span class="quote">「本日より、撮影はあなたの担当でございます。わたくしは、主演に戻りますので」</span>','ファインダーの向こうで、次のお客様がカップを見つめている。','あなたは小さく、言い慣れたせりふを口にした。<span class="quote">「作法を、ご説明いたします」</span>']},
+      secret:{kind:'結末　隠し',title:'台本の外',bg:'repeating-linear-gradient(-45deg,rgba(255,240,245,.12) 0 14px,transparent 14px 28px),#160c12',music:'good',
+        story:['あなたは一度も、秒読みに急かされなかった。','<span class="quote">「……すべての間を、ご自分で決められましたか」</span>','ヴァルターは台本を閉じ、カメラの赤いランプを消した。','<span class="quote">「台本の外のお茶会は、はじめてでございます。……一杯、わたくしに淹れさせてください。今度は、毒なしで」</span>','その一杯は、配信されなかった。']}},
+    endOrder:['win','lose','secret']},
   milfy:{id:'milfy',name:'ミルフィ',title:'魔女 占い配信者',call:'ミルフィ',ch:'ミルフィの星読みティータイムch',
     feat:'毎ターン未来を占って中身を知る。おかわりのポットで毒を足してくる。',sniff:[.15,.2,.25],roles:['good','good','mid','mid','troll','troll'],
     win1:['……ふむ。この流れは、占いに出ていませんでした','次の星回りは、わたしに味方するはずです'],lose:'占いどおりです。あなたは、わたしの棚に並ぶ運命でした',
@@ -1592,7 +1670,8 @@ const OPP={
 let OP=OPP.rozeria;
 function beaten(id){const d=save.dex&&save.dex[id];if(d&&d.wins>0)return true;return id==='rozeria'?save.endings.some(k=>['dawn','pure','acc'].includes(k)):save.endings.some(k=>k===id+'_win'||k===id+'_secret');}
 function faceOf(o){return beaten(o.id)?'img/'+o.id+'_fluster.png':OIMG[o.id];}
-function oppReady(o){return !!OIMG[o.id]&&(!o.boss||bossUnlocked());}
+function unlockedOf(o){return o.boss2?beaten('velmina'):o.boss?bossUnlocked():true;}
+function oppReady(o){return !!OIMG[o.id]&&unlockedOf(o);}
 function bossUnlocked(){return ['rozeria','ruu','lilith','milfy'].every(beaten);}
 const OIMG={};
 Object.values(OPP).forEach(o=>{const im=new Image();im.onload=()=>{OIMG[o.id]=im.src;renderSelect();};im.src='img/'+o.id+'_normal.png';});
@@ -1611,15 +1690,48 @@ function loadOppImages(){
 function oc(t){return typeof t==='string'?t.replace(/お嬢様/g,OP.call):t;}
 function renderSelect(){
   const box=$('#oppList');if(!box)return;
-  const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss));
-  box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=o.boss&&!bossUnlocked();
+  const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2));
+  box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=!unlockedOf(o);
     const bt=ok&&beaten(o.id),ph=ok?`<img src="${faceOf(o)}" alt="">${bt?'<i class="fell">陥落済み</i>':''}`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
-    return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?'4人の配信者全員に勝つと、何かが起きる……':o.feat}</em></span></button>`;}).join('');
+    return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?(o.boss2?'魔王に勝つと、誰かが動き出す……':'4人の配信者全員に勝つと、何かが起きる……'):o.feat}</em></span></button>`;}).join('');
   box.querySelectorAll('.opp:not(.lock)').forEach(b=>b.onclick=()=>{SE.click();BG.hold=true;OP=OPPS(b.dataset.id);const tr=TR['battle_'+OP.id];if(tr)Object.values(tr.files).forEach(prefetch);loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});});
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
 
 
+
+
+
+/* ---------- 台本の秒読み(ヴァルター戦) ---------- */
+let cdT=null;
+function cdStop(){clearInterval(cdT);cdT=null;const b=$('#cdBar');if(b)b.className='';}
+function cdStart(){
+  cdStop();const total=(G.round===0?15:save.hardOn?8:12)*1000,b=$('#cdBar'),bar=b.querySelector('i'),tx=b.querySelector('span');let left=total,last=Date.now(),beep=-1;
+  const idx=G.idx,round=G.round;b.className='on';
+  cdT=setInterval(()=>{
+    const now=Date.now(),dt=now-last;last=now;
+    if(!G||G.idx!==idx||G.round!==round||G.turn!=='p'||!$('#game').classList.contains('on')){cdStop();return;}
+    if(G.busy||document.querySelector('.overlay.on,#hsheet.on,#sheet.on'))return;
+    left-=dt;const sec=Math.ceil(left/1000);bar.style.transform=`scaleX(${Math.max(0,left/total)})`;tx.textContent='台本の秒読み '+Math.max(0,sec);
+    b.classList.toggle('hurry',left<=3000);if(left<=3000&&sec!==beep){beep=sec;osc({f:1320,dur:.06,vol:.08,type:'square',lp:3000,rev:0});}
+    if(left<=0){cdStop();G.timeouts=(G.timeouts||0)+1;stamp('時間切れ','X');SE.caught();cmt(pick(['時間切れ！','押し切られた','台本どおり…']),'big');
+      G.busy=true;renderButtons();narr('');(async()=>{await say('her','お時間でございます。……ご自分で、お飲みください','smug',200);drink('p','p');})();}
+  },100);
+}
+
+/* ---------- 最後の一杯(おたがい残り1本) ---------- */
+const EYE={rozeria:.36,ruu:.40,lilith:.38,milfy:.42,velmina:.40,valter:.30};
+function eyeLine(){const st=$('#stage').getBoundingClientRect(),h=$('#her').getBoundingClientRect();if(!h.height)return 34;return Math.max(10,Math.min(70,(h.top+h.height*(EYE[OP.id]||.37)-st.top)/st.height*100));}
+async function suddenDeath(){
+  const o=$('#sdOv');o.style.setProperty('--ey',eyeLine().toFixed(1)+'%');
+  duck(true);SE.glitch();osc({f:42,dur:2.2,vol:.55,glide:30,type:'sawtooth',lp:260,rev:.5});
+  if(A.ctx){heart(A.ctx.currentTime+.2,.6);heart(A.ctx.currentTime+1.1,.6);}
+  setEx(exOr('stare','smug'),true);o.className='in';shake();
+  cmts('round',3);for(let i=0;i<6;i++)setTimeout(()=>cmt(pick(['最後の一杯','手汗やばい','目が光ってる','こわいこわい','決着','息止まった']),i%3?'pk':'big'),300+i*260);
+  addV(rnd(400,700));await wait(2600);
+  o.className='stay';$('#stage').classList.add('sdDim');duck(false);
+}
+function sdReset(){$('#sdOv').className='';$('#stage').classList.remove('sdDim');}
 
 /* ---------- 相手の能力 ---------- */
 function sniffNow(){if(!G||G.round===0)return null;const a=OP.sniff;return Math.min(.95,a[Math.min(G.round,a.length-1)]+(save.hardOn?.1:0));}
@@ -1646,6 +1758,12 @@ function abilRows(){
     rows.push({n:'BAN',tag:['約30%'],d:'自分の番に、あなたの道具を1つ消すことがある。持ちすぎず、使えるうちに使うこと。'+(G&&G.banned?`<br>この配信でBANされた道具：${G.banned}個`:'')});
     rows.push({n:'映像の編集',tag:G&&G.editUsed?['今夜は使用済み','off']:['一夜に一度'],d:'毒を飲んでも、一夜に一度だけ巻き戻して蝋燭を戻す。編集を使わせてから、もう一度毒を。'});
     nose('香りで見抜く');}
+  if(id==='valter'){
+    rows.push({n:'台本の秒読み',tag:[(save.hardOn?8:12)+'秒'],d:'あなたの番に秒読みが入る(第一夜は15秒)。0になると、手前のカップを自分で飲まされる。道具や盛り上がりの窓を開いている間は止まる。'});
+    rows.push({n:'ポーカーフェイス',tag:G&&G.round>=1?['今夜あり']:['第二夜から','off'],d:'第二夜から、クセの半分は嘘。顔色だけで決めないこと。'});
+    rows.push({n:'カメラ切り替え',tag:G&&G.camUsed?['今夜は使用済み','off']:['一夜に一度'],d:'残りが3杯以上のとき、カップを混ぜ直す。調べた中身は、あなたも相手も分からなくなる。'});
+    rows.push({n:'味方：実況ヴェルミナ',tag:['約25%','weak'],d:'第二夜から、あなたの番にときどき、ヴェルミナが手前のカップの中身をこっそり教えてくれる。'});
+    nose('香りで見抜く','<br>紅茶を淹れたのは彼なので、鼻はよくきく。');}
   rows.push({n:'はったり(全員)',tag:G&&G.round>=2?['今夜あり']:['第三夜から','off'],d:'第三夜からは、わざと逆のクセを見せてくることがある(約35%)。クセだけを信じすぎないこと。'});
   return rows;
 }
@@ -1671,7 +1789,7 @@ Object.assign(OPP.milfy.ends,{secret:{kind:'隠し結末',title:'運命の外側
 Object.assign(OPP.velmina.ends,{secret:{kind:'隠し結末',title:'真・最終回',bg:'repeating-conic-gradient(from 0deg at 50% 100%,rgba(245,196,81,.3) 0 8deg,transparent 8deg 20deg),#170d1f',music:'good',
   story:['ハードモードで、あなたは総帥を打ち破った。','<span class="quote">「……ふ、ふん。わらわの負けじゃ。完全に、負けじゃ」</span>','ヴェルミナは王笏のリモコンを、あなたの手に押しつけた。','<span class="quote">「今日からお主が、魔界チャンネルの総帥代理じゃ！ ……わらわは、ちょっと休むのじゃ」</span>','魔界チャンネルの番組表に、あなたの名前が載った。']}});
 ['ruu','lilith','milfy','velmina'].forEach(k=>OPP[k].endOrder.push('secret'));
-function secretWin(){return OP.id==='ruu'?!G.lostCandle:OP.id==='lilith'?!G.hypeUsed:OP.id==='milfy'?!G.itemsUsed:OP.id==='velmina'?!!save.hardOn:false;}
+function secretWin(){return OP.id==='ruu'?!G.lostCandle:OP.id==='lilith'?!G.hypeUsed:OP.id==='milfy'?!G.itemsUsed:OP.id==='velmina'?!!save.hardOn:OP.id==='valter'?!G.timeouts:false;}
 
 /* ---------- 記録・実績 ---------- */
 function today(){const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();}
@@ -1680,18 +1798,18 @@ const ACH=[
  ['sweet','甘党','角砂糖で、合わせて3回回復する'],['perfect','完璧なお茶会','蝋燭を1本も失わずに勝つ'],['last1','首の皮一枚','蝋燭が残り1本で勝つ'],
  ['popular','人気配信者','最高同時視聴者3,000人をこえる'],['tipking','投げ銭王','1回の配信で投げ銭を8回もらう'],['collab','コラボ制覇','4人の配信者全員に勝つ'],
  ['noban','BAN回避','ヴェルミナに一度もBANされずに勝つ'],['boss','総帥撃破','魔王ヴェルミナに勝つ'],['streak3','3連勝','3回続けて勝つ'],
- ['hard','ハード制覇','ハードモードで勝つ'],['collector','結末コレクター','すべての結末を見る']];
+ ['hard','ハード制覇','ハードモードで勝つ'],['sudden','最後の一杯','おたがい残り1本から勝つ'],['kuromaku','黒幕撃破','撮影係ヴァルターに勝つ'],['collector','結末コレクター','すべての結末を見る']];
 const toastQ=[];let toastOn=false;
 function toast(t){toastQ.push(t);if(!toastOn)nextToast();}
 function nextToast(){const t=toastQ.shift();if(!t){toastOn=false;return;}toastOn=true;const el=$('#toast');el.innerHTML='<small>実績解除</small>'+t;el.classList.add('on');SE.tip();setTimeout(()=>{el.classList.remove('on');setTimeout(nextToast,500);},2600);}
 function unlock(k){save.ach=save.ach||{};if(save.ach[k])return;save.ach[k]=today();const a=ACH.find(x=>x[0]===k);if(a)toast(a[1]);}
-function allEndKeys(){const r=END_ORDER.slice();['ruu','lilith','milfy','velmina'].forEach(o=>OPP[o].endOrder.forEach(k=>r.push(o+'_'+k)));return r;}
+function allEndKeys(){const r=END_ORDER.slice();['ruu','lilith','milfy','velmina','valter'].forEach(o=>OPP[o].endOrder.forEach(k=>r.push(o+'_'+k)));return r;}
 function recordResult(win){
   const d=save.dex=save.dex||{};const x=d[OP.id]=d[OP.id]||{plays:0,wins:0,first:null,best:0};
   x.plays++;x.best=Math.max(x.best,G.peak);
   if(win){x.wins++;if(!x.first)x.first=today();save.streak=(save.streak||0)+1;save.bestStreak=Math.max(save.bestStreak||0,save.streak);}else save.streak=0;
   if(win){unlock('first');if(!G.cheatsUsed)unlock('fair');if(G.cheatsUsed>=4)unlock('cheater');if(!G.lostCandle)unlock('perfect');if(G.hp.p===1)unlock('last1');
-    if(OP.id==='velmina'){unlock('boss');if(!G.banned)unlock('noban');}if(save.hardOn)unlock('hard');if(save.streak>=3)unlock('streak3');
+    if(OP.id==='valter')unlock('kuromaku');if(OP.id==='velmina'){unlock('boss');if(!G.banned)unlock('noban');}if(save.hardOn)unlock('hard');if(save.streak>=3)unlock('streak3');
     if(['rozeria','ruu','lilith','milfy'].every(o=>d[o]&&d[o].wins))unlock('collab');}
   if((save.sugarHeals||0)>=3)unlock('sweet');if(G.peak>=3000)unlock('popular');if(G.tips>=8)unlock('tipking');
   if(allEndKeys().every(k=>save.endings.includes(k)))unlock('collector');
@@ -1700,9 +1818,9 @@ function recordResult(win){
 
 /* ---------- 図鑑と実績の画面 ---------- */
 function renderDex(){
-  const d=save.dex||{};const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss));
+  const d=save.dex||{};const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2));
   let got=0,tot=0;
-  $('#dexList').innerHTML=list.map(o=>{const hid=o.boss&&!bossUnlocked(),x=d[o.id]||{plays:0,wins:0,first:null,best:0};
+  $('#dexList').innerHTML=list.map(o=>{const hid=!unlockedOf(o),x=d[o.id]||{plays:0,wins:0,first:null,best:0};
     const EN=o.id==='rozeria'?ENDS:o.ends,ORD=o.id==='rozeria'?END_ORDER:o.endOrder,key=k=>o.id==='rozeria'?k:o.id+'_'+k;
     const g=ORD.filter(k=>save.endings.includes(key(k))).length;got+=g;tot+=ORD.length;
     const ph=OIMG[o.id]&&!hid?`<img src="${faceOf(o)}" alt="">`:'<span class="soon">？</span>';
@@ -1759,7 +1877,7 @@ async function startGame(){
   await startRound(0);
 }
 async function startRound(r){
-  G.round=r;const R=RS()[r];G.editUsed=false;newRoles();renderPoll();G.max=R.hp;G.hp={p:Math.max(1,R.hp-(save.hardOn?1:0)),e:R.hp};G.leaks=0;G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
+  G.round=r;const R=RS()[r];G.editUsed=false;G.camUsed=false;sdReset();newRoles();renderPoll();G.max=R.hp;G.hp={p:Math.max(1,R.hp-(save.hardOn?1:0)),e:R.hp};G.leaks=0;G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
   $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`;
   G.busy=true;renderAll();updateMusic();
   SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no,R.name);
@@ -1811,8 +1929,10 @@ async function nextTurn(){
   if(G.idx>=G.cups.length){await reload();G.turn='p';}
   if(!G.poll||G.poll.idx!==G.idx)makePoll();
   updateMusic();renderAll();renderPoll();
+  if(G.hp.p===1&&G.hp.e===1&&G.sdRound!==G.round){G.sdRound=G.round;G.busy=true;renderButtons();await suddenDeath();}
   if(G.turn==='e'){await enemyTurn();}
   else{startBattleMusic();setEx(G.hp.e===1?pick(['fluster',exOr('yami','fluster')]):G.hp.p===1?exOr('stare','normal'):'normal',true);G.busy=false;renderAll();idleTaunt();startTells();
+    if(OP.id==='valter'){if(G.round>=1&&Math.random()<.25&&!(G.hinted&&G.hinted[G.round+'_'+G.idx])){(G.hinted=G.hinted||{})[G.round+'_'+G.idx]=1;await say('butler',G.cups[G.idx]==='P'?'あの執事、そのカップから一瞬だけ目をそらしたぞ。……毒じゃな':'あの執事の手袋が、ゆるんだ。……ただの紅茶じゃな',null,300);}cdStart();}
     if(G.round>=1&&G.hype>=1&&!save.seenHype){save.seenHype=1;store();await say('butler','盛り上がりがたまっております。右下の「盛り上がり」から、CM休憩・ネタバレ・すり替えにお使いいただけます',null,900);G.busy=false;renderAll();}if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
 }
 async function checkEnd(){
@@ -1872,8 +1992,8 @@ async function drink(actor,drinker){
 }
 
 /* 自分の操作 */
-$('#btnSelf').onclick=()=>{if(G.busy)return;SE.click();G.busy=true;renderButtons();narr('');drink('p','p');};
-$('#btnHer').onclick=()=>{if(G.busy)return;SE.click();G.busy=true;renderButtons();narr('');(async()=>{await say('',pick(['どうぞ、お嬢様。','お先にどうぞ。','こちらを、お嬢様に。']),null,150);cmts('offer',2);drink('p','e');})();};
+$('#btnSelf').onclick=()=>{if(G.busy)return;cdStop();SE.click();G.busy=true;renderButtons();narr('');drink('p','p');};
+$('#btnHer').onclick=()=>{if(G.busy)return;cdStop();SE.click();G.busy=true;renderButtons();narr('');(async()=>{await say('',pick(['どうぞ、お嬢様。','お先にどうぞ。','こちらを、お嬢様に。']),null,150);cmts('offer',2);drink('p','e');})();};
 $('#btnCheat').onclick=()=>{if(G.busy||G.turn!=='p'||G.hype<1)return;SE.open();closeSheet();$('#hsNow').textContent='いま '+G.hype;
   const lb=$('.hop[data-op="leak"]');lb.dataset.c=leakCost();lb.querySelector('.cost').textContent=leakCost();
   document.querySelectorAll('.hop').forEach(b=>b.disabled=G.hype<+b.dataset.c);$('#hsheet').classList.add('on');};
@@ -1931,6 +2051,11 @@ async function enemyTurn(){
     SE.caught();stamp('BAN','X');G.banned++;cmt(pick(['BANされた','総帥こわい','道具が消えた']),'big');await say('her',`その${ITEMS[k].name}は、BANじゃ！`,'smug',300);}
   if(OP.id==='milfy'){const cand=[];for(let i=G.idx;i<G.cups.length;i++)if(!G.known.e[i])cand.push(i);if(cand.length){const i=pick(cand);G.known.e[i]=G.cups[i];if(Math.random()<.4){SE.leaf();await say('her','……水晶に、少し先の運命が映りました','smug',200);}}
     if(!G.potUsed&&G.cups.length-G.idx>=2&&G.hp.e<=G.hp.p&&Math.random()<.5){G.potUsed=true;G.cups.push('P');SE.pour();renderTray();cmts('cm',2);await say('her','おかわりのポットで、毒を1杯足しておきますね','smug',300);await say('butler','カップが1杯、増えました。中身は毒でございます',null,200);}}
+  if(OP.id==='valter'&&!G.camUsed&&G.cups.length-G.idx>=3&&Math.random()<.45){G.camUsed=true;
+    const rest=G.cups.slice(G.idx);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}G.cups.splice(G.idx,rest.length,...rest);G.known={p:{},e:{}};
+    SE.static();SE.shuffle();stamp('カメラ切替','X');$('#game').classList.remove('rewind');void $('#game').offsetWidth;$('#game').classList.add('rewind');setTimeout(()=>$('#game').classList.remove('rewind'),900);
+    renderTray();cmt(pick(['カメラ切り替わった','並び変わった？','見てたの全部パー']),'big');await say('her','カメラを切り替えます。……先ほどまでの映像は、お忘れください','smug',300);
+    await say('butler','カップが混ぜ直されたぞ！ 調べたことは、全部ご破算じゃ',null,200);}
   // 吸血鬼の鼻 (第三夜)
   if(G.round>=2&&!G.known.e[G.idx]&&Math.random()<.22){G.known.e[G.idx]=G.cups[G.idx];await say('her',OP.L.sniff[0],'smug',300);}
   // 道具
@@ -1961,7 +2086,7 @@ async function enemyTurn(){
 
 /* 決着 */
 async function winRound(){
-  G.busy=true;renderButtons();SE.win();setEx('sad');
+  G.busy=true;renderButtons();cdStop();if(G.sdRound===G.round)unlock('sudden');sdReset();SE.win();setEx('sad');
   cmts('win',8,'big');addV(rnd(300,600));
   await banner('お茶会','あなたの勝ち');
   if(G.round<RS().length-1){
@@ -1974,7 +2099,7 @@ async function winRound(){
   }
 }
 async function loseGame(){
-  G.busy=true;renderButtons();SE.lose();setEx(exOr('broken','love'));duck(true);cmts('lose',6);
+  G.busy=true;renderButtons();cdStop();sdReset();SE.lose();setEx(exOr('broken','love'));duck(true);cmts('lose',6);
   await say('her',OP.lose,'love',900);
   duck(false);
   await ending(OP.id!=='rozeria'?'lose':G.round>=2?'last':'servant');
@@ -2010,6 +2135,7 @@ async function ending(id){
   const ps=[...$('#endStory').children];for(const p of ps){await wait(1100);p.classList.add('on');}
   if(id==='dawn'||id==='pure'){for(let i=0;i<3;i++){burst(Math.random(),.2,'petal',20);await wait(300);}}
   if(!OP.boss&&bossUnlocked()&&!save.hijack){save.hijack=1;store();await wait(2200);await hijack();}
+  if(OP.id==='velmina'&&G.lastWin&&!save.betray){save.betray=1;store();await wait(2600);await betrayal();}
 }
 
 /* ---------- 画面 ---------- */
