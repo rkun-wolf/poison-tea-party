@@ -73,6 +73,8 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 #title .menu .row{display:flex;gap:14px}
 #title .menu .row .btn{flex:1;font-size:14px;padding:10px}
 .credit{position:relative;z-index:3;margin-top:18px;font-size:11px;letter-spacing:.2em;color:var(--gray)}
+.credit .voCr{display:block;margin-top:4px;font-size:9px;letter-spacing:.06em;opacity:.8}
+.voCredit{font-size:10px;line-height:1.6;opacity:.7;margin:14px 0 0;text-align:center}
 
 /* ゲーム画面 */
 #game{padding-top:env(safe-area-inset-top)}
@@ -629,7 +631,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
       <div class="row"><button class="btn sub" id="btnHow">作法を聞く</button><button class="btn sub" id="btnSet1">設定</button></div>
       <div class="row"><button class="btn sub" id="btnDex">配信者図鑑</button><button class="btn sub" id="btnAch">実績</button></div>
     </div>
-    <div class="credit">Created by あーるくん。</div>
+    <div class="credit">Created by あーるくん。<span class="voCr" id="voCrT"></span></div>
     <div class="crt"></div>
   </section>
 
@@ -765,7 +767,9 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <h2>設定</h2>
     <div class="set"><div class="lb"><span>曲の音量</span><span id="vBgmN"></span></div><input type="range" id="vBgm" min="0" max="100"></div>
     <div class="set"><div class="lb"><span>効果音の音量</span><span id="vSeN"></span></div><input type="range" id="vSe" min="0" max="100"></div>
+    <div class="set"><div class="lb"><span>ボイスの音量</span><span id="vVoN"></span></div><input type="range" id="vVo" min="0" max="100"></div>
     <div class="set"><div class="lb"><span>文字の速さ</span></div><div class="seg" id="spd"><button data-v="0">ゆっくり</button><button data-v="1">ふつう</button><button data-v="2">はやい</button></div></div>
+    <p class="voCredit" id="voCredit"></p>
     <button class="btn sub" id="btnQuit" style="margin-top:20px">お茶会をやめて題名へ</button>
     <button class="btn" data-close style="margin-top:10px">閉じる</button>
   </div></div>
@@ -782,7 +786,7 @@ const app=$('#app');
 
 /* ---------- 保存 ---------- */
 const SAVE_KEY='kyuketsuki_tea_v1';
-let save={endings:[],bgm:55,se:80,speed:1,plays:0};
+let save={endings:[],bgm:55,se:80,vo:85,speed:1,plays:0};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 function store(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 
@@ -796,14 +800,14 @@ function initAudio(){
   const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
   A.master.connect(comp);comp.connect(c.destination);
   A.bgm=c.createGain();A.se=c.createGain();A.bgmDuck=c.createGain();
-  A.bgm.connect(A.bgmDuck);A.bgmDuck.connect(A.master);A.se.connect(A.master);
+  A.bgm.connect(A.bgmDuck);A.bgmDuck.connect(A.master);A.se.connect(A.master);A.vo=c.createGain();A.vo.connect(A.master);
   // 残響
   const len=c.sampleRate*2.4,buf=c.createBuffer(2,len,c.sampleRate);
   for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
   A.rev=c.createConvolver();A.rev.buffer=buf;A.revG=c.createGain();A.revG.gain.value=.32;A.rev.connect(A.revG);A.revG.connect(A.master);
   applyVol();startSeq();loadBgm();
 }
-function applyVol(){if(!A.ctx)return;A.bgm.gain.value=save.bgm/100*.55;A.se.gain.value=save.se/100;}
+function applyVol(){if(!A.ctx)return;A.bgm.gain.value=save.bgm/100*.55;A.se.gain.value=save.se/100;if(A.vo)A.vo.gain.value=(save.vo==null?85:save.vo)/100*1.1;}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function osc({f,t,dur=.3,type='sine',vol=.2,att=.005,dest,rev=.15,lp=null,glide=null,det=0}){
   const c=A.ctx;if(!c)return;t=t||c.currentTime;dest=dest||A.se;
@@ -1164,6 +1168,7 @@ async function say(who,text,ex,hold=900){
   text=oc(text);const vn=who==='butler'&&OP.id==='valter';if(vn)text=text.replace(/でございます/g,'じゃ').replace(/ございます/g,'あるぞ').replace(/おります/g,'おる').replace(/いたします/g,'してやる').replace(/くださいませ|ください/g,'くれ').replace(/お客様/g,'人間').replace(/ヴァルター/g,'あの執事');
   W.textContent=who==='her'?OP.name:vn?'実況 ヴェルミナ':who==='butler'?BUTLER:'';W.className='who '+(who==='her'?'her':'');if(vn&&OIMG.velmina)W.innerHTML='<img src="'+OIMG.velmina+'" alt="">実況 ヴェルミナ';else if(who==='butler'&&IMGOK['img/butler.png'])W.innerHTML='<img src="img/butler.png" alt="">'+BUTLER;
   if(ex)setEx(ex);
+  if(who==='her'&&OP)playVoice(OP.id,ex||'normal');
   const pages=paginate(text);
   for(let pi=0;pi<pages.length;pi++){
     const pg=pages[pi],last=pi===pages.length-1;
@@ -1705,6 +1710,28 @@ function OPPS(id){return OPP[id]||OPP.rozeria;}
 
 
 
+
+/* ---------- ボイス(VOICEVOX) ---------- */
+const VOICE={map:{},credits:[],ready:false},VOBUF={};let voSrc=null,voLast='';
+fetch('audio/voice/list.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+  (d.files||[]).forEach(f=>{const m=f.match(/^([a-z]+)_([a-z]+)_\d+$/);if(m)(VOICE.map[m[1]+'_'+m[2]]=VOICE.map[m[1]+'_'+m[2]]||[]).push(f);});
+  VOICE.credits=d.credits||[];VOICE.ready=true;
+  const t=VOICE.credits.length?'ボイス：'+VOICE.credits.join('、'):'';$('#voCredit').textContent=t;$('#voCrT').textContent=t;}).catch(()=>{});
+function voList(id,ex){return VOICE.map[id+'_'+ex]||(ex==='wave'?VOICE.map[id+'_normal']:null);}
+async function voBuf(f){if(VOBUF[f])return VOBUF[f];const r=await fetch('audio/voice/'+f+'.mp3');if(!r.ok)throw 0;const b=await A.ctx.decodeAudioData(await r.arrayBuffer());VOBUF[f]=b;return b;}
+async function playVoice(id,ex,force){
+  if(!A.ctx||!VOICE.ready||(save.vo===0))return;
+  const L=voList(id,ex);if(!L||!L.length)return;
+  if(!force&&['normal','smug','wave'].includes(ex)&&Math.random()<.4)return;
+  let f=pick(L);if(L.length>1&&f===voLast)f=L.find(x=>x!==voLast);voLast=f;
+  try{const b=await voBuf(f);
+    if(voSrc){try{voSrc.stop();}catch(e){}}
+    const s=A.ctx.createBufferSource();s.buffer=b;s.connect(A.vo);const t=A.ctx.currentTime;
+    A.bgmDuck.gain.cancelScheduledValues(t);A.bgmDuck.gain.setTargetAtTime(.5,t,.05);A.bgmDuck.gain.setTargetAtTime(1,t+b.duration,.25);
+    s.start();voSrc=s;s.onended=()=>{if(voSrc===s)voSrc=null;};
+  }catch(e){}
+}
+
 /* ---------- 台本の秒読み(ヴァルター戦) ---------- */
 let cdT=null;
 function cdStop(){clearInterval(cdT);cdT=null;const b=$('#cdBar');if(b)b.className='';}
@@ -2156,13 +2183,15 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{SE.click();b
 $('#btnQuit').onclick=()=>{SE.click();BG.hold=false;$('#setOv').classList.remove('on');setMusic('title');G=null;fadeIO(async()=>show('title'));};
 $('#howItems').innerHTML=ITEM_KEYS.map(k=>`<li><div class="ic">${iconHTML(k)}</div><div><b>${ITEMS[k].name}</b><br>${ITEMS[k].desc}</div></li>`).join('');
 function syncSet(){
-  const b=$('#vBgm'),s=$('#vSe');b.value=save.bgm;s.value=save.se;
-  [b,s].forEach(r=>r.style.setProperty('--v',r.value+'%'));$('#vBgmN').textContent=save.bgm;$('#vSeN').textContent=save.se;
+  const b=$('#vBgm'),s=$('#vSe'),v=$('#vVo');b.value=save.bgm;s.value=save.se;v.value=save.vo==null?85:save.vo;
+  [b,s,v].forEach(r=>r.style.setProperty('--v',r.value+'%'));$('#vBgmN').textContent=save.bgm;$('#vSeN').textContent=save.se;$('#vVoN').textContent=v.value==0?'オフ':v.value;
   document.querySelectorAll('#spd button').forEach(x=>x.classList.toggle('on',+x.dataset.v===save.speed));
 }
 $('#vBgm').oninput=e=>{save.bgm=+e.target.value;applyVol();syncSet();store();};
 $('#vSe').oninput=e=>{save.se=+e.target.value;applyVol();syncSet();store();};
 $('#vSe').onchange=()=>SE.clink();
+$('#vVo').oninput=e=>{save.vo=+e.target.value;applyVol();syncSet();store();};
+$('#vVo').onchange=()=>{if(OP)playVoice(OP.id,'smug',true);};
 document.querySelectorAll('#spd button').forEach(x=>x.onclick=()=>{save.speed=+x.dataset.v;SE.click();syncSet();store();});
 
 // 題名の絵
