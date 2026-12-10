@@ -1259,8 +1259,8 @@ async function hijack(){
 /* 裏切り: 魔王に勝った結末で、執事が本性を出す */
 async function betrayal(){
   const H=$('#hijack'),V=OPP.valter;hjFast=false;H.className='on';
-  const im=$('#hjImg');const src=IMGOK['img/valter_reveal.png']?'img/valter_reveal.png':OIMG.valter?'img/valter_smug.png':(IMGOK['img/butler.png']?'img/butler.png':'');
-  im.src=src;$('.hjFig').style.display=src?'':'none';
+  const im=$('#hjImg');const fb=OIMG.valter?'img/valter_smug.png':(IMGOK['img/butler.png']?'img/butler.png':'');
+  im.onerror=()=>{im.onerror=null;if(fb)im.src=fb;else $('.hjFig').style.display='none';};im.src='img/valter_reveal.png';$('.hjFig').style.display='';
   $('#hjName').innerHTML='<small>撮影係の執事</small>黒幕 ヴァルター';$('#hjBtns').querySelector('#hjGo').textContent='受けて立つ';
   // 1 拍手が止まり、カメラの赤いランプだけが残る
   document.querySelectorAll('#ecmts .cm').forEach(c=>{c.style.animationPlayState='paused';});
@@ -1720,7 +1720,7 @@ function cdStart(){
 }
 
 /* ---------- 最後の一杯(おたがい残り1本) ---------- */
-const EYE={rozeria:.36,ruu:.40,lilith:.38,milfy:.42,velmina:.40,valter:.30};
+const EYE={rozeria:.36,ruu:.40,lilith:.38,milfy:.42,velmina:.40,valter:.34};
 function eyeLine(){const st=$('#stage').getBoundingClientRect(),h=$('#her').getBoundingClientRect();if(!h.height)return 34;return Math.max(10,Math.min(70,(h.top+h.height*(EYE[OP.id]||.37)-st.top)/st.height*100));}
 async function suddenDeath(){
   const o=$('#sdOv');o.style.setProperty('--ey',eyeLine().toFixed(1)+'%');
