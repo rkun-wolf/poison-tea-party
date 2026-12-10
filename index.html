@@ -122,7 +122,10 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 @keyframes abPulse{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
 #her{cursor:pointer}
 .plate .nm small{display:block;font-family:var(--jp);font-size:8.5px;letter-spacing:.12em;color:var(--pk2)}
-.plate .candles{justify-content:center;height:20px;margin-top:3px}.plate .candle{width:9px;height:20px}
+.plate .candles{justify-content:center;height:auto;margin-top:4px;padding:3px 9px 3px;gap:4px;background:rgba(12,4,9,.88);border:2px solid var(--wt);border-radius:999px;box-shadow:2px 2px 0 var(--pk)}
+.plate .candle{width:11px;height:24px}
+.plate .candle:not(.out) svg{filter:drop-shadow(0 0 4px rgba(255,190,80,.9))}
+.plate .candle.out{opacity:.35}
 .candles{display:flex;gap:3px;align-items:flex-end;margin-top:6px;height:36px}
 .candle{width:16px;height:36px;position:relative}
 .candle svg{width:100%;height:100%;overflow:visible}
