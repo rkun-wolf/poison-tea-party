@@ -228,6 +228,9 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 #banner.on{animation:banner 2.6s ease forwards}
 #banner .l1{display:inline-block;font-family:var(--hd);font-size:14px;letter-spacing:.3em;color:var(--bk);background:var(--wt);padding:2px 16px}
 #banner .l2{font-family:var(--hd);font-size:38px;letter-spacing:.14em;padding:6px 0 10px;margin-top:6px;color:var(--wt);background:var(--pk);border-top:4px solid var(--bk);border-bottom:4px solid var(--bk);text-shadow:3px 3px 0 var(--bk)}
+#banner .l2 span{display:inline-block;white-space:nowrap}
+#banner .l3{display:inline-block;font-family:var(--hd);font-size:15px;letter-spacing:.12em;color:var(--wt);background:var(--bk);border:2px solid var(--wt);border-radius:999px;padding:2px 14px;margin-top:6px}
+#banner .l3:empty{display:none}
 #banner .bar{height:10px;margin-top:6px;background:repeating-linear-gradient(-45deg,var(--wt) 0 10px,var(--bk) 10px 20px)}
 @keyframes banner{0%{opacity:0;transform:rotate(-6deg) translateX(110%)}14%{opacity:1;transform:rotate(-6deg) translateX(0)}86%{opacity:1;transform:rotate(-6deg) translateX(0)}100%{opacity:0;transform:rotate(-6deg) translateX(-110%)}}
 #fade{position:absolute;inset:0;background:var(--bk);z-index:45;pointer-events:none;opacity:0;transition:opacity .6s}
@@ -364,12 +367,15 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #cdBar.hurry i{background:linear-gradient(90deg,#ff1f3d,#ffb000);animation:cdBlink .4s steps(2) infinite}
 @keyframes cdBlink{50%{opacity:.55}}
 
-.roundName .nts{display:inline-flex;align-items:center;gap:3px;margin-left:8px;vertical-align:1px}
-.roundName .nts i{width:9px;height:9px;border-radius:50%;border:2px solid var(--bk);background:#fff;display:inline-block}
+.roundName{font-size:11px;padding:2px 8px;left:6px;bottom:8px;max-width:46%;line-height:1.25}
+.roundName b{margin-right:0}
+.roundName .rn{display:block;font-family:var(--jp);font-size:8.5px;font-weight:700;color:var(--bk);opacity:.75;letter-spacing:.04em}
+.roundName .nts{display:inline-flex;align-items:center;gap:2px;margin-left:4px;vertical-align:1px}
+.roundName .nts i{width:7px;height:7px;border-radius:50%;border:2px solid var(--bk);background:#fff;display:inline-block}
 .roundName .nts i.ok{background:var(--pk);box-shadow:inset 0 0 0 1px #fff}
 .roundName .nts i.now{background:var(--yl);box-shadow:0 0 0 2px var(--pk);animation:ntNow 1.2s ease-in-out infinite}
 @keyframes ntNow{50%{transform:scale(1.25)}}
-.roundName .nts em{font-style:normal;font-family:var(--jp);font-size:10px;font-weight:900;margin-left:5px;color:var(--pk)}
+.roundName .nts em{font-style:normal;font-family:var(--jp);font-size:9px;font-weight:900;margin-left:4px;color:var(--pk)}
 .opp .tx em.nn{display:inline-block;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:var(--pk);border-radius:999px;padding:0 7px;margin:2px 0 2px}
 #stage.fallIn::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 40%,rgba(255,120,180,.0) 30%,rgba(255,79,154,.35) 100%);animation:fallGlow 2.4s ease-in-out infinite}
 @keyframes fallGlow{50%{opacity:.6}}
@@ -506,7 +512,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 .cmts{bottom:auto;height:max(22%,80px)}
 #cmts{z-index:7}
 .cm{opacity:.82;font-size:15px}
-.roundName{font-size:12px;padding:3px 11px;bottom:8px}
+.roundName{font-size:11px;padding:2px 8px;bottom:6px;left:4px}
 .plate .nm{font-size:13px}
 #table{height:120px}
 #table .tray{top:10px}
@@ -724,7 +730,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 
   <div id="vig"></div>
   <div class="stamp" id="stamp"></div>
-  <div id="banner"><div class="l1" id="bn1"></div><div class="l2" id="bn2"></div><div class="bar"></div></div>
+  <div id="banner"><div class="l1" id="bn1"></div><div class="l2" id="bn2"></div><div class="l3" id="bn3"></div><div class="bar"></div></div>
   <canvas id="fx"></canvas>
   <div id="toast"></div>
   <div class="overlay" id="shareOv"><div class="panel"><h2>結果画像</h2><img id="shareImg" alt="" style="width:100%;border-radius:12px;border:2px solid #fff"><p style="font-size:12px;margin-top:8px">画像を長押しで保存できます。保存した画像をXの投稿に添えてください。</p>
@@ -1233,7 +1239,9 @@ loop();
 function flash(cls,ms=900){const v=$('#vig');v.className=cls||'';v.style.opacity=1;setTimeout(()=>v.style.opacity=0,ms);}
 function shake(cls='shake'){app.classList.remove(cls);void app.offsetWidth;app.classList.add(cls);setTimeout(()=>app.classList.remove(cls),1500);}
 async function stamp(text,cls){const s=$('#stamp');s.textContent=text;s.className='stamp '+cls;void s.offsetWidth;s.classList.add('on');}
-async function banner(a,b){$('#bn1').textContent=a;$('#bn2').textContent=b;const n=$('#banner');n.classList.remove('on');void n.offsetWidth;n.classList.add('on');await wait(2600);}
+async function banner(a,b,c){$('#bn1').textContent=a;const B2=$('#bn2');B2.innerHTML='';const sp=document.createElement('span');sp.textContent=b;B2.appendChild(sp);B2.style.fontSize='';$('#bn3').textContent=c||'';
+  {const max=app.getBoundingClientRect().width*.86;let fs=parseFloat(getComputedStyle(B2).fontSize);while(sp.offsetWidth>max&&fs>16){fs-=2;B2.style.fontSize=fs+'px';}}
+  const n=$('#banner');n.classList.remove('on');void n.offsetWidth;n.classList.add('on');await wait(2600);}
 /* 放送ジャック: 4人目に勝った結末画面が乗っ取られて、魔王が現れる */
 let hjFast=false;
 const hw=ms=>new Promise(r=>{const t0=Date.now();const iv=setInterval(()=>{if(hjFast||Date.now()-t0>=ms){clearInterval(iv);r();}},30);});
@@ -1951,9 +1959,9 @@ async function startGame(){
 }
 async function startRound(r){
   G.round=r;const R=RS()[r];G.editUsed=false;G.camUsed=false;sdReset();newRoles();renderPoll();G.max=R.hp;G.hp={p:Math.max(1,R.hp-(save.hardOn?1:0)),e:R.hp};G.leaks=0;G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
-  $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`+nightPips();
+  $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>`+nightPips()+`<span class="rn">${R.name}</span>`;
   G.busy=true;renderAll();updateMusic();
-  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no+(r===RS().length-1?'(最終夜)':`(全${RS().length}夜)`),r===RS().length-1?R.name+'　ここで勝てばクリア':R.name);
+  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no,R.name,r===RS().length-1?'最終夜　ここで勝てばクリア':`全${RS().length}夜　あと${RS().length-r}夜でクリア`);
   if(r===0){
     if(!save.tut){await say('her',OP.L.hello[0],'wave',700);
       await say('butler','撮影係の執事、ヴァルターでございます。お客様、作法をご説明いたします。手前のカップを、ご自分で飲むか、お嬢様に勧めるか。紅茶をご自分で飲めば、続けてあなたの番です',null,900);
@@ -2162,7 +2170,7 @@ async function winRound(){
   G.busy=true;renderButtons();cdStop();if(G.sdRound===G.round)unlock('sudden');sdReset();SE.win();setEx('sad');
   cmts('win',8,'big');addV(rnd(300,600));
   const leftN=RS().length-1-G.round;
-  await banner('お茶会','あなたの勝ち'+(leftN>0?`　あと${leftN}夜でクリア`:'　全夜クリア'));
+  await banner('お茶会','あなたの勝ち',leftN>0?`あと${leftN}夜でクリア`:'全夜クリア');
   if(G.round<RS().length-1){
     await say('her',OP.win1[Math.min(G.round,OP.win1.length-1)],'sad',700);
     await fadeIO(async()=>{});
