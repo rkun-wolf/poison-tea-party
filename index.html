@@ -13,10 +13,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rkun-wolf.github.io/poison-tea-party/og.jpg">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mochiy-pop-one@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/luckiest-guy@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kaisei-decol@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-maru-gothic@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-maru-gothic@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-maru-gothic@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel-decorative@5/900.css">
 <meta name="claude:search" content="吸血鬼のお嬢様と一対一で向き合い、ふたをしたカップの紅茶と毒を交互に飲ませ合うスマホ向けブラウザゲーム。ロシアンルーレット型の心理戦で、道具やすり替えのイカサマを使い、三度のお茶会を勝ち抜く。黒と白とショッキングピンクの不穏でカートゥーン調の見た目。吸血鬼のお嬢様が魔界に向けて生配信している設定で、視聴者のコメントが画面を流れ、投げ銭で道具が届くで、結末は5種類。">
 <style>
 /* 不穏なポップ:黒と白、ショッキングピンク、太い線、硬い影、網点、砂嵐 */
@@ -299,7 +300,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:26px;background:var(--wt);
 .stats{font-size:12px;color:var(--gray);letter-spacing:.08em;margin-top:6px}
 
 /* カートゥーン調と生配信 */
-:root{--bk:#150a0f;--bk2:#24121b;--wt:#fff3ea;--pk:#e8234f;--pk2:#ff8fb0;--dpk:#8a0f2e;--gold:#f5c451;--jp:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;--hd:'Mochiy Pop One','M PLUS Rounded 1c',sans-serif;--en:'Luckiest Guy','Mochiy Pop One',sans-serif;--yl:#f5c451}
+:root{--bk:#150a0f;--bk2:#24121b;--wt:#fff3ea;--pk:#e8234f;--pk2:#ff8fb0;--dpk:#8a0f2e;--gold:#f5c451;--jp:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;--hd:'Kaisei Decol','Zen Maru Gothic','Hiragino Mincho ProN',serif;--en:'Cinzel Decorative','Kaisei Decol',serif;--yl:#f5c451}
 html,body{font-weight:800}
 .btn{border-radius:18px;transform:none;border-width:3.5px;box-shadow:0 6px 0 var(--bk),0 6px 0 3px var(--wt);text-shadow:2px 2px 0 var(--bk)}
 .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--bk),0 1px 0 3px var(--wt)}
@@ -315,8 +316,9 @@ html,body{font-weight:800}
 .album div{border-radius:12px}
 input[type=range]{border-radius:999px}
 input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
-.logo .a,.logo .b{-webkit-text-stroke:3px var(--bk);letter-spacing:.03em}
-.logo .a{font-size:66px}
+.logo .a,.logo .b{-webkit-text-stroke:1.5px var(--bk);letter-spacing:.01em;white-space:nowrap}
+.logo .a{font-size:min(58px,14.5vw)}
+.logo .b{font-size:min(40px,9.6vw)}
 #her.hit{animation:hit2 .65s}
 @keyframes hit2{0%,100%{transform:translateX(-50%)}15%{transform:translateX(-50%) scale(1.14,.84)}35%{transform:translateX(calc(-50% - 10px)) scale(.9,1.12) rotate(-3deg);filter:invert(1)}55%{transform:translateX(calc(-50% + 8px)) rotate(2deg)}75%{transform:translateX(-50%) scale(1.03,.97)}}
 .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--hd);font-size:13px;background:var(--pk);color:#fff;padding:3px 4px 3px 11px;border:3px solid var(--wt);border-radius:999px;box-shadow:0 4px 0 var(--bk);text-shadow:1px 1px 0 var(--bk)}
@@ -1971,14 +1973,15 @@ function renderSelInfo(){const d=save.dex||{};const canHard=!!(d.velmina&&d.velm
 
 /* ---------- 結果をシェア ---------- */
 async function makeShare(){
+  try{await Promise.all([document.fonts.load("46px 'Cinzel Decorative'"),document.fonts.load("30px 'Kaisei Decol'"),document.fonts.load("700 20px 'Zen Maru Gothic'")]);}catch(e){}
   const W=1200,H=630,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   const win=G.lastWin;const grd=c.createLinearGradient(0,0,W,H);grd.addColorStop(0,win?'#5a0a2e':'#1d0a26');grd.addColorStop(1,'#0c0a0f');c.fillStyle=grd;c.fillRect(0,0,W,H);
   c.save();c.translate(860,330);for(let i=0;i<24;i++){c.rotate(Math.PI/12);c.fillStyle=i%2?'rgba(232,35,79,.16)':'rgba(255,143,176,.08)';c.beginPath();c.moveTo(0,0);c.lineTo(900,-120);c.lineTo(900,120);c.fill();}c.restore();
   try{await document.fonts.ready;}catch(e){}
   const src=EXIMG[win?'hurt':'love']||EXIMG.normal;
   if(src){const im=new Image();im.src=src;await new Promise(r=>{im.onload=r;im.onerror=r;});const h=600,w=im.naturalWidth*h/im.naturalHeight||545;c.drawImage(im,W-w-10,H-h+20,w,h);}
-  const T=(t,x,y,sz,col,font)=>{c.font=`${sz}px ${font||"'Mochiy Pop One',sans-serif"}`;c.lineJoin='round';c.lineWidth=sz/6;c.strokeStyle='#0c0a0f';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);};
-  T('POISON TEA PARTY',56,92,46,'#fff3ea',"'Luckiest Guy','Mochiy Pop One',sans-serif");
+  const T=(t,x,y,sz,col,font)=>{c.font=`${sz}px ${font||"'Kaisei Decol','Zen Maru Gothic',serif"}`;c.lineJoin='round';c.lineWidth=sz/6;c.strokeStyle='#0c0a0f';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);};
+  T('POISON TEA PARTY',56,92,46,'#fff3ea',"'Cinzel Decorative','Kaisei Decol',serif");
   T(win?`${OP.name}に勝利！`:`${OP.name}に敗北…`,56,200,74,win?'#f5c451':'#d49bff');
   T(`結末「${G.lastTitle}」`,60,280,34,'#ff8fb0');
   const lines=[`最高同時視聴者 ${G.peak.toLocaleString()}人`,`投げ銭 ${G.tips}回　すり替え ${G.cheatsUsed}回`,`連勝 ${save.streak||0}`+(save.hardOn?'　ハードモード':'')];
