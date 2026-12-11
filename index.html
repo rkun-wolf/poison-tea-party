@@ -141,6 +141,27 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 @keyframes smoke{0%{opacity:.6;transform:translateY(0)}100%{opacity:0;transform:translateY(-14px) scaleX(1.6)}}
 .candle.blow{animation:blow .5s}
 @keyframes blow{30%{transform:translateX(3px) skewX(-8deg)}}
+
+/* 蝋燭が消える演出 */
+.candle.blow .flame{animation:blowFlame .3s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes blowFlame{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(1.5,.8) skewX(-28deg) translateX(2px);filter:brightness(1.6)}70%{transform:scale(.6,1.3) skewX(10deg);opacity:.9}100%{transform:scale(.1,.2);opacity:0}}
+.snuff{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none;z-index:2}
+.snuff .ring{position:absolute;left:-12px;top:-8px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,200,225,.9);box-shadow:0 0 10px rgba(255,79,154,.9),inset 0 0 6px rgba(255,79,154,.6);animation:snRing .7s ease-out forwards}
+@keyframes snRing{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.snuff .glow{position:absolute;left:-18px;top:-14px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,240,.95),rgba(255,79,154,.5) 35%,transparent 70%);animation:snGlow .5s ease-out forwards}
+@keyframes snGlow{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.snuff .ember{position:absolute;left:-2px;top:9px;width:4px;height:4px;border-radius:50%;background:#ffb36b;box-shadow:0 0 6px 2px #ff4f9a;animation:snEmber 1.6s ease-in forwards}
+@keyframes snEmber{0%{opacity:1}30%{opacity:.9;background:#ff7a3d}100%{opacity:0;transform:scale(.4)}}
+.snuff svg{position:absolute;left:-14px;top:-52px;width:28px;height:62px;overflow:visible}
+.snuff path{fill:none;stroke:rgba(235,225,240,.85);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:90;stroke-dashoffset:90;filter:drop-shadow(0 0 2px rgba(255,170,210,.8));animation:snCurl 1.7s cubic-bezier(.3,.6,.4,1) forwards}
+.snuff path+path{stroke-width:1;stroke:rgba(255,190,220,.55);animation-delay:.15s;animation-duration:1.9s}
+@keyframes snCurl{0%{stroke-dashoffset:90;opacity:1;transform:translateY(0)}55%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-10px) translateX(4px)}}
+.snuff b{position:absolute;left:-1.5px;top:0;width:3px;height:3px;border-radius:50%;background:#fff0f6;box-shadow:0 0 5px #ff4f9a;animation:snSpark .9s ease-out forwards}
+.snuff b:nth-of-type(1){--dx:-14px;--dy:-22px}.snuff b:nth-of-type(2){--dx:10px;--dy:-28px;animation-delay:.05s}.snuff b:nth-of-type(3){--dx:3px;--dy:-36px;animation-delay:.12s;width:2px;height:2px}.snuff b:nth-of-type(4){--dx:-6px;--dy:-14px;animation-delay:.2s;width:2px;height:2px}
+@keyframes snSpark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.candle.out .smoke{animation-duration:3.4s;opacity:.35}
+.candles.dimPulse{animation:dimPulse .6s ease-out}
+@keyframes dimPulse{0%{filter:brightness(1.6)}100%{filter:none}}
 .herItems{position:absolute;right:10px;top:10px;z-index:6;display:grid;grid-template-columns:repeat(4,26px);gap:4px}
 .herItems .it{width:26px;height:26px;background:var(--bk);border:2px solid var(--wt);padding:2px}
 .skipTag{position:absolute;right:10px;top:74px;z-index:6;font-family:var(--hd);font-size:11px;letter-spacing:.08em;color:var(--bk);background:var(--wt);padding:2px 8px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk);display:none}
@@ -1327,7 +1348,11 @@ function renderCandles(){
 async function blowCandle(who,n){
   const el=who==='p'?$('#myCandles'):$('#herCandles');
   for(let k=0;k<n;k++){const lit=[...el.querySelectorAll('.candle:not(.out)')];const c=lit[lit.length-1];if(!c)break;
-    SE.candle();c.classList.add('blow');await wait(220);c.classList.add('out');c.classList.remove('blow');await wait(160);}
+    SE.candle();c.classList.add('blow');await wait(260);
+    const fx=document.createElement('div');fx.className='snuff';fx.innerHTML='<i class="glow"></i><i class="ring"></i><i class="ember"></i><svg viewBox="0 0 28 62"><path d="M14 60C6 50 22 42 14 32S6 14 14 2"/><path d="M14 60C20 52 8 44 15 36S22 20 16 8"/></svg><b></b><b></b><b></b><b></b>';
+    c.appendChild(fx);c.classList.add('out');c.classList.remove('blow');el.classList.remove('dimPulse');void el.offsetWidth;el.classList.add('dimPulse');
+    osc({f:2400,dur:.22,vol:.025,glide:900,type:'sine',lp:6000,rev:.5});noise({dur:.35,vol:.05,type:'bandpass',freq:1800,freq2:500});
+    setTimeout(()=>fx.remove(),2100);await wait(240);}
 }
 function renderTray(){
   const t=$('#tray');t.innerHTML='';
@@ -1525,7 +1550,7 @@ function idleTaunt(){clearTimeout(idleT);const id=G&&G.idx;idleT=setTimeout(()=>
 /* 髪と胸の二次的なゆれ: 体の動きに遅れてついてくるばね */
 const BODY={sway:0,lift:0,on:false};
 const GL={ok:false};
-const CHEST={lilith:{c:[.5,.76],r:.085,g:.0028},milfy:{c:[.5,.765],r:.07,g:.0015}};
+const CHEST={lilith:{c:[.5,.76],r:.095,g:.0046,m:.02,d:4.2,k:115},milfy:{c:[.5,.765],r:.07,g:.0015}};
 function glInit(){
   if(GL.tried)return GL.ok;GL.tried=true;
   try{const cv=$('#herCv');const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return false;
@@ -1567,13 +1592,30 @@ function glDraw(){
   GL.hyv+=(-70*GL.hy-8*GL.hyv+cl(la,2500)*.0008)*dt;GL.hy=cl(GL.hy+GL.hyv*dt,.014);
   // 胸: 上下の弾みに合わせてはずむ(大人のリリムだけ)
   const C=CHEST[OP.id];
-  if(C){GL.cv2+=(-130*GL.cy-6*GL.cv2+cl(la,2500)*C.g)*dt;GL.cy=cl(GL.cy+GL.cv2*dt,.012);}else GL.cy=0;
+  if(C){GL.cv2+=(-(C.k||130)*GL.cy-(C.d||6)*GL.cv2+cl(la,2500)*C.g)*dt;GL.cy=cl(GL.cy+GL.cv2*dt,C.m||.012);}else GL.cy=0;
   const g=GL.gl,u=GL.u;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
   g.uniform2f(u.hair,GL.hx,GL.hy);g.uniform1f(u.chest,GL.cy);g.uniform2f(u.cc,C?C.c[0]:.5,C?C.c[1]:.76);g.uniform1f(u.cr,C?C.r:.08);
   g.drawArrays(g.TRIANGLE_STRIP,0,4);
 }
 const SWAY={normal:{r:2.6,y:7,s:.025,t:0},climax:{r:3.6,y:11,s:.04,t:0},climaxTense:{r:3.2,y:9,s:.035,t:1},tense:{r:1.4,y:3,s:.012,t:1.4},silent:{r:.3,y:0,s:0,t:.8},sudden:{r:.6,y:1,s:.006,t:1.6},title:{r:2,y:5,s:.02,t:0},good:{r:2,y:5,s:.02,t:0},bad:{r:1,y:2,s:.01,t:0}};
 const AMP={title:.03,normal:.028,tense:.014,climax:.045,climaxTense:.04,good:.02,bad:.012,silent:0};
+
+/* キャラごとの動きの癖 */
+const MOTION={
+  rozeria(P,bi,bp,t){const a=Math.PI*((bi%4)+bp)/2,sw=Math.sin(a)*P.r*1.1,lift=Math.pow(Math.sin(Math.PI*bp),2)*P.y*.5,sq=Math.exp(-bp*9)*P.s*.5;
+    return {x:sw*2.4,y:-lift,r:sw*.9+.8,sx:1+sq,sy:1-sq};},                         // 優雅: 4拍で大きく左右、首を少しかしげる
+  ruu(P,bi,bp,t){const ph=((bi%8)+bp)/8,nod=ph>.78?Math.sin((ph-.78)/.22*Math.PI):0,sw=Math.sin(Math.PI*((bi%4)+bp)/2)*P.r*.6,
+    br=Math.pow(Math.sin(Math.PI*((bi%2)+bp)/2),2)*P.y*.9,sq=Math.exp(-bp*7)*P.s*1.6;
+    return {x:sw*1.6,y:-br+nod*10,r:sw+nod*5,sx:1+sq*1.2,sy:1-sq};},                // 眠たげ: ゆっくり息をして、8拍ごとにこくりと船をこぐ
+  lilith(P,bi,bp,t){const a=Math.PI*((bi%4)+bp)/2,x=Math.sin(a)*P.r*3.4,y=-Math.abs(Math.sin(a*2))*P.y*1.1-Math.pow(Math.sin(Math.PI*bp),2)*P.y*.35,sq=Math.exp(-bp*8)*P.s*.4;
+    return {x,y,r:Math.sin(a)*P.r*1.4,sx:1+sq,sy:1-sq};},                          // 色っぽい: 腰をくねらせるように8の字
+  milfy(P,bi,bp,t){const f=Math.sin(t*1.7)*.5+.5,sq=Math.exp(-bp*9)*P.s*.4;
+    return {x:Math.sin(t*.8)*3.2,y:-f*Math.max(4,P.y*1.3)-3,r:Math.sin(t*.8+1)*Math.max(.6,P.r*.6),sx:1+sq,sy:1-sq};}, // 浮遊: 拍と関係なくふわふわ浮く
+  velmina(P,bi,bp,t){const b2=bp*2%1,hop=Math.pow(Math.sin(Math.PI*b2),2)*P.y*1.5,sq=Math.exp(-b2*10)*P.s*2.4,sw=(bi%2?1:-1)*P.r*1.1*Math.sin(Math.PI*bp);
+    return {x:sw*1.5,y:-hop,r:sw,sx:1+sq*1.2,sy:1-sq*1.5};},                       // 元気: 倍の速さでぴょこぴょこ跳ねる
+  valter(P,bi,bp,t){const ph=((bi%16)+bp)/16,bow=ph>.86?Math.sin((ph-.86)/.14*Math.PI):0,sw=Math.sin(Math.PI*((bi%2)+bp))*P.r*.25;
+    return {x:0,y:-Math.pow(Math.sin(Math.PI*bp),2)*P.y*.15+bow*7,r:sw-bow*2,sx:1,sy:1-bow*.035};}, // 執事: ほぼ動かず、16拍ごとにうやうやしく一礼
+};
 let fbT0=performance.now();
 function beatLoop(){
   let bp,bi;
@@ -1584,12 +1626,15 @@ function beatLoop(){
   const br=$('#her .breath');
   if(br&&$('#game').classList.contains('on')){
     const P=SWAY[st]||SWAY.normal;
+    const trem=P.t?(Math.random()-.5)*P.t:0,M=OP&&MOTION[OP.id];
+    if(M){const m=M(P,bi,bp,performance.now()/1000);
+      br.style.transform=`translate(${trem+m.x}px,${m.y}px) rotate(${m.r}deg) scale(${m.sx},${m.sy})`;BODY.sway=m.r;BODY.lift=-m.y;BODY.on=true;}
+    else{
     const sway=Math.sin(Math.PI*((bi%2)+bp))*P.r;            // 2拍で左右に1往復
     const lift=Math.pow(Math.sin(Math.PI*bp),2)*P.y;          // 拍と拍の間でふわっと上がる
     const sq=Math.exp(-bp*9)*P.s*(bi%4===0?1.5:1);             // 拍の頭でつぶれる
-    const trem=P.t?(Math.random()-.5)*P.t:0;
     br.style.transform=`translate(${trem+sway*2}px,${-lift}px) rotate(${sway}deg) scale(${1+sq},${1-sq*1.3})`;
-    BODY.sway=sway;BODY.lift=lift;BODY.on=true;
+    BODY.sway=sway;BODY.lift=lift;BODY.on=true;}
   }
   const lg=$('#title .logo');if(lg&&$('#title').classList.contains('on'))lg.style.transform=`rotate(-6deg) scale(${1+k*2})`;
   const lv=document.querySelectorAll('.live');lv.forEach(e=>e.style.transform=`scale(${1+k*1.5})`);
