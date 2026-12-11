@@ -164,6 +164,15 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 .candle.out .smoke{animation-duration:3.4s;opacity:.35}
 .candles.dimPulse{animation:dimPulse .6s ease-out}
 @keyframes dimPulse{0%{filter:brightness(1.6)}100%{filter:none}}
+
+.cheat{position:relative}
+.hypePips{display:none}
+.hypeFloat{position:absolute;right:0;top:-6px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff2a6e,#ffb000);border:2px solid var(--bk);border-radius:999px;padding:1px 8px;white-space:nowrap;pointer-events:none;z-index:5;animation:hypeF 1.4s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes hypeF{0%{transform:translateY(8px) scale(.6);opacity:0}18%{transform:translateY(-6px) scale(1.08);opacity:1}70%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.cheat.hypeUp .gauge{animation:hypeG .5s ease-out}
+@keyframes hypeG{30%{transform:scaleY(1.6);filter:brightness(1.8)}}
+.hop.rec{border-color:var(--yl)!important;box-shadow:0 0 0 2px var(--yl),0 0 14px rgba(245,196,81,.6)}
+.hop .rtag{display:inline-block;font-size:9px;font-weight:900;background:var(--yl);color:var(--bk);border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:2px}
 .herItems{position:absolute;right:10px;top:10px;z-index:6;display:grid;grid-template-columns:repeat(4,26px);gap:4px}
 .herItems .it{width:26px;height:26px;background:var(--bk);border:2px solid var(--wt);padding:2px}
 .skipTag{position:absolute;right:10px;top:74px;z-index:6;font-family:var(--hd);font-size:11px;letter-spacing:.08em;color:var(--bk);background:var(--wt);padding:2px 8px;transform:skewX(-8deg);box-shadow:3px 3px 0 var(--pk);display:none}
@@ -723,18 +732,18 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div id="dialog"><div class="who" id="who"></div><div class="txt" id="txt"></div><div class="next"></div></div>
     <div id="hud">
       <div class="me"><div class="lb">あなたの蝋燭</div><div class="candles" id="myCandles"></div></div>
-      <div class="cheat"><div class="lb"><span>盛り上がり</span><span id="cheatNum">0 / 5</span></div><div class="gauge"><i id="gauge"></i></div></div>
+      <div class="cheat"><div class="lb"><span>盛り上がり</span><span id="cheatNum">0 / 5</span></div><div class="gauge"><i id="gauge"></i></div><div class="hypePips" id="hypePips"></div></div>
     </div>
     <div id="shelf"></div>
     <div id="actions">
       <button class="btn" id="btnSelf" disabled>自分で飲む<small>紅茶なら続けて番</small></button>
       <button class="btn" id="btnHer" disabled>勧める<small>お嬢様に飲ませる</small></button>
-      <button class="btn gold" id="btnCheat" disabled>盛り上がり<small>使い道を選ぶ</small></button>
+      <button class="btn gold" id="btnCheat" disabled>盛り上がり<small>たまると使える</small></button>
     </div>
     <div id="hsheet"><h3><span>盛り上がりを使う</span><span id="hsNow">0</span></h3>
-      <button class="hop" data-op="cm" data-c="1"><span class="cost">1</span><span><b>CM休憩</b><small>残りのカップを並べ直す。お嬢様が知っている中身も、あなたが知っている中身も白紙にもどる</small></span></button>
-      <button class="hop" data-op="leak" data-c="2"><span class="cost">2</span><span><b>ネタバレ要求</b><small>視聴者に、今のカップの中身をばらしてもらう。必ず本当のことを言う。一夜のうちに使うたび値上がりする</small></span></button>
-      <button class="hop" data-op="swap" data-c="3"><span class="cost">3</span><span><b>すり替え</b><small>今のカップの中身を、紅茶と毒で入れかえる。盛り上がっているほど見つかりにくい</small></span></button>
+      <button class="hop" data-op="cheer" data-c="1"><span class="cost">1</span><span><b>応援コメント</b><small>荒らしが黙り、今のカップの視聴者予想がほぼ正直になる(8割ほど当たる)</small></span></button>
+      <button class="hop" data-op="leak" data-c="2"><span class="cost">2</span><span><b>透視</b><small>今のカップの中身が、はっきり分かる</small></span></button>
+      <button class="hop" data-op="swap" data-c="3"><span class="cost">3</span><span><b>すり替え</b><small>今のカップの中身を、紅茶と毒で入れかえる。見つかる確率は1割ほど(見つかると蝋燭が1本消える)</small></span></button>
       <button class="btn sub" id="hsNo">もどす</button></div>
     <div id="sheet"><div class="hd"><div class="ic" id="shIc"></div><div><h3 id="shName"></h3><p id="shDesc"></p></div></div>
       <div class="row"><button class="btn sub" id="shNo">もどす</button><button class="btn" id="shYes">使う</button></div></div>
@@ -787,7 +796,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <p>蝋燭がすべて消えたほうの負け。三度のお茶会を勝ち抜けば、夜明けです。</p>
     <p class="sec"><b>視聴者の予想</b> … 右下に、今のカップが毒か紅茶かの予想が出ます。盛り上がるほど荒らしが増えて当てにならなくなります。「くわしく」を押すと、誰が何に入れたかと、その夜の的中数が見られます。</p>
     <p class="sec"><b>お嬢様のクセ</b> … お嬢様は香りで中身に気づくことがあります。気づいているときは、あなたの番の間にクセが出ます。毒だと分かっているとニヤリと笑い、紅茶だと分かっているとカップのふたを指でたたきます。何もしないときは、知らないようです。第三夜は、はったりも混ぜてきます。</p>
-    <p class="sec">このお茶会は魔界に生配信されています。自分でカップを飲んだときと、誰かが毒を飲んだときに、<b>盛り上がり</b>がたまります。</p><p>盛り上がり（最大5）は、3つの使い道から選んで使えます。</p><ul><li><div><b>CM休憩（1）</b> … 残りのカップを並べ直します。お嬢様が気づいていた中身も白紙にもどります。</div></li><li><div><b>ネタバレ要求（2）</b> … 今のカップの中身を、視聴者が必ず本当に教えてくれます。</div></li><li><div><b>すり替え（3）</b> … 今のカップの中身を入れかえます。見つかるとおしおきで蝋燭が1本消えます。盛り上がっているほど見つかりにくく、使うほど見つかりやすくなります。</div></li></ul>
+    <p class="sec">このお茶会は魔界に生配信されています。見せ場をつくると<b>盛り上がり</b>(最大5)がたまります。</p><ul><li><div><b>度胸</b> … 自分で紅茶を飲む(+1)</div></li><li><div><b>放送事故</b> … 自分で毒を飲んで、まだ生きている(+2)</div></li><li><div><b>撮れ高</b> … 相手が毒を飲んで、まだ生きている(+1)</div></li><li><div><b>投げ銭</b> … 視聴者から投げ銭が届く(+1)</div></li></ul><p>第二夜から、右下の「盛り上がり」で使えます。</p><ul><li><div><b>応援コメント(1)</b> … 荒らしが黙り、今のカップの視聴者予想がほぼ正直になります。</div></li><li><div><b>透視(2)</b> … 今のカップの中身がはっきり分かります。</div></li><li><div><b>すり替え(3)</b> … 今のカップの中身を入れかえます。見つかる確率は1割ほどで、見つかると蝋燭が1本消えます。</div></li></ul>
     <div class="sec"><p>二度目のお茶会から、視聴者の<b>投げ銭</b>で道具が届きます。毒が出て盛り上がると、とつぜん届くこともあります。</p><ul id="howItems"></ul></div>
     <button class="btn" data-close>わかりました</button>
   </div></div>
@@ -1380,8 +1389,14 @@ function renderItems(){
   $('#herSkip').style.display=G.skip.e?'block':'none';
   $('#bellaTag').style.display=G.bella?'block':'none';
 }
-function renderCheat(){$('#gauge').style.width=(G.hype/5*100)+'%';$('#cheatNum').textContent=G.hype+' / 5';}
-function hypeUp(n){G.hype=Math.min(5,G.hype+n);renderCheat();}
+function renderCheat(){$('#gauge').style.width=(G.hype/5*100)+'%';$('#cheatNum').textContent=G.hype+' / 5';
+  const pp=$('#hypePips');if(pp)pp.innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=G.hype?'on':''}${i===1||i===2||i===3?' m'+i:''}"></i>`).join('');
+  const sm=$('#btnCheat small');if(sm)sm.textContent=G.hype>=3?'すり替えできる':G.hype>=2?'透視できる':G.hype>=1?'応援を呼べる':'たまると使える';}
+function hypeUp(n,why){const before=G.hype;G.hype=Math.min(5,G.hype+n);renderCheat();const got=G.hype-before;if(got<=0)return;
+  const box=document.querySelector('.cheat');if(box){const f=document.createElement('i');f.className='hypeFloat';f.textContent=`+${got} ${why||'盛り上がり'}`;box.appendChild(f);setTimeout(()=>f.remove(),1400);
+    box.classList.remove('hypeUp');void box.offsetWidth;box.classList.add('hypeUp');}
+  osc({f:880+G.hype*110,dur:.12,vol:.05,type:'triangle',lp:5000,rev:.2});
+  if(before<3&&G.hype>=3&&G.turn==='p'&&G.round>0)cmt(pick(['そろそろ見せ場だ！','すり替えいけるぞ','盛り上がってきた！']),'big');}
 function renderButtons(){
   const my=!G.busy&&G.turn==='p'&&G.idx<G.cups.length;
   $('#btnSelf').disabled=!my;$('#btnHer').disabled=!my;
@@ -1501,7 +1516,7 @@ function cmts(pool,n=3,cls=''){const layer=$('#ending').classList.contains('on')
 function addV(n){if(!G)return;G.viewers=Math.max(50,G.viewers+n);G.peak=Math.max(G.peak,G.viewers);showV();}
 function showV(){const el=$('#viewers');if(el&&G)el.textContent=G.viewers.toLocaleString();}
 async function giveTip(k,quiet){
-  const v=pick(VIEWERS);G.tips++;
+  const v=pick(VIEWERS);G.tips++;setTimeout(()=>hypeUp(1,'投げ銭'),600);
   const av=VIMG[v.k]?`<img src="${VIMG[v.k]}" alt="">`:v.n[0];
   cmt('', 'tip',null,`<span class="av" style="background:${v.c}">${av}</span><span><small>${v.n}さんから投げ銭</small>${ITEMS[k].name}</span><span class="ic">${iconHTML(k)}</span>`);
   SE.tip();if(G.items.p.length<8){G.items.p.push(k);renderItems();const sl=$('#shelf').children[G.items.p.length-1];if(sl)sl.classList.add('newItem');}
@@ -2065,7 +2080,7 @@ async function nextTurn(){
   if(G.turn==='e'){await enemyTurn();}
   else{startBattleMusic();setEx(G.hp.e===1?pick(['fluster',exOr('yami','fluster')]):G.hp.p===1?exOr('stare','normal'):'normal',true);G.busy=false;renderAll();idleTaunt();startTells();
     if(OP.id==='valter'){if(G.round>=1&&Math.random()<.25&&!(G.hinted&&G.hinted[G.round+'_'+G.idx])){(G.hinted=G.hinted||{})[G.round+'_'+G.idx]=1;await say('butler',G.cups[G.idx]==='P'?'あの執事、そのカップから一瞬だけ目をそらしたぞ。……毒じゃな':'あの執事の手袋が、ゆるんだ。……ただの紅茶じゃな',null,300);}cdStart();}
-    if(G.round>=1&&G.hype>=1&&!save.seenHype){save.seenHype=1;store();await say('butler','盛り上がりがたまっております。右下の「盛り上がり」から、CM休憩・ネタバレ・すり替えにお使いいただけます',null,900);G.busy=false;renderAll();}if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
+    if(G.round>=1&&G.hype>=1&&!save.seenHype){save.seenHype=1;store();await say('butler','盛り上がりがたまっております。紅茶を飲む度胸、毒に耐える放送事故、投げ銭でたまります。右下の「盛り上がり」から、応援・透視・すり替えにお使いいただけます',null,900);G.busy=false;renderAll();}if(G.first){G.first=false;narr('あなたの番です。手前のカップをどうしますか。');}else narr('あなたの番です。');}
 }
 async function checkEnd(){
   if(G.hp.p<=0){await loseGame();return true;}
@@ -2089,13 +2104,13 @@ async function drink(actor,drinker){
   if(both1){duck(true);if(A.ctx){heart(A.ctx.currentTime,.55);heart(A.ctx.currentTime+.9,.55);}await wait(1600);}
   if(drinker==='p')setEx((both1||G.hp.p===1)?exOr('stare','smug'):pick(['smug','love']));else if(actor==='p')setEx('normal',true);
   await serve(drinker);if(drinker==='p')handSip();SE.sip();await wait(650);
-  if(drinker==='p'){G.drinks++;hypeUp(1);}if(c==='P')hypeUp(1);
+  if(drinker==='p'){G.drinks++;if(c==='T')hypeUp(1,'度胸');}
   scorePoll(c);clearTimeout(tellT);const sug=G.sugarCup;G.sugarCup=false;
   if(c==='T'){
     if(sug){if(drinker==='p'){G.sugarHeals++;save.sugarHeals=(save.sugarHeals||0)+1;store();}G.hp[drinker]=Math.min(G.max,G.hp[drinker]+1);setTimeout(()=>{SE.heal();burst(drinker==='p'?.2:.15,drinker==='p'?.78:.12,'gold',18);renderCandles();cmt('角砂糖で回復！','big');},700);}
     SE.safe();stamp('紅茶','T');cmts(drinker==='p'?'pSafe':'eSafe',3);addV(rnd(5,40));burst(drinker==='p'?.5:.5,drinker==='p'?.7:.35,'gold',16);
   }else{
-    SE.poison();tapeStop();stamp(dmg>1?'猛毒':'毒','P');
+    SE.poison();tapeStop();stamp(dmg>1?'猛毒':'毒','P');setTimeout(()=>{if(!G)return;if(drinker==='p'&&G.hp.p>0)hypeUp(2,'放送事故');else if(drinker==='e'&&G.hp.e>0)hypeUp(1,'撮れ高');},900);
     cmts(drinker==='p'?'pPoison':(G.hp.e-dmg<=1?'eLow':'eHurt'),6,'big');addV(rnd(90,260));
     if(drinker==='p'){flash('poison',1100);shake('woozy');SE.glitch();burst(.5,.75,'poison',24);burst(.5,.7,'petal',20);}
     else{herAnim('hit');setEx('hurt',true);poisonTint();SE.glitch();burst(.5,.32,'petal',40);burst(.5,.32,'poison',14);G.poisonGiven++;}
@@ -2127,12 +2142,24 @@ async function drink(actor,drinker){
 $('#btnSelf').onclick=()=>{if(G.busy)return;cdStop();SE.click();G.busy=true;renderButtons();narr('');drink('p','p');};
 $('#btnHer').onclick=()=>{if(G.busy)return;cdStop();SE.click();G.busy=true;renderButtons();narr('');(async()=>{await say('',pick(['どうぞ、お嬢様。','お先にどうぞ。','こちらを、お嬢様に。']),null,150);cmts('offer',2);drink('p','e');})();};
 $('#btnCheat').onclick=()=>{if(G.busy||G.turn!=='p'||G.hype<1)return;SE.open();closeSheet();$('#hsNow').textContent='いま '+G.hype;
-  const lb=$('.hop[data-op="leak"]');lb.dataset.c=leakCost();lb.querySelector('.cost').textContent=leakCost();
-  document.querySelectorAll('.hop').forEach(b=>b.disabled=G.hype<+b.dataset.c);$('#hsheet').classList.add('on');};
-function leakCost(){return Math.min(5,2+(G.leaks||0)+(save.hardOn?1:0));}
+  const known=G.known.p[G.idx];
+  const rec=known==='P'&&G.hype>=3?'swap':!known&&G.hype>=2?'leak':!known?'cheer':null;
+  document.querySelectorAll('.hop').forEach(b=>{b.disabled=G.hype<+b.dataset.c||(b.dataset.op!=='swap'&&!!known);b.classList.toggle('rec',b.dataset.op===rec&&!b.disabled);
+    const t=b.querySelector('.rtag');if(t)t.remove();if(b.dataset.op===rec&&!b.disabled)b.querySelector('b').insertAdjacentHTML('beforeend','<span class="rtag">おすすめ</span>');});
+  $('#hsheet').classList.add('on');};
+function leakCost(){return 2;}
 $('#hsNo').onclick=()=>{SE.click();$('#hsheet').classList.remove('on');};
 document.querySelectorAll('.hop').forEach(b=>b.onclick=()=>{if(G.busy||G.hype<+b.dataset.c)return;$('#hsheet').classList.remove('on');SE.click();
-  ({cm:doCM,leak:doLeak,swap:doSwap})[b.dataset.op]();});
+  ({cm:doCM,cheer:doCheer,leak:doLeak,swap:doSwap})[b.dataset.op]();});
+async function doCheer(){
+  G.busy=true;renderButtons();G.hypeUsed=1;G.hype-=1;renderCheat();SE.tip();
+  const truth=G.cups[G.idx],acc={good:.92,mid:.82,troll:.78};
+  const votes=VIEWERS.map((v,i)=>Math.random()<acc[G.vroles[i]]?truth:(truth==='P'?'T':'P'));const pv=votes.filter(x=>x==='P').length/votes.length;
+  G.poll={idx:G.idx,votes,pp:Math.round(pv*100),cheer:true};renderPoll();
+  for(let i=0;i<5;i++)setTimeout(()=>cmt(pick(['応援してる！','まじめに予想する','荒らしは帰れ','本気で当てにいく']),i%2?'pk':'big'),i*200);
+  await say('butler','応援が集まりました。いまは荒らしも黙って、皆さま本気で予想しておられます',null,300);
+  G.busy=false;renderAll();startTells();
+}
 async function doCM(){
   G.busy=true;renderButtons();G.hypeUsed=1;G.hype-=1;renderCheat();clearTimeout(tellT);
   SE.jingle();cmts('cm',4);await banner('CM','しばらくお待ちください');
@@ -2145,15 +2172,16 @@ async function doCM(){
 }
 async function doLeak(){
   G.busy=true;renderButtons();G.hype-=leakCost();G.leaks=(G.leaks||0)+1;G.hypeUsed=1;renderCheat();
+  stamp('透視','T');
   const c=G.cups[G.idx];G.known.p[G.idx]=c;SE.tip();
   for(let i=0;i<4;i++)setTimeout(()=>cmt(c==='P'?pick(['それ毒','毒だよ','飲むな毒','紫っぽい']):pick(['紅茶だよ','それセーフ','いい香りする','ただの紅茶']),'big'),i*250);
-  renderBig();await say('butler',`視聴者さまのネタバレによれば、このカップは${c==='P'?'毒':'紅茶'}でございます`,null,400);
-  await say('her','ネタバレは禁止ですわよ！','angry',200);
+  renderBig();await say('butler',`透視いたしました。このカップは、${c==='P'?'毒':'紅茶'}でございます`,null,400);
+  await say('her',OP.id==='rozeria'?'ネタバレは禁止ですわよ！':pick(['ちょっと、見えてない？','……いま、のぞいたでしょ']),'angry',200);
   G.busy=false;renderAll();startTells();
 }
 async function doSwap(){
   G.busy=true;renderButtons();G.hypeUsed=1;
-  const chance=Math.max(.08,.34-.07*(G.hype-3)+.1*G.cheatsUsed+(G.round>=2?.05:0));G.cheatsUsed++;
+  const chance=Math.min(.3,(G.hype>=5?.05:.1)+.04*G.cheatsUsed+(save.hardOn?.05:0));G.cheatsUsed++;
   G.hype-=3;renderCheat();clearTimeout(tellT);if(G.poll&&G.poll.idx===G.idx)G.poll.swapped=true;
   SE.swap();const b=$('#bigCup');b.animate([{transform:'translateX(0)'},{transform:'translateX(-70px) rotate(-8deg)',opacity:.2},{transform:'translateX(70px) rotate(8deg)',opacity:.2},{transform:'translateX(0)'}],{duration:700});
   await wait(750);
