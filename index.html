@@ -363,6 +363,17 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
 #cdBar.on{display:block}
 #cdBar.hurry i{background:linear-gradient(90deg,#ff1f3d,#ffb000);animation:cdBlink .4s steps(2) infinite}
 @keyframes cdBlink{50%{opacity:.55}}
+
+.roundName .nts{display:inline-flex;align-items:center;gap:3px;margin-left:8px;vertical-align:1px}
+.roundName .nts i{width:9px;height:9px;border-radius:50%;border:2px solid var(--bk);background:#fff;display:inline-block}
+.roundName .nts i.ok{background:var(--pk);box-shadow:inset 0 0 0 1px #fff}
+.roundName .nts i.now{background:var(--yl);box-shadow:0 0 0 2px var(--pk);animation:ntNow 1.2s ease-in-out infinite}
+@keyframes ntNow{50%{transform:scale(1.25)}}
+.roundName .nts em{font-style:normal;font-family:var(--jp);font-size:10px;font-weight:900;margin-left:5px;color:var(--pk)}
+.opp .tx em.nn{display:inline-block;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:var(--pk);border-radius:999px;padding:0 7px;margin:2px 0 2px}
+#stage.fallIn::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 40%,rgba(255,120,180,.0) 30%,rgba(255,79,154,.35) 100%);animation:fallGlow 2.4s ease-in-out infinite}
+@keyframes fallGlow{50%{opacity:.6}}
+.stamp.heart{color:#fff;background:linear-gradient(180deg,#ff8fc0,#ff2a6e);box-shadow:8px 8px 0 var(--bk),8px 8px 0 3px var(--wt)}
 .exm.ex-crazy{animation:exCrazy .9s steps(12);filter:drop-shadow(0 0 18px rgba(255,40,120,.95))}
 @keyframes exCrazy{0%{transform:scale(1)}15%{transform:scale(1.12) rotate(-2deg)}30%{transform:scale(1.08) translate(3px,-2px)}45%{transform:scale(1.1) translate(-3px,2px) rotate(1deg)}100%{transform:scale(1.04)}}
 .exm.ex-broken{animation:exBroken .16s steps(2) 8;filter:drop-shadow(0 0 14px rgba(255,79,154,.9))}
@@ -1702,7 +1713,7 @@ function renderSelect(){
   const list=Object.values(OPP).filter(o=>!o.boss).concat(Object.values(OPP).filter(o=>o.boss&&!o.boss2),Object.values(OPP).filter(o=>o.boss2&&unlockedOf(o)));
   box.innerHTML=list.map(o=>{const ok=oppReady(o),hid=!unlockedOf(o);
     const bt=ok&&beaten(o.id),ph=ok?`<img src="${faceOf(o)}" alt="">${bt?'<i class="fell">陥落済み</i>':''}`:`<span class="soon">${hid?'？？？':'絵の準備中'}</span>`;
-    return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em>${hid?(o.boss2?'魔王に勝つと、誰かが動き出す……':'4人の配信者全員に勝つと、何かが起きる……'):o.feat}</em></span></button>`;}).join('');
+    return `<button class="opp ${ok?'':'lock'} ${bt?'beaten':''} ${o.boss?'boss':''}" data-id="${o.id}" ${ok?'':'disabled'}><span class="ph">${ph}</span><span class="tx"><small>${hid?'？？？':o.title}</small><b>${hid?'？？？':o.name}</b><em class="nn">${hid?'':'全'+((o.rounds||ROUNDS).length)+'夜'}</em><em>${hid?(o.boss2?'魔王に勝つと、誰かが動き出す……':'4人の配信者全員に勝つと、何かが起きる……'):o.feat}</em></span></button>`;}).join('');
   box.querySelectorAll('.opp:not(.lock)').forEach(b=>b.onclick=()=>{SE.click();BG.hold=true;OP=OPPS(b.dataset.id);const tr=TR['battle_'+OP.id];if(tr)Object.values(tr.files).forEach(prefetch);loadOppImages();setMusic('normal');fadeIO(async()=>{startGame();});});
 }
 function OPPS(id){return OPP[id]||OPP.rozeria;}
@@ -1810,6 +1821,37 @@ $('#her').addEventListener('click',e=>{if(!$('#game').classList.contains('on'))r
 $('#plateNm').addEventListener('click',e=>{e.stopPropagation();openAbil();});
 $('#abilOv').addEventListener('click',e=>{if(e.target.id==='abilOv'){SE.click();e.currentTarget.classList.remove('on');}});
 
+
+/* ---------- 倒したあとの好意(キャラごとに表し方がちがう) ---------- */
+const FALL={
+  rozeria:{style:'ツンデレ',first:[['sad','……負け、ですわ。わたくしが、人間に'],['fluster','な、なんですの、その目は。……べ、べつに、見とれてなどいませんわ！'],['fluster','あなたを眷属にするのは、やめにいたします'],['love','そのかわり……わたくしの方が、あなたのものになって差し上げても、よくってよ'],['wave','明日の夜も、お茶会は開きますわ。……あなたの席は、いつでも空けておきますから']],
+    again:[['fluster','また、勝ってしまいましたのね……'],['love','ふふ、それでこそ、わたくしの選んだ方ですわ']]},
+  ruu:{style:'なつく',first:[['sad','くぅん……まけちゃったぁ'],['normal','……でも、あなたのにおい、なんだか落ち着く……'],['fluster','しっぽ、勝手にふれちゃう……とまらないよぉ'],['love','ルゥの、いちばんの常連さんになって？'],['wave','明日もおやすみ配信、きいてくれる？ いちばん前の席、とっておくね']],
+    again:[['love','えへへ、また来てくれたぁ'],['wave','しっぽ、ずっとふれてるの。……うれしいから']]},
+  lilith:{style:'余裕が崩れて本気になる',first:[['fluster','……ふふ。わたしを負かすなんて、生意気な人間'],['stare','おかしいわね。見下ろしていたはずなのに、今はあなたしか見えない'],['fluster','誘惑するのは、わたしの仕事だったのに。……ずるいわ'],['love','いいわ、認めてあげる。あなたは、わたしの特別'],['smug','ほかの悪魔に取られないように、ちゃんと見張っておかないと。……ね？']],
+    again:[['smug','何度でも負けてあげる。……あなたにだけ、ね'],['love','次は、わたしから会いに行こうかしら']]},
+  milfy:{style:'占いで運命の人と出て照れる',first:[['sad','……わたしの負け、ですね。星にも、見えていませんでした'],['normal','もう一度、占ってみます。……あなたのことを'],['fluster','……え？ うそ、この結果……何度やっても、同じ……'],['love','運命の相手、と出ました。……水晶が、うそをつくはずないんです'],['wave','次の満月の夜、また来てください。今度は、ふたりの未来を占わせて']],
+    again:[['fluster','やっぱり……運命どおり、でした'],['love','水晶をのぞくたび、あなたが映るんです']]},
+  velmina:{style:'認めて相棒に任命する',first:[['sad','う、うぅ……わらわが、負けた……？'],['angry','み、認めぬ！ ……いや、認める！ お主、なかなかやるではないか！'],['fluster','お主のような強者、魔界のどこにもおらぬぞ……'],['love','決めたぞ！ お主を、わらわの相棒にしてやる！'],['wave','次の配信も出演せよ！ 番組の顔は、わらわとお主じゃ！']],
+    again:[['love','さすが、わらわの相棒じゃ！'],['wave','視聴率も、お主のおかげで右肩上がりじゃ！']]},
+  valter:{style:'忠誠を誓う',first:[['sad','……カット。わたくしの台本は、ここで終わりでございます'],['normal','長いこと、カメラの後ろにおりましたが……あなたほど撮りがいのある方は、はじめてでございます'],['fluster','……おかしいですな。この老いぼれの手が、震えております'],['love','今後は、あなたさま専属の執事として、お仕えさせてくださいませ'],['wave','毎晩、最高の一杯をご用意いたします。……今度こそ、毒抜きで']],
+    again:[['love','お見事でございます、あなたさま'],['wave','お茶のおかわりを、すぐにお持ちいたします']]},
+};
+async function fallScene(){
+  const F=FALL[OP.id];if(!F)return;
+  const again=beaten(OP.id),lines=again?F.again:F.first;
+  duck(true);$('#stage').classList.add('fallIn');
+  cmts('win',4,'big');for(let i=0;i<5;i++)setTimeout(()=>cmt(pick(['え、落ちた？','てぇてぇ','好感度MAX','かわいい','陥落','顔あか']),i%2?'pk':'big'),400+i*300);
+  for(const [ex,t] of lines){
+    await say('her',t,ex,500);
+    if(ex==='love'){burst(.5,.3,'heart',22);SE.sparkle&&SE.sparkle();}
+  }
+  if(!again){stamp('陥落','heart');burst(.5,.35,'heart',30);await wait(1300);}
+  $('#stage').classList.remove('fallIn');duck(false);
+}
+/* ---------- 夜の進み具合 ---------- */
+function nightPips(){const n=RS().length;let h='';for(let i=0;i<n;i++)h+=`<i class="${i<G.round?'ok':i===G.round?'now':''}"></i>`;return `<span class="nts">${h}<em>${G.round===n-1?'ここで勝てばクリア':'あと'+(n-G.round)+'夜'}</em></span>`;}
+
 /* ---------- 隠し結末 ---------- */
 Object.assign(OPP.ruu.ends,{secret:{kind:'隠し結末',title:'朝まで夜ふかし',bg:'radial-gradient(120% 80% at 50% 100%,#c9a6ff,#3a2a5a 55%,#0c0a0f)',music:'good',
   story:['一度も毒を飲まないまま、あなたは勝った。','<span class="quote">「いっかいも、毒のまなかったね……すごいねぇ」</span>','ルゥは目をこすりながら、あなたの袖を引いた。','<span class="quote">「ねえ、いっしょに配信しよ？ ふたりでASMR、きっと人気でるよぉ」</span>','その夜から、ルゥのチャンネルに「おやすみコンビ」の名前が増えた。']}});
@@ -1909,13 +1951,13 @@ async function startGame(){
 }
 async function startRound(r){
   G.round=r;const R=RS()[r];G.editUsed=false;G.camUsed=false;sdReset();newRoles();renderPoll();G.max=R.hp;G.hp={p:Math.max(1,R.hp-(save.hardOn?1:0)),e:R.hp};G.leaks=0;G.items={p:[],e:[]};G.skip={p:false,e:false};G.bella=false;G.cups=[];G.idx=0;
-  $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`;
+  $('#stage').className=R.cls;$('#roundName').innerHTML=`<b>${R.no}</b>${R.name}`+nightPips();
   G.busy=true;renderAll();updateMusic();
-  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no,R.name);
+  SE.glitch();if(r===0)SE.jingle();else SE.bell();cmts(r===0?'start':'round',r===0?7:4);addV(rnd(100,300));await banner((OP.boss?'緊急生放送　':'本日の企画　')+R.no+(r===RS().length-1?'(最終夜)':`(全${RS().length}夜)`),r===RS().length-1?R.name+'　ここで勝てばクリア':R.name);
   if(r===0){
     if(!save.tut){await say('her',OP.L.hello[0],'wave',700);
       await say('butler','撮影係の執事、ヴァルターでございます。お客様、作法をご説明いたします。手前のカップを、ご自分で飲むか、お嬢様に勧めるか。紅茶をご自分で飲めば、続けてあなたの番です',null,900);
-      await say('butler','テーブルの右は、視聴者さまの予想でございます。よく当てる方も、嘘つきもおります。ほかのことは、そのときどきにお教えいたします',null,800);
+      await say('butler','お嬢様の蝋燭をすべて消せば、その夜はあなたの勝ち。左下の夜の数だけ勝ち抜けば、このお茶会はおしまいでございます。テーブルの右は、視聴者さまの予想でございます。よく当てる方も、嘘つきもおります。ほかのことは、そのときどきにお教えいたします',null,800);
       save.tut=1;store();}
     else{await say('her',OP.L.hello[0].split(/(?<=[。！？])/)[0],'wave',300);}
     startBattleMusic();}
@@ -2119,13 +2161,15 @@ async function enemyTurn(){
 async function winRound(){
   G.busy=true;renderButtons();cdStop();if(G.sdRound===G.round)unlock('sudden');sdReset();SE.win();setEx('sad');
   cmts('win',8,'big');addV(rnd(300,600));
-  await banner('お茶会','あなたの勝ち');
+  const leftN=RS().length-1-G.round;
+  await banner('お茶会','あなたの勝ち'+(leftN>0?`　あと${leftN}夜でクリア`:'　全夜クリア'));
   if(G.round<RS().length-1){
     await say('her',OP.win1[Math.min(G.round,OP.win1.length-1)],'sad',700);
     await fadeIO(async()=>{});
     await startRound(G.round+1);
   }else{
     const id=OP.id!=='rozeria'?(secretWin()?'secret':'win'):G.cheatsUsed===0?'pure':G.cheatsUsed>=4?'acc':'dawn';
+    await fallScene();
     await ending(id);
   }
 }
