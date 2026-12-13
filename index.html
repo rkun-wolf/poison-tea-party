@@ -167,6 +167,11 @@ canvas#fx{position:absolute;inset:0;pointer-events:none;z-index:40}
 
 .cheat{position:relative}
 .hypePips{display:none}
+.plate .mood{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.06em;margin-top:4px;padding:1px 8px;border-radius:999px;border:2px solid var(--bk);color:#fff;white-space:nowrap}
+.plate .mood:empty{display:none}
+.plate .mood.lv1{background:#b4527a}
+.plate .mood.lv2{background:#e8234f;animation:moodShake .5s steps(2) infinite}
+@keyframes moodShake{50%{transform:translateX(1px) rotate(-2deg)}}
 .hypeFloat{position:absolute;right:0;top:-6px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff2a6e,#ffb000);border:2px solid var(--bk);border-radius:999px;padding:1px 8px;white-space:nowrap;pointer-events:none;z-index:5;animation:hypeF 1.4s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes hypeF{0%{transform:translateY(8px) scale(.6);opacity:0}18%{transform:translateY(-6px) scale(1.08);opacity:1}70%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
 .cheat.hypeUp .gauge{animation:hypeG .5s ease-out}
@@ -718,7 +723,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
       <div class="win"></div>
       <div class="curtain l"></div><div class="curtain r"></div>
       <div id="her"><div class="breath"><div class="exm" id="exm"><svg id="herSvg" viewBox="0 0 300 330"></svg><img id="herOld" class="hi" alt=""><img id="herImg" class="hi" alt=""><canvas id="herCv"></canvas></div></div></div><img id="pHand" alt=""><div id="sdOv"><div class="sdEye"></div><div class="sdTx"><small>おたがい残り1本</small>最後の一杯</div></div><div id="cdBar"><i></i><span></span></div>
-      <div class="plate"><div class="nm" id="plateNm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div></div>
+      <div class="plate"><div class="nm" id="plateNm"><small>吸血姫</small>ロゼリア</div><div class="candles" id="herCandles"></div><i class="mood" id="herMood"></i></div>
       <div class="herItems" id="herItems"></div>
       <div class="skipTag" id="herSkip">むせて休み中</div>
       <div class="cmts" id="cmts"></div>
@@ -746,7 +751,7 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     <div id="hsheet"><h3><span>盛り上がりを使う</span><span id="hsNow">0</span></h3>
       <button class="hop" data-op="cheer" data-c="1"><span class="cost">1</span><span><b>応援コメント</b><small>荒らしが黙り、今のカップの視聴者予想がほぼ正直になる(8割ほど当たる)</small></span></button>
       <button class="hop" data-op="leak" data-c="2"><span class="cost">2</span><span><b>透視</b><small>今のカップの中身が、はっきり分かる</small></span></button>
-      <button class="hop" data-op="swap" data-c="3"><span class="cost">3</span><span><b>すり替え</b><small>今のカップの中身を、紅茶と毒で入れかえる。見つかる確率は1割ほど(見つかると蝋燭が1本消える)</small></span></button>
+      <button class="hop" data-op="swap" data-c="3"><span class="cost">3</span><span><b>すり替え</b><small>今のカップの中身を、紅茶と毒で入れかえる。見つかる確率は3割ほど(見つかると蝋燭が1本消える)</small></span></button>
       <button class="btn sub" id="hsNo">もどす</button></div>
     <div id="sheet"><div class="hd"><div class="ic" id="shIc"></div><div><h3 id="shName"></h3><p id="shDesc"></p></div></div>
       <div class="row"><button class="btn sub" id="shNo">もどす</button><button class="btn" id="shYes">使う</button></div></div>
@@ -798,8 +803,8 @@ input[type=range]::-webkit-slider-thumb{border-radius:50%;transform:none}
     </ul>
     <p>蝋燭がすべて消えたほうの負け。三度のお茶会を勝ち抜けば、夜明けです。</p>
     <p class="sec"><b>視聴者の予想</b> … 右下に、今のカップが毒か紅茶かの予想が出ます。盛り上がるほど荒らしが増えて当てにならなくなります。「くわしく」を押すと、誰が何に入れたかと、その夜の的中数が見られます。</p>
-    <p class="sec"><b>お嬢様のクセ</b> … お嬢様は香りで中身に気づくことがあります。気づいているときは、あなたの番の間にクセが出ます。毒だと分かっているとニヤリと笑い、紅茶だと分かっているとカップのふたを指でたたきます。何もしないときは、知らないようです。第三夜は、はったりも混ぜてきます。</p>
-    <p class="sec">このお茶会は魔界に生配信されています。見せ場をつくると<b>盛り上がり</b>(最大5)がたまります。</p><ul><li><div><b>度胸</b> … 自分で紅茶を飲む(+1)</div></li><li><div><b>放送事故</b> … 自分で毒を飲んで、まだ生きている(+2)</div></li><li><div><b>撮れ高</b> … 相手が毒を飲んで、まだ生きている(+1)</div></li><li><div><b>投げ銭</b> … 視聴者から投げ銭が届く(+1)</div></li></ul><p>第二夜から、右下の「盛り上がり」で使えます。</p><ul><li><div><b>応援コメント(1)</b> … 荒らしが黙り、今のカップの視聴者予想がほぼ正直になります。</div></li><li><div><b>透視(2)</b> … 今のカップの中身がはっきり分かります。</div></li><li><div><b>すり替え(3)</b> … 今のカップの中身を入れかえます。見つかる確率は1割ほどで、見つかると蝋燭が1本消えます。</div></li></ul>
+    <p class="sec"><b>お嬢様のクセ</b> … お嬢様は香りで中身に気づくことがあります。気づいているときは、あなたの番の間にクセが出ます。毒だと分かっているとニヤリと笑い、紅茶だと分かっているとカップのふたを指でたたきます。何もしないときは、知らないようです。第三夜は、わざと逆のクセを見せる、はったりも混ぜてきます。相手の蝋燭を減らして追い詰めるほど、はったりは増えます(名前の札の下に「動揺」「必死」と出ます)。</p>
+    <p class="sec">このお茶会は魔界に生配信されています。見せ場をつくると<b>盛り上がり</b>(最大5)がたまります。</p><ul><li><div><b>度胸</b> … 自分で紅茶を飲む(+1)</div></li><li><div><b>放送事故</b> … 自分で毒を飲んで、まだ生きている(+2)</div></li><li><div><b>撮れ高</b> … 相手が毒を飲んで、まだ生きている(+1)</div></li><li><div><b>投げ銭</b> … 視聴者から投げ銭が届く(+1)</div></li></ul><p>第二夜から、右下の「盛り上がり」で使えます。</p><ul><li><div><b>応援コメント(1)</b> … 荒らしが黙り、今のカップの視聴者予想がほぼ正直になります。</div></li><li><div><b>透視(2)</b> … 今のカップの中身がはっきり分かります。</div></li><li><div><b>すり替え(3)</b> … 今のカップの中身を入れかえます。見つかる確率は3割ほどで、見つかると蝋燭が1本消えます。</div></li></ul>
     <div class="sec"><p>二度目のお茶会から、視聴者の<b>投げ銭</b>で道具が届きます。毒が出て盛り上がると、とつぜん届くこともあります。</p><ul id="howItems"></ul></div>
     <button class="btn" data-close>わかりました</button>
   </div></div>
@@ -1360,7 +1365,7 @@ function herAnim(c){const h=$('#her');h.classList.remove('hit','lean');void h.of
 /* ---------- 表示 ---------- */
 function renderCandles(){
   const mk=(el,hp,max,who)=>{el.innerHTML='';for(let i=0;i<max;i++){const d=document.createElement('div');d.className='candle'+(i>=hp?' out':'');d.dataset.i=i;d.innerHTML=candleSVG();el.appendChild(d);}};
-  mk($('#herCandles'),G.hp.e,G.max,'e');mk($('#myCandles'),G.hp.p,G.max,'p');
+  mk($('#herCandles'),G.hp.e,G.max,'e');mk($('#myCandles'),G.hp.p,G.max,'p');renderMood();
 }
 async function blowCandle(who,n){
   const el=who==='p'?$('#myCandles'):$('#herCandles');
@@ -1553,16 +1558,21 @@ $('#poll').onclick=()=>{if(!G||!G.poll)return;SE.open();const P=G.poll;
   $('#pollOv').classList.add('on');};
 /* お嬢様のクセ */
 let tellT=null;
+function pressLv(){if(!G||G.round===0)return 0;return G.hp.e===1?2:G.hp.e<=G.max/2?1:0;}
+function bluffRate(){if(!G||G.round===0)return 0;const base=OP.id==='valter'?.5:(G.round>=2?.35:0);return Math.min(.7,base+[0,.12,.25][pressLv()]);}
+function renderMood(){const el=$('#herMood');if(!el)return;const lv=pressLv();el.className='mood lv'+lv;el.textContent=lv===2?'必死　はったり大':lv===1?'動揺　はったり増':'';}
 function startTells(){
   clearTimeout(tellT);if(!G||G.idx>=G.cups.length||G.round===0)return;const id=G.idx;
   if(!G.known.e[id]&&G.sniffed!==id){G.sniffed=id;if(Math.random()<OP.sniff[Math.min(G.round,OP.sniff.length-1)]+(save.hardOn?.1:0))G.known.e[id]=G.cups[id];
-    G.bluff=OP.id==='valter'?(G.round>=1&&Math.random()<.5):(G.round>=2&&Math.random()<.35);}
+    G.bluff=Math.random()<bluffRate();}
   const loop=()=>{if(!G||G.busy||G.turn!=='p'||G.idx!==id||!$('#game').classList.contains('on'))return;playTell();tellT=setTimeout(loop,3600+Math.random()*1600);};
   tellT=setTimeout(loop,1000);
 }
 function playTell(){
   let k=G.known.e[G.idx];if(!k)return;
   if(!save.seenTell){save.seenTell=1;store();setTimeout(()=>say('butler','……今のお顔。お相手は、香りで中身に気づいておいでのようです。ニヤリと笑えば毒、ふたをたたけば紅茶のしるしでございます',null,1200),900);}if(G.bluff)k=k==='P'?'T':'P';
+  if(pressLv()&&!save.seenPress){save.seenPress=1;store();setTimeout(()=>say('butler','……お相手、だいぶ追い詰められておいでですね。追い詰められるほど、わざと逆のクセを見せるはったりが増えます。顔色をうのみにせぬよう',null,1200),2600);}
+  if(pressLv()&&Math.random()<.35)setTimeout(()=>cmt(pick(['目が泳いでる','汗かいてない？','演技っぽい','追い詰められてる']),'big'),500);
   if(k==='P'){setEx('smug',true);SE.lick();if(Math.random()<.3)cmt(pick(['お嬢様ニヤついてる','今わらった？','悪い顔してる']));}
   else{const b=$('#bigCup');b.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:420});SE.tap();setEx('normal',true);herAnim('lean');
     if(Math.random()<.3)cmt(pick(['ふたつついてる','余裕そう','コツコツ音してる']));}
@@ -1882,7 +1892,7 @@ function abilRows(){
     rows.push({n:'カメラ切り替え',tag:G&&G.camUsed?['今夜は使用済み','off']:['一夜に一度'],d:'残りが3杯以上のとき、カップを混ぜ直す。調べた中身は、あなたも相手も分からなくなる。'});
     rows.push({n:'味方：実況ヴェルミナ',tag:['約25%','weak'],d:'第二夜から、あなたの番にときどき、ヴェルミナが手前のカップの中身をこっそり教えてくれる。'});
     nose('香りで見抜く','<br>紅茶を淹れたのは彼なので、鼻はよくきく。');}
-  rows.push({n:'はったり(全員)',tag:G&&G.round>=2?['今夜あり']:['第三夜から','off'],d:'第三夜からは、わざと逆のクセを見せてくることがある(約35%)。クセだけを信じすぎないこと。'});
+  {const br=bluffRate();rows.push({n:'はったり(全員)',tag:br?['いま約'+Math.round(br*100)+'%']:['今夜はなし','off'],meter:br||null,d:'わざと逆のクセを見せる。第三夜から約35%。さらに、蝋燭が半分以下になると動揺して+12%、残り1本で必死になって+25%。追い詰めるほど、クセは信用できなくなる。'});}
   return rows;
 }
 function openAbil(){
@@ -2184,7 +2194,7 @@ async function doLeak(){
 }
 async function doSwap(){
   G.busy=true;renderButtons();G.hypeUsed=1;
-  const chance=Math.min(.3,(G.hype>=5?.05:.1)+.04*G.cheatsUsed+(save.hardOn?.05:0));G.cheatsUsed++;
+  const chance=Math.min(.45,.3+.03*G.cheatsUsed+(save.hardOn?.05:0));G.cheatsUsed++;
   G.hype-=3;renderCheat();clearTimeout(tellT);if(G.poll&&G.poll.idx===G.idx)G.poll.swapped=true;
   SE.swap();const b=$('#bigCup');b.animate([{transform:'translateX(0)'},{transform:'translateX(-70px) rotate(-8deg)',opacity:.2},{transform:'translateX(70px) rotate(8deg)',opacity:.2},{transform:'translateX(0)'}],{duration:700});
   await wait(750);
