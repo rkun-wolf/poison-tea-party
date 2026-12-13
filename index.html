@@ -1822,7 +1822,8 @@ async function voWait(){try{await voP;}catch(e){}while(performance.now()<voEndAt
 async function playVoice(id,ex,force){
   if(!A.ctx||!VOICE.ready||(save.vo===0))return;
   const L=voList(id,ex);if(!L||!L.length)return;
-  if(!force&&['normal','smug','wave'].includes(ex)&&Math.random()<.4)return;
+  if(!force){const rate=['crazy','yami','stare','broken'].includes(ex)?1:['normal','smug','wave'].includes(ex)?.3:.6;
+    if(Math.random()>rate||performance.now()<voEndAt+5000)return;}
   let f=pick(L);if(L.length>1&&f===voLast)f=L.find(x=>x!==voLast);voLast=f;
   try{const b=await voBuf(f);
     if(voSrc){try{voSrc.stop();}catch(e){}}
