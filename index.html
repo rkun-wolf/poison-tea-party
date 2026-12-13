@@ -1229,7 +1229,7 @@ async function say(who,text,ex,hold=900){
   text=oc(text);const vn=who==='butler'&&OP.id==='valter';if(vn)text=text.replace(/でございます/g,'じゃ').replace(/ございます/g,'あるぞ').replace(/おります/g,'おる').replace(/いたします/g,'してやる').replace(/くださいませ|ください/g,'くれ').replace(/お客様/g,'人間').replace(/ヴァルター/g,'あの執事');
   W.textContent=who==='her'?OP.name:vn?'実況 ヴェルミナ':who==='butler'?BUTLER:'';W.className='who '+(who==='her'?'her':'');if(vn&&OIMG.velmina)W.innerHTML='<img src="'+OIMG.velmina+'" alt="">実況 ヴェルミナ';else if(who==='butler'&&IMGOK['img/butler.png'])W.innerHTML='<img src="img/butler.png" alt="">'+BUTLER;
   if(ex)setEx(ex);
-  if(who==='her'&&OP)playVoice(OP.id,ex||'normal');
+  if(who==='her'&&OP)voP=playVoice(OP.id,ex||'normal',voForce);
   const pages=paginate(text);
   for(let pi=0;pi<pages.length;pi++){
     const pg=pages[pi],last=pi===pages.length-1;
@@ -1817,6 +1817,8 @@ fetch('audio/voice/list.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).th
   const t=VOICE.credits.length?'ボイス：'+VOICE.credits.join('、'):'';$('#voCredit').textContent=t;$('#voCrT').textContent=t;}).catch(()=>{});
 function voList(id,ex){return VOICE.map[id+'_'+ex]||(ex==='wave'?VOICE.map[id+'_normal']:null);}
 async function voBuf(f){if(VOBUF[f])return VOBUF[f];const r=await fetch('audio/voice/'+f+'.mp3');if(!r.ok)throw 0;const b=await A.ctx.decodeAudioData(await r.arrayBuffer());VOBUF[f]=b;return b;}
+let voP=null,voEndAt=0,voForce=false;
+async function voWait(){try{await voP;}catch(e){}while(performance.now()<voEndAt)await wait(60);}
 async function playVoice(id,ex,force){
   if(!A.ctx||!VOICE.ready||(save.vo===0))return;
   const L=voList(id,ex);if(!L||!L.length)return;
@@ -1826,7 +1828,7 @@ async function playVoice(id,ex,force){
     if(voSrc){try{voSrc.stop();}catch(e){}}
     const s=A.ctx.createBufferSource();s.buffer=b;s.connect(A.vo);const t=A.ctx.currentTime;
     A.bgmDuck.gain.cancelScheduledValues(t);A.bgmDuck.gain.setTargetAtTime(.5,t,.05);A.bgmDuck.gain.setTargetAtTime(1,t+b.duration,.25);
-    s.start();voSrc=s;s.onended=()=>{if(voSrc===s)voSrc=null;};
+    s.start();voSrc=s;voEndAt=performance.now()+b.duration*1000+150;s.onended=()=>{if(voSrc===s)voSrc=null;};
   }catch(e){}
 }
 
@@ -1928,10 +1930,12 @@ async function fallScene(){
   const again=beaten(OP.id),lines=again?F.again:F.first;
   duck(true);$('#stage').classList.add('fallIn');
   cmts('win',4,'big');for(let i=0;i<5;i++)setTimeout(()=>cmt(pick(['え、落ちた？','てぇてぇ','好感度MAX','かわいい','陥落','顔あか']),i%2?'pk':'big'),400+i*300);
+  voForce=true;
   for(const [ex,t] of lines){
-    await say('her',t,ex,500);
+    await say('her',t,ex,500);await voWait();
     if(ex==='love'){burst(.5,.3,'heart',22);SE.sparkle&&SE.sparkle();}
   }
+  voForce=false;
   if(!again){stamp('陥落','heart');burst(.5,.35,'heart',30);await wait(1300);}
   $('#stage').classList.remove('fallIn');duck(false);
 }
